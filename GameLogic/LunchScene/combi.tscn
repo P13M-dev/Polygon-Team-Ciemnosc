@@ -193,30 +193,6 @@ offset_top = -181.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Shop" type="Control" parent="." unique_id=1784927468]
-layout_mode = 3
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -430.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="Shop2" type="Control" parent="." unique_id=325152106]
-layout_mode = 3
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 319.0
-offset_top = -643.0
-offset_right = -364.0
-offset_bottom = -467.0
-grow_horizontal = 2
-grow_vertical = 0
-script = ExtResource("10_q5ci2")
-
 [node name="Mana" type="ColorRect" parent="." unique_id=1877188092]
 anchors_preset = 1
 anchor_left = 1.0
@@ -418,5 +394,66 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 32
 text = "YOU WIN"
 horizontal_alignment = 1
+
+[node name="Shop" type="Control" parent="." unique_id=684199396]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1153.0
+offset_bottom = 648.0
+
+[node name="AddBG" type="ColorRect" parent="Shop" unique_id=1532744070]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 1.0
+offset_right = 1034.0
+offset_bottom = 188.0
+color = Color(0.3843, 0.63, 0.42524996, 0.3882353)
+
+[node name="DeckBG" type="ColorRect" parent="Shop" unique_id=1825771920]
+layout_mode = 0
+offset_top = 189.0
+offset_right = 1150.0
+offset_bottom = 417.0
+color = Color(0.09, 0.09, 0.09, 0.6117647)
+
+[node name="Label2" type="Label" parent="Shop" unique_id=504701726]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 192.0
+offset_right = 131.0
+offset_bottom = 278.0
+text = "YOUR DECK:"
+
+[node name="DeckPreview" type="Control" parent="Shop" unique_id=1784927468]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -430.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="Shop" unique_id=1463651092]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 81.0
+offset_right = 226.0
+offset_bottom = 167.0
+text = "ADD 1 CARD:"
+
+[node name="CardsToAdd" type="Control" parent="Shop" unique_id=325152106]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 319.0
+offset_top = -643.0
+offset_right = 279.0
+offset_bottom = -467.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("10_q5ci2")
 
 [connection signal="pressed" from="GameManager/END_TURN_Button" to="GameManager" method="_on_end_turn_button_pressed"]

@@ -13,6 +13,8 @@ signal update_board_signal()
 
 var is_shop:bool=false
 
+@onready var shop = $"../Shop"
+
 func _enter_tree() -> void:
 	if Game.deck!=null:
 		self.deck=Game.deck
@@ -33,15 +35,14 @@ func _ready() -> void:
 				parent.add_child(cn)
 
 func _process(delta: float) -> void:
+
 	var map:Dictionary={
 		"Trash":$"../Trash",
 		"DECK":$"../Deck",
 		"Hand":$"../Hand",
-		"Shop":$"../Shop"
 	}
 	if not is_shop:
-		$"../Shop".visible=false
-		$"../Shop2".visible=false
+		shop.visible=false
 		var current_mode_name:String=""
 		if Input.is_key_pressed(KEY_U):
 			current_mode_name="Trash"
@@ -72,11 +73,10 @@ func _process(delta: float) -> void:
 		$"../Trash".visible=false
 		$"../Hand".visible=false
 		$"../Deck".visible=false
-		$"../Shop".visible=true
-		$"../Shop2".visible=true
+		shop.visible=true
 		var pos_x:float=0.0
 		var pos_y:float=0.0
-		for c:CardNode in $"../Shop".get_children():
+		for c:CardNode in shop.get_node("DeckPreview").get_children():
 			c.position.x=pos_x
 			c.position.y=pos_y
 			pos_x+=c.size.x+50.0
@@ -86,11 +86,17 @@ func _process(delta: float) -> void:
 		if Input.is_key_pressed(KEY_R):
 			end_shop()
 
+func show_shop() -> void:
+	is_shop=true
+	for c:Control in [$"../Deck",$"../Hand",$"../Trash"]:
+		for i in range(c.get_child_count()):
+			c.get_child(0).reparent(shop.get_node("DeckPreview"))
+
 func end_shop() -> void:
-			is_shop=false
-			for i in range($"../Shop".get_child_count()):
-				$"../Shop".get_child(0).reparent($"../Deck")
-			new_turn()
+	is_shop=false
+	for i in range(shop.get_node("DeckPreview").get_child_count()):
+		shop.get_node("DeckPreview").get_child(0).reparent($"../Deck")
+	new_turn()
 
 var turn_num:int=0
 func new_turn() -> void:
@@ -101,7 +107,7 @@ func new_turn() -> void:
 		var numer_draw:int=3
 		if turn_num==2:
 			show_shop()
-			$"../Shop2".spawn(empty_card,upgrade)
+			shop.get_node("CardsToAdd").spawn(empty_card,upgrade)
 			return
 		for i in range(numer_draw):
 			if $"../Deck".get_child_count()==0:
@@ -111,11 +117,6 @@ func new_turn() -> void:
 			$"../Deck".get_child(0).reparent($"../Hand")
 	emit_signal("update_board_signal")
 
-func show_shop() -> void:
-	is_shop=true
-	for c:Control in [$"../Deck",$"../Hand",$"../Trash"]:
-		for i in range(c.get_child_count()):
-			c.get_child(0).reparent($"../Shop")
 
 func shuffle() -> void:
 	var ssize:int=$"../Trash".get_child_count()

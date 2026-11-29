@@ -104,23 +104,37 @@ color = Color(0, 0, 0, 1)
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
-text = "HANd"
+text = "HAND"
 
-[node name="POPUP" type="ColorRect" parent="GameManager" unique_id=778388453]
-visible = false
+[node name="EnemyTurnSplash" type="ColorRect" parent="GameManager" unique_id=778388453]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -250.0
-offset_right = 250.0
-offset_bottom = 250.0
+offset_left = -316.0
+offset_top = -135.0
+offset_right = 370.0
+offset_bottom = 73.0
 grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 4
 color = Color(0, 0, 0, 0.34509805)
+
+[node name="Label" type="Label" parent="GameManager/EnemyTurnSplash" unique_id=457859500]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = -1.0
+offset_right = -3.0
+offset_bottom = -5.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "ENEMY TURN"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Deck" type="Control" parent="." unique_id=1893861018]
 visible = false
@@ -369,16 +383,15 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -132.5
+offset_left = -575.0
 offset_top = -37.5
-offset_right = 132.5
+offset_right = 575.0
 offset_bottom = 37.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
-text = "GAME OVER
-(NO PLAYER UNIT )
-REMEMBER TO CAST PLAYER CARD"
+text = "GAME OVER"
+horizontal_alignment = 1
 
 [node name="GameWIN" type="ColorRect" parent="." unique_id=1825580356]
 visible = false
@@ -396,14 +409,14 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -132.5
+offset_left = -577.0
 offset_top = -37.5
-offset_right = 132.5
+offset_right = 577.0
 offset_bottom = 37.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_font_sizes/font_size = 32
-text = "WIN
-(NO EMENIES)"
+text = "YOU WIN"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="GameManager/END_TURN_Button" to="GameManager" method="_on_end_turn_button_pressed"]

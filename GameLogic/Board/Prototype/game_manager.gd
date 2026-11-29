@@ -67,7 +67,7 @@ func _process(delta: float) -> void:
 			if anim_time>max_anim_time:
 				new_turn()
 				is_player_turn=true
-		$POPUP.visible=not is_player_turn
+		$EnemyTurnSplash.visible=not is_player_turn
 	else:
 		$"../Trash".visible=false
 		$"../Hand".visible=false

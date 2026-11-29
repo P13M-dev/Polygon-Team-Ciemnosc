@@ -20,6 +20,10 @@ func on_play(_card:CardBase,_result:WidgetResult)->void:
 		print("remove field selector")
 		self.queue_free()
 
+func on_fail()->void:
+	if tmp:
+		print("remove field selector")
+		self.queue_free()
 
 func _process(_delta: float) -> void:
 	if active:

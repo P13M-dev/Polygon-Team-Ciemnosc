@@ -34,6 +34,12 @@ func on_play(card:CardBase,result:WidgetResult)->void:
 	m.to.unit=player_unit2
 	m.from.unit=null
 
+func on_fail()->void:
+	print("ruch on fail")
+	player = null
+	player_unit = null
+	state = MovementState.nieaktywny
+
 #signal selected_optoin(bool)
 #var option:Array[Vector2i]
 
@@ -61,6 +67,7 @@ func _process(_delta: float) -> void:
 	var clicked_field: FieldCollider = Game.mouse3d.current_field
 
 	if clicked_field == null:
+		emit_signal("widget_input",null)
 		emit_signal("wykonano_ruch",  false)
 		return
 
@@ -75,6 +82,7 @@ func _process(_delta: float) -> void:
 		if not ok:
 			print("pole bez gracza")
 			state = MovementState.nieaktywny
+			on_bad_input()
 			emit_signal("wykonano_ruch",  false)
 			return
 
@@ -98,12 +106,14 @@ func _process(_delta: float) -> void:
 			if abs(player.get_tile().board_position_x-clicked_field.get_tile().board_position_x)+abs(player.get_tile().board_position_y-clicked_field.get_tile().board_position_y)>1:
 				print("nie jest obok")
 				state = MovementState.nieaktywny
+				on_bad_input()
 				emit_signal("wykonano_ruch",  false)
 				return
 
 		if clicked_field.state != FieldCollider.FieldState.NONE: #cos tu nie działa
 			print("skala czy cos")
 			state = MovementState.nieaktywny
+			on_bad_input()
 			emit_signal("wykonano_ruch",  false)
 			return
 
@@ -118,4 +128,9 @@ func _process(_delta: float) -> void:
 		player_unit = null
 		state = MovementState.nieaktywny
 		#emit_signal("wykonano_ruch", true)
-		
+
+func on_bad_input():
+	player = null
+	player_unit = null
+	state = MovementState.nieaktywny
+	emit_signal("widget_input",null)

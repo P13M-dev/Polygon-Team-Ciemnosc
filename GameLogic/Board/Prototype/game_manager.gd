@@ -13,6 +13,12 @@ signal update_board_signal()
 
 var is_shop:bool=false
 
+func _enter_tree() -> void:
+	if Game.deck!=null:
+		self.deck=Game.deck
+	if Game.wave!=null:
+		self.wave=Game.wave
+
 func _ready() -> void:
 	if deck!=null:
 		for n:Node in $"../Deck".get_children():

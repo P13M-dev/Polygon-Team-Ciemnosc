@@ -46,3 +46,8 @@ func on_play(_card:CardBase,_result:WidgetResult)->void:
 	if tmp:
 		print("remove move selector")
 		self.queue_free()
+
+func on_fail()->void:
+	if tmp:
+		print("remove move selector")
+		self.queue_free()

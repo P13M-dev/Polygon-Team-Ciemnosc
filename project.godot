@@ -15,7 +15,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Ciemnosc"
-run/main_scene="uid://dfxcy2x554w3c"
+run/main_scene="uid://o33b4urb3a41"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/image="uid://8l8cw5b0sxad"
 config/icon="uid://8l8cw5b0sxad"

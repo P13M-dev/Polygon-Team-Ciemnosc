@@ -4,6 +4,8 @@ var bm:BoardManager
 var mouse3d:Mouse3D
 var ruch:Node
 var hand:Hand
+var deck:CardDeck
+var wave:WaveResource
 
 func get_board()->BoardManager:
 	assert(bm!=null)

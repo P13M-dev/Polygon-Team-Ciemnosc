@@ -20,3 +20,7 @@ signal widget_input(result:WidgetResult)
 #when player already pay for card
 @abstract
 func on_play(card:CardBase,result:WidgetResult)->void
+
+#closing when player cancelled
+@abstract
+func on_fail()->void

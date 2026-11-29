@@ -47,9 +47,18 @@ func _process(_delta: float) -> void:
 				current_widget.widget_ready(active_card.card)
 				current_widget.widget_input.connect(func(r:CardCastWidget.WidgetResult)->void:
 						print("EEEE")
-						assert(r!=null)#TODO implement
-						self.wRes.append(r)
-						self.current_widget=null
+						#assert(r!=null)#TODO implement
+						if r!=null:
+							self.wRes.append(r)
+							self.current_widget=null
+						else:
+							for i in range(current_widget_id+1):
+								#if is_instance_valid(self.current_widgets[i]): #TODO CHECK WHY
+									self.current_widgets[i].on_fail()
+							active_card=null
+							self.current_widget=null
+							current_widgets=[]
+							current_widget_id=-1
 						)
 			else:
 				print("TRY CASTING")

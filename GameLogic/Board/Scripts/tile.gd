@@ -55,7 +55,31 @@ func is_treversible(ignore_enemy_units:bool)->bool:
 	
 	return not has_entity(TileEntity.Type.ROCK)
 var at:=1.0
+var defalut_sqeure:Texture2D
+var defalut_sqeure_ma:BaseMaterial3D
+func _ready() -> void:
+	var ma:BaseMaterial3D=$Node3D/MeshInstance3D.material_override
+	defalut_sqeure=ma.albedo_texture
+	defalut_sqeure_ma=ma
+
+func update_squere_texture():
+	$Node3D/MeshInstance3D.material_override=defalut_sqeure_ma
+	for e in entities:
+		if e.tile!=null:
+			if e.resource is TileEffectResource:
+				if e.resource.squere_texture!=null:
+					if $Node3D/MeshInstance3D.material_override!=null:
+						var ma2:BaseMaterial3D=$Node3D/MeshInstance3D.material_override.duplicate()
+						ma2.albedo_texture=e.resource.squere_texture
+						$Node3D/MeshInstance3D.material_override=ma2
+
+
 func _process(delta: float) -> void:
+	
+	update_squere_texture()
+
+	
+	
 	if unit==null:
 		$Sprite3D2.visible=false
 	else:

@@ -9,5 +9,6 @@ script = ExtResource("1_g84pq")
 squere_texture = ExtResource("2_g84pq")
 type = 2
 texture = ExtResource("3_g84pq")
+sprite_offset = -8.0
 kills = Array[int]([3])
 metadata/_custom_type_script = "uid://cihoydslg0gps"

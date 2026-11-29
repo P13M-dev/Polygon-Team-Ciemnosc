@@ -12,7 +12,7 @@ var resource: TileEntityResource:
 			sprite3D.texture = resource.texture
 		add_child(sprite3D)
 		sprite3D.rotate_x(-PI/2)
-		sprite3D.position = Vector3(0,0.1,resource.sprite_offset*0.0)
+		sprite3D.position = Vector3(0,0.1,resource.sprite_offset)
 		
 		sprite3D.pixel_size = 64.0/sprite3D.texture.get_height()
 var state: TileEntityResource.TileEntityState:

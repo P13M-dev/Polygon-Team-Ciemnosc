@@ -1,10 +1,11 @@
 [gd_scene format=3 uid="uid://o33b4urb3a41"]
 
-[ext_resource type="Texture2D" uid="uid://b8aa6i10s82r" path="res://Assets/Images/tmp/deck_basic.png" id="1_11drq"]
+[ext_resource type="Texture2D" uid="uid://cjx2ftj60gjmv" path="res://Assets/Graphics/icon_enemy_tricolor.PNG" id="1_wg0be"]
 [ext_resource type="Script" uid="uid://bjqo63ok70pg5" path="res://play_deck_button.gd" id="2_3oh6i"]
 [ext_resource type="Resource" uid="uid://gbeicvn60mtq" path="res://Game/proto/test_dect.tres" id="3_j6tjo"]
-[ext_resource type="Texture2D" uid="uid://u1kodu6g2e13" path="res://Assets/Images/tmp/deck_cut.png" id="4_cb8xy"]
+[ext_resource type="Texture2D" uid="uid://dpiiqpfxsidoq" path="res://Assets/Graphics/icon_enemy_lightspears.PNG" id="4_o42wn"]
 [ext_resource type="Resource" uid="uid://bpjtb147cwgst" path="res://Game/proto/test_dect2.tres" id="5_cb8xy"]
+[ext_resource type="Texture2D" uid="uid://j0jdepcbtl88" path="res://Assets/Graphics/icon_enemy_tricolorspears.PNG" id="6_bunmu"]
 [ext_resource type="Resource" uid="uid://cs2pqbfgbx8wx" path="res://Game/proto/test_enemies2.tres" id="6_whcux"]
 
 [node name="MenuTmpConfig" type="Node" unique_id=1938854120]
@@ -19,9 +20,11 @@ color = Color(0.7129625, 0.71296245, 0.71296257, 1)
 
 [node name="PlayDeckButton" type="TextureButton" parent="ColorRect" unique_id=167973341]
 layout_mode = 0
-offset_right = 365.0
-offset_bottom = 370.0
-texture_normal = ExtResource("1_11drq")
+offset_left = 5.0
+offset_top = 241.0
+offset_right = 370.0
+offset_bottom = 611.0
+texture_normal = ExtResource("1_wg0be")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_3oh6i")
@@ -29,59 +32,38 @@ deck = ExtResource("3_j6tjo")
 
 [node name="PlayDeckButton2" type="TextureButton" parent="ColorRect" unique_id=972437125]
 layout_mode = 0
-offset_left = 461.0
-offset_top = 20.0
-offset_right = 826.0
-offset_bottom = 390.0
-texture_normal = ExtResource("4_cb8xy")
+offset_left = 367.0
+offset_top = 262.0
+offset_right = 732.0
+offset_bottom = 632.0
+texture_normal = ExtResource("4_o42wn")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_3oh6i")
 deck = ExtResource("5_cb8xy")
 
-[node name="Label" type="Label" parent="ColorRect/PlayDeckButton2" unique_id=1548008057]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -56.0
-offset_top = -11.5
-offset_right = 56.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 20
-text = "ADvanced test"
-
 [node name="PlayDeckButton3" type="TextureButton" parent="ColorRect" unique_id=2080956292]
 layout_mode = 0
-offset_left = 817.0
-offset_top = 24.0
-offset_right = 1182.0
-offset_bottom = 394.0
-texture_normal = ExtResource("4_cb8xy")
+offset_left = 779.0
+offset_top = 241.0
+offset_right = 1144.0
+offset_bottom = 611.0
+texture_normal = ExtResource("6_bunmu")
 ignore_texture_size = true
 stretch_mode = 0
 script = ExtResource("2_3oh6i")
 deck = ExtResource("5_cb8xy")
 wave = ExtResource("6_whcux")
 
-[node name="Label" type="Label" parent="ColorRect/PlayDeckButton3" unique_id=1528012717]
-layout_mode = 1
-anchors_preset = 8
+[node name="Label" type="Label" parent="." unique_id=1371554126]
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -56.0
-offset_top = -11.5
-offset_right = 56.0
-offset_bottom = 11.5
+offset_left = -215.0
+offset_top = 77.0
+offset_right = 246.0
+offset_bottom = 207.0
 grow_horizontal = 2
-grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 20
-text = "easy"
+theme_override_font_sizes/font_size = 40
+text = "CHOSE THE GAMEMODE"

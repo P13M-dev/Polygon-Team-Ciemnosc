@@ -18,22 +18,27 @@
 [ext_resource type="Script" uid="uid://dd7bijkku55k8" path="res://GameLogic/Board/Prototype/hand.gd" id="12_ef3u2"]
 [ext_resource type="Resource" uid="uid://gbeicvn60mtq" path="res://Game/proto/test_dect.tres" id="13_ipprl"]
 [ext_resource type="Script" uid="uid://cbudi844eb31" path="res://GameLogic/LunchScene/widget_library.gd" id="13_q5ci2"]
-[ext_resource type="Resource" uid="uid://cl8vtpmiqdwul" path="res://GameLogic/Cards/collecion/ruch.tres" id="14_2f3ga"]
 [ext_resource type="Resource" uid="uid://dxvq02skta1qd" path="res://Game/proto/test_enemies.tres" id="14_2gey6"]
 [ext_resource type="PackedScene" uid="uid://cxnecmkd1k81o" path="res://GameLogic/Board/Prototype/CardCastWidget/MenuWidget/menu_widget_scn.tscn" id="14_ef3u2"]
 [ext_resource type="Resource" uid="uid://doc0fgnvs7jds" path="res://GameLogic/Cards/collecion/water2.tres" id="14_kjjx7"]
+[ext_resource type="Texture2D" uid="uid://cn6gh25ok0pak" path="res://Assets/Game UI/game UI.png" id="15_5uupa"]
 [ext_resource type="Resource" uid="uid://dbeos8fpsus03" path="res://GameLogic/Cards/collecion/forest2.tres" id="15_i7l3v"]
 [ext_resource type="PackedScene" uid="uid://c7djsft6h15bt" path="res://GameLogic/Board/Prototype/CardCastWidget/CastWidget/cast_widget_scn.tscn" id="15_ooyk5"]
+[ext_resource type="Texture2D" uid="uid://du1qwiiqasvqj" path="res://Assets/Game UI/end turn.png" id="15_r8kem"]
 [ext_resource type="Texture2D" uid="uid://cbhx1qx002jev" path="res://Assets/Images/cards/frames/card_empty_v1.PNG" id="15_riajs"]
 [ext_resource type="Script" uid="uid://d0lgwgt6jkcay" path="res://GameLogic/Board/Prototype/card_direction_line.gd" id="15_sqilg"]
 [ext_resource type="Resource" uid="uid://dttawl042dwba" path="res://GameLogic/Cards/collecion/new_player.tres" id="15_xh3py"]
 [ext_resource type="Script" uid="uid://bqpv642xysmd3" path="res://GameLogic/Board/Prototype/change_2d_mode.gd" id="16_ag71y"]
 [ext_resource type="Texture2D" uid="uid://ben7vbxxpa8ji" path="res://Assets/Images/sprites/sprites units/sprites darkness/sprites darkness warriors/dark warrior empty/sprite_darkwarriorempty_default_v1.PNG" id="16_fxdx4"]
+[ext_resource type="Texture2D" uid="uid://gitccag1tkyc" path="res://Assets/Game UI/end turn_pressed.png" id="16_u4qnu"]
+[ext_resource type="Texture2D" uid="uid://ilb84g4jecen" path="res://Assets/Game UI/end turn_hover.png" id="17_i6rpw"]
 [ext_resource type="Script" uid="uid://eu62ag8wf7cd" path="res://GameLogic/Cards/unit_card.gd" id="17_q5ci2"]
 [ext_resource type="Resource" uid="uid://c71ye3fnaeh6i" path="res://Resources/Units/flame_unit2.tres" id="18_qrdam"]
-[ext_resource type="Resource" uid="uid://3t5efwg65khi" path="res://GameLogic/Cards/collecion/select_card.tres" id="21_fxdx4"]
-[ext_resource type="Resource" uid="uid://br5t2fnvu53fw" path="res://GameLogic/Cards/collecion/move_with_trace.tres" id="25_ooyk5"]
+[ext_resource type="Script" uid="uid://dcvvqe0r7acdw" path="res://GameLogic/LunchScene/deck_counter.gd" id="32_p78ok"]
+[ext_resource type="Texture2D" uid="uid://dcxhgyvtxo5p3" path="res://Assets/Game UI/deck.png" id="32_xh4nh"]
 [ext_resource type="Script" uid="uid://bysv4rvh6bwj5" path="res://GameLogic/LunchScene/game_ending.gd" id="34_mxl7e"]
+[ext_resource type="Script" uid="uid://bw07wc7pvp6v1" path="res://GameLogic/LunchScene/discard_counter.gd" id="34_r8kem"]
+[ext_resource type="Texture2D" uid="uid://bj1qwdhrok5yj" path="res://Assets/Game UI/discard pile.png" id="35_u4qnu"]
 
 [sub_resource type="Resource" id="Resource_5p37r"]
 script = ExtResource("7_xh3py")
@@ -84,27 +89,24 @@ upgrade = SubResource("Resource_5p37r")
 deck = ExtResource("13_ipprl")
 wave = ExtResource("14_2gey6")
 
-[node name="END_TURN_Button" type="Button" parent="GameManager" unique_id=209057982]
-offset_right = 90.0
-offset_bottom = 31.0
-text = "END TURN"
+[node name="END_TURN_Button" type="TextureButton" parent="GameManager" unique_id=463585131]
+offset_left = 1028.0
+offset_top = 363.0
+offset_right = 1147.0
+offset_bottom = 492.0
+texture_normal = ExtResource("15_r8kem")
+texture_pressed = ExtResource("16_u4qnu")
+texture_hover = ExtResource("17_i6rpw")
 
-[node name="ColorRect" type="ColorRect" parent="GameManager" unique_id=87703707]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_left = 5.0
-offset_top = -227.0
-offset_right = 105.0
-offset_bottom = -187.0
-grow_vertical = 0
-color = Color(0, 0, 0, 1)
-
-[node name="StateLabel" type="Label" parent="GameManager/ColorRect" unique_id=1853955052]
+[node name="END_TURN_Button" type="TextureButton" parent="GameManager/END_TURN_Button" unique_id=733740413]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "HAND"
+offset_left = 1028.0
+offset_top = 363.0
+offset_right = 1147.0
+offset_bottom = 492.0
+texture_normal = ExtResource("15_r8kem")
+texture_pressed = ExtResource("16_u4qnu")
+texture_hover = ExtResource("17_i6rpw")
 
 [node name="EnemyTurnSplash" type="ColorRect" parent="GameManager" unique_id=778388453]
 anchors_preset = 8
@@ -135,6 +137,96 @@ grow_vertical = 2
 text = "ENEMY TURN"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CardsShown" type="ColorRect" parent="GameManager" unique_id=81996645]
+offset_left = 181.0
+offset_top = 454.0
+offset_right = 322.0
+offset_bottom = 494.0
+color = Color(0.0142752165, 0.014275218, 0.014275218, 1)
+
+[node name="Label" type="Label" parent="GameManager/CardsShown" unique_id=1547477455]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "asdasd"
+
+[node name="CardDirectionLine" type="Line2D" parent="." unique_id=1052478512]
+visible = false
+points = PackedVector2Array(522, 540, 707, 214)
+width = 30.0
+default_color = Color(0.89407384, 0.00029436767, 0.8112464, 1)
+begin_cap_mode = 2
+end_cap_mode = 2
+script = ExtResource("15_sqilg")
+
+[node name="GameUiBG" type="Sprite2D" parent="." unique_id=726220786]
+position = Vector2(575.8889, 327.5)
+scale = Vector2(0.600926, 0.6009259)
+texture = ExtResource("15_5uupa")
+
+[node name="Mana" type="Control" parent="." unique_id=1437659051]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -944.0
+offset_top = 578.0
+offset_right = -889.0
+offset_bottom = 619.0
+grow_horizontal = 0
+script = ExtResource("11_qrdam")
+
+[node name="Label" type="Label" parent="Mana" unique_id=2041316917]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "3/3"
+
+[node name="HP" type="Control" parent="." unique_id=449129409]
+layout_mode = 3
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -945.0
+offset_top = 509.0
+offset_right = -890.0
+offset_bottom = 550.0
+grow_horizontal = 0
+
+[node name="Label" type="Label" parent="HP" unique_id=1800590440]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.5
+offset_top = -27.5
+offset_right = 16.5
+offset_bottom = 14.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "1"
+
+[node name="WidgetLibrary" type="Node" parent="." unique_id=960192735 node_paths=PackedStringArray("r")]
+script = ExtResource("13_q5ci2")
+menu = ExtResource("14_ef3u2")
+cast = ExtResource("15_ooyk5")
+r = NodePath("../RuchManager")
 
 [node name="Deck" type="Control" parent="." unique_id=1893861018]
 visible = false
@@ -171,6 +263,53 @@ offset_right = 692.0
 offset_bottom = 183.0
 card = ExtResource("9_i7l3v")
 
+[node name="Hand" type="Control" parent="." unique_id=1269184274 node_paths=PackedStringArray("mouse", "library", "rm")]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -181.0
+grow_horizontal = 2
+grow_vertical = 0
+script = ExtResource("12_ef3u2")
+mouse = NodePath("../3dMouse")
+library = NodePath("../WidgetLibrary")
+rm = NodePath("../RuchManager")
+
+[node name="Card10" parent="Hand" unique_id=283247813 instance=ExtResource("4_2f3ga")]
+layout_mode = 0
+offset_left = 306.0
+offset_top = 5.0
+offset_right = 434.0
+offset_bottom = 184.0
+card = ExtResource("15_xh3py")
+
+[node name="Card11" parent="Hand" unique_id=988044632 instance=ExtResource("4_2f3ga")]
+layout_mode = 0
+offset_left = 447.0
+offset_top = 8.0
+offset_right = 575.0
+offset_bottom = 187.0
+efect = "XXssss"
+card = SubResource("Resource_ef3u2")
+
+[node name="Card12" parent="Hand" unique_id=1433904777 instance=ExtResource("4_2f3ga")]
+layout_mode = 0
+offset_left = 581.0
+offset_top = 8.0
+offset_right = 709.0
+offset_bottom = 187.0
+card = ExtResource("15_i7l3v")
+
+[node name="Card8" parent="Hand" unique_id=198697568 instance=ExtResource("4_2f3ga")]
+layout_mode = 0
+offset_left = 725.0
+offset_top = 11.0
+offset_right = 853.0
+offset_bottom = 190.0
+card = ExtResource("14_kjjx7")
+
 [node name="Trash" type="Control" parent="." unique_id=749869203]
 visible = false
 layout_mode = 3
@@ -193,117 +332,51 @@ offset_top = -181.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Mana" type="ColorRect" parent="." unique_id=1877188092]
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -100.0
-offset_bottom = 100.0
-grow_horizontal = 0
-color = Color(0.3488402, 0.007394857, 0.486462, 1)
-script = ExtResource("11_qrdam")
+[node name="DeckCounter" type="Control" parent="." unique_id=261118500]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 957.0
+offset_top = 550.0
+offset_right = 997.0
+offset_bottom = 590.0
+script = ExtResource("32_p78ok")
 
-[node name="Label" type="Label" parent="Mana" unique_id=2041316917]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_font_sizes/font_size = 30
-text = "3/3"
+[node name="Sprite2D" type="Sprite2D" parent="DeckCounter" unique_id=889441270]
+position = Vector2(-21, 25)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("32_xh4nh")
 
-[node name="WidgetLibrary" type="Node" parent="." unique_id=960192735 node_paths=PackedStringArray("r")]
-script = ExtResource("13_q5ci2")
-menu = ExtResource("14_ef3u2")
-cast = ExtResource("15_ooyk5")
-r = NodePath("../RuchManager")
+[node name="Label" type="Label" parent="DeckCounter/Sprite2D" unique_id=640203802]
+offset_left = -20.00004
+offset_top = -106.66669
+offset_right = 20.99996
+offset_bottom = -72.66669
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "123"
 
-[node name="Hand" type="ColorRect" parent="." unique_id=955355169 node_paths=PackedStringArray("mouse", "library", "rm")]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -181.0
-grow_horizontal = 2
-grow_vertical = 0
-color = Color(0.21374327, 0.21374327, 0.21374324, 1)
-script = ExtResource("12_ef3u2")
-mouse = NodePath("../3dMouse")
-library = NodePath("../WidgetLibrary")
-rm = NodePath("../RuchManager")
+[node name="DiscardCounter" type="Control" parent="." unique_id=1319152568]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 957.0
+offset_top = 550.0
+offset_right = 997.0
+offset_bottom = 590.0
+script = ExtResource("34_r8kem")
 
-[node name="Card10" parent="Hand" unique_id=283247813 instance=ExtResource("4_2f3ga")]
-layout_mode = 0
-offset_left = 564.0
-offset_top = 4.0
-offset_right = 692.0
-offset_bottom = 183.0
-card = ExtResource("15_xh3py")
+[node name="Sprite2D" type="Sprite2D" parent="DiscardCounter" unique_id=803847562]
+position = Vector2(70, 25)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("35_u4qnu")
 
-[node name="Card11" parent="Hand" unique_id=988044632 instance=ExtResource("4_2f3ga")]
-layout_mode = 0
-offset_left = 564.0
-offset_top = 4.0
-offset_right = 692.0
-offset_bottom = 183.0
-efect = "XXssss"
-card = SubResource("Resource_ef3u2")
-
-[node name="Card12" parent="Hand" unique_id=1433904777 instance=ExtResource("4_2f3ga")]
-layout_mode = 0
-offset_left = 564.0
-offset_top = 4.0
-offset_right = 692.0
-offset_bottom = 183.0
-card = ExtResource("15_i7l3v")
-
-[node name="Card8" parent="Hand" unique_id=198697568 instance=ExtResource("4_2f3ga")]
-layout_mode = 0
-offset_left = 564.0
-offset_top = 4.0
-offset_right = 692.0
-offset_bottom = 183.0
-card = ExtResource("14_kjjx7")
-
-[node name="Card9" parent="Hand" unique_id=1793095788 instance=ExtResource("4_2f3ga")]
-layout_mode = 0
-offset_left = 1008.0
-offset_top = 14.0
-offset_right = 1136.0
-offset_bottom = 193.0
-card = ExtResource("14_2f3ga")
-
-[node name="Card13" parent="Hand" unique_id=111259352 instance=ExtResource("4_2f3ga")]
-layout_mode = 0
-offset_left = 564.0
-offset_top = 4.0
-offset_right = 692.0
-offset_bottom = 183.0
-card = ExtResource("21_fxdx4")
-
-[node name="Card14" parent="Hand" unique_id=142642439 instance=ExtResource("4_2f3ga")]
-layout_mode = 0
-offset_left = 564.0
-offset_top = 4.0
-offset_right = 692.0
-offset_bottom = 183.0
-card = ExtResource("25_ooyk5")
-
-[node name="CardDirectionLine" type="Line2D" parent="." unique_id=1052478512]
-visible = false
-points = PackedVector2Array(522, 540, 707, 214)
-width = 30.0
-default_color = Color(0.89407384, 0.00029436767, 0.8112464, 1)
-begin_cap_mode = 2
-end_cap_mode = 2
-script = ExtResource("15_sqilg")
+[node name="Label" type="Label" parent="DiscardCounter/Sprite2D" unique_id=1275606329]
+offset_left = -20.00004
+offset_top = -106.66669
+offset_right = 20.99996
+offset_bottom = -72.66669
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "123"
 
 [node name="change_2d_mode" type="Node" parent="." unique_id=357346418]
 script = ExtResource("16_ag71y")
@@ -396,6 +469,7 @@ text = "YOU WIN"
 horizontal_alignment = 1
 
 [node name="Shop" type="Control" parent="." unique_id=684199396]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1153.0

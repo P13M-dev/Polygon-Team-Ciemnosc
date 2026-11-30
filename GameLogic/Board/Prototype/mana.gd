@@ -1,4 +1,4 @@
-extends ColorRect
+extends Control
 
 var mana:int=4
 var max_mana:int=4

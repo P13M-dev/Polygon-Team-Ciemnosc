@@ -55,14 +55,14 @@ func _process(delta: float) -> void:
 				$"../Trash".visible=false
 				$"../Hand".visible=false
 				$"../Deck".visible=false
-				$ColorRect/StateLabel.text=current_mode_name
+				$CardsShown/Label.text=current_mode_name
 				map[current_mode_name].visible=true
-		var pos_x:float=0.0
-		
+
+		var pos_x:float=300.0
 		for c:CardNode in map[current_mode_name].get_children():
 			c.position.x=pos_x
 			c.position.y=0.0
-			pos_x+=c.size.x+50.0
+			pos_x+=c.size.x+10.0
 		if not is_player_turn:
 			anim_time+=delta
 			if anim_time>max_anim_time:

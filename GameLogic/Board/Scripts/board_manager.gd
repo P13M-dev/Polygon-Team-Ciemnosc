@@ -147,6 +147,12 @@ func move_enemy_units() -> void:
 		occupied.erase(pos)
 		occupied[destination] = true
 		var moved: Unit = tiles[pos.x][pos.y].pop_unit()
+		
+		var tile_1:Tile=tiles[pos.x][pos.y]
+		var tile_2:Tile=tiles[destination.x][destination.y]
+		moved.path=[tile_1.global_position,tile_2.global_position]
+		moved.path_time=0.0
+		moved.dir=1 if (destination.x-pos.x-(destination.y-pos.y))>0 else -1
 		tiles[destination.x][destination.y].add_unit(moved)
 
 func find_destination(from: Vector2i, unit: Unit, occupied: Dictionary) -> Vector2i:

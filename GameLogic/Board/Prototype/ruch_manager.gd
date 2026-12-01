@@ -11,7 +11,7 @@ func _ready() -> void:
 	Game.ruch=self
 
 	
-func widget_ready(card:CardBase)->void:
+func widget_ready(_card:CardBase)->void:
 	state = MovementState.select_player
 	player = null
 	player_unit =null
@@ -28,7 +28,7 @@ class RuchData extends CardCastWidget.WidgetResult:
 #when player select taget eg "move" but before move and mana payment
 #result == null if cancelled:
 
-func on_play(card:CardBase,result:WidgetResult)->void:
+func on_play(_card:CardBase,result:WidgetResult)->void:
 	var m:RuchData=result
 	var player_unit2:Unit=m.from.unit
 	m.to.unit=player_unit2
@@ -73,7 +73,7 @@ func _process(_delta: float) -> void:
 
 	if state == MovementState.select_player:
 		#if clicked_field.state != FieldCollider.FieldState.PLAYER:
-		var ok=true
+		var ok:bool=true
 		if clicked_field.get_tile().unit==null:
 			ok=false
 		if ok:
@@ -129,7 +129,7 @@ func _process(_delta: float) -> void:
 		state = MovementState.nieaktywny
 		#emit_signal("wykonano_ruch", true)
 
-func on_bad_input():
+func on_bad_input()->void:
 	player = null
 	player_unit = null
 	state = MovementState.nieaktywny

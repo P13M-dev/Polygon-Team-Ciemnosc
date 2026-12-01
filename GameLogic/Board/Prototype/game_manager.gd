@@ -17,7 +17,7 @@ var is_shop:bool=false
 var request_show_deck : bool
 var request_show_discard : bool
 
-@onready var shop = $"../Shop"
+@onready var shop:Node = $"../Shop"
 
 func _enter_tree() -> void:
 	Game.gm = self
@@ -34,11 +34,11 @@ func _ready() -> void:
 			n.queue_free()
 		var c:Array[CardBase]=deck.cards
 		for i in range(c.size()):
-				var parent=$"../Hand" if i<deck.first_draw else $"../Deck"
+				var parent:Node=$"../Hand" if i<deck.first_draw else $"../Deck"
 				var cn:CardNode=preload("res://GameLogic/Cards/card_empty.tscn").instantiate()
 				cn.card=c[i]
 				parent.add_child(cn)
-
+var is_player_turn_old:bool=true
 func _process(delta: float) -> void:
 
 	var map:Dictionary={
@@ -48,7 +48,7 @@ func _process(delta: float) -> void:
 	}
 	if not is_shop:
 		shop.visible=false
-		var current_mode_name = get_current_visible_zone()
+		var current_mode_name:String = get_current_visible_zone()
 		if current_mode_name!="":
 				$"../Trash".visible=false
 				$"../Hand".visible=false
@@ -62,10 +62,13 @@ func _process(delta: float) -> void:
 			c.position.y=0.0
 			pos_x+=c.size.x+10.0
 		if not is_player_turn:
+			if is_player_turn_old!=is_player_turn:
+				Game.get_board().update_board()
+				#emit_signal("update_board_signal")
 			anim_time+=delta
 			if anim_time>max_anim_time:
-				new_turn()
 				is_player_turn=true
+				new_turn()
 		$EnemyTurnSplash.visible=not is_player_turn
 	else:
 		$"../Trash".visible=false
@@ -83,6 +86,7 @@ func _process(delta: float) -> void:
 				pos_y+=c.size.y
 		if Input.is_key_pressed(KEY_R):
 			end_shop()
+	is_player_turn_old=is_player_turn
 
 func get_current_visible_zone() -> String:
 	if Input.is_key_pressed(KEY_U) or request_show_discard:
@@ -106,7 +110,7 @@ func end_shop() -> void:
 var turn_num:int=0
 func new_turn() -> void:
 	if not is_shop:
-		Game.get_board().update_board()
+		
 		turn_num+=1
 		$"../Mana".mana=$"../Mana".max_mana
 		var numer_draw:int=3
@@ -120,7 +124,7 @@ func new_turn() -> void:
 			assert($"../Deck".get_child_count()!=0)
 			print("DRAW")
 			$"../Deck".get_child(0).reparent($"../Hand")
-	emit_signal("update_board_signal")
+	
 
 
 func shuffle() -> void:

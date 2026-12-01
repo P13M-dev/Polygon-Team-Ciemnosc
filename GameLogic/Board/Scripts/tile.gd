@@ -57,10 +57,12 @@ func is_treversible(ignore_enemy_units:bool)->bool:
 var at:=1.0
 var defalut_sqeure:Texture2D
 var defalut_sqeure_ma:BaseMaterial3D
+var sprite_offset:Vector3
 func _ready() -> void:
 	var ma:BaseMaterial3D=$Node3D/MeshInstance3D.material_override
 	defalut_sqeure=ma.albedo_texture
 	defalut_sqeure_ma=ma
+	sprite_offset=$Sprite3D2.position
 
 func update_squere_texture():
 	$Node3D/MeshInstance3D.material_override=defalut_sqeure_ma
@@ -92,4 +94,8 @@ func _process(delta: float) -> void:
 			$Sprite3D2.texture=unit.texture
 		#$Sprite3D2.texture=unit.texture if (at>1.0 or unit.attack_texture==null) else unit.attack_texture
 		$Sprite3D2.modulate=unit.modulate2 if unit==Game.ruch.player_unit else unit.modulate
+		if unit.path.size()>1:
+			unit.path_time=min(1.0,unit.path_time+delta)
+			$Sprite3D2.global_position=sprite_offset+unit.path[0]+unit.path_time*(unit.path[1]-unit.path[0])
+		$Sprite3D2.flip_h=unit.dir==-1
 		#$Sprite3D2.texture=unit.texture

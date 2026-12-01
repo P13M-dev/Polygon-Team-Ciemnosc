@@ -22,17 +22,21 @@
 [ext_resource type="PackedScene" uid="uid://cxnecmkd1k81o" path="res://GameLogic/Board/Prototype/CardCastWidget/MenuWidget/menu_widget_scn.tscn" id="14_ef3u2"]
 [ext_resource type="Resource" uid="uid://doc0fgnvs7jds" path="res://GameLogic/Cards/collecion/water2.tres" id="14_kjjx7"]
 [ext_resource type="Texture2D" uid="uid://cn6gh25ok0pak" path="res://Assets/Game UI/game UI.png" id="15_5uupa"]
+[ext_resource type="Script" uid="uid://bptf7ib0h30fi" path="res://GameLogic/Board/Prototype/GameLoop/player_turn.gd" id="15_i6rpw"]
 [ext_resource type="Resource" uid="uid://dbeos8fpsus03" path="res://GameLogic/Cards/collecion/forest2.tres" id="15_i7l3v"]
 [ext_resource type="PackedScene" uid="uid://c7djsft6h15bt" path="res://GameLogic/Board/Prototype/CardCastWidget/CastWidget/cast_widget_scn.tscn" id="15_ooyk5"]
 [ext_resource type="Texture2D" uid="uid://du1qwiiqasvqj" path="res://Assets/Game UI/end turn.png" id="15_r8kem"]
 [ext_resource type="Texture2D" uid="uid://cbhx1qx002jev" path="res://Assets/Images/cards/frames/card_empty_v1.PNG" id="15_riajs"]
 [ext_resource type="Script" uid="uid://d0lgwgt6jkcay" path="res://GameLogic/Board/Prototype/card_direction_line.gd" id="15_sqilg"]
 [ext_resource type="Resource" uid="uid://dttawl042dwba" path="res://GameLogic/Cards/collecion/new_player.tres" id="15_xh3py"]
+[ext_resource type="Script" uid="uid://cvjklyr2lr306" path="res://GameLogic/Board/Prototype/GameLoop/enemy_get_damage.gd" id="16_1btp2"]
 [ext_resource type="Script" uid="uid://bqpv642xysmd3" path="res://GameLogic/Board/Prototype/change_2d_mode.gd" id="16_ag71y"]
 [ext_resource type="Texture2D" uid="uid://ben7vbxxpa8ji" path="res://Assets/Images/sprites/sprites units/sprites darkness/sprites darkness warriors/dark warrior empty/sprite_darkwarriorempty_default_v1.PNG" id="16_fxdx4"]
 [ext_resource type="Texture2D" uid="uid://gitccag1tkyc" path="res://Assets/Game UI/end turn_pressed.png" id="16_u4qnu"]
 [ext_resource type="Texture2D" uid="uid://ilb84g4jecen" path="res://Assets/Game UI/end turn_hover.png" id="17_i6rpw"]
 [ext_resource type="Script" uid="uid://eu62ag8wf7cd" path="res://GameLogic/Cards/unit_card.gd" id="17_q5ci2"]
+[ext_resource type="Script" uid="uid://hy5d67e0jaoi" path="res://GameLogic/Board/Prototype/GameLoop/enemy_move.gd" id="17_sgoko"]
+[ext_resource type="Script" uid="uid://cstdtqrsei87a" path="res://GameLogic/Board/Prototype/GameLoop/win_wave_check.gd" id="18_jaxhv"]
 [ext_resource type="Resource" uid="uid://c71ye3fnaeh6i" path="res://Resources/Units/flame_unit2.tres" id="18_qrdam"]
 [ext_resource type="Script" uid="uid://dcvvqe0r7acdw" path="res://GameLogic/LunchScene/deck_counter.gd" id="32_p78ok"]
 [ext_resource type="Texture2D" uid="uid://dcxhgyvtxo5p3" path="res://Assets/Game UI/deck.png" id="32_xh4nh"]
@@ -89,17 +93,24 @@ upgrade = SubResource("Resource_5p37r")
 deck = ExtResource("13_ipprl")
 wave = ExtResource("14_2gey6")
 
-[node name="END_TURN_Button" type="TextureButton" parent="GameManager" unique_id=463585131]
-offset_left = 1028.0
-offset_top = 363.0
-offset_right = 1147.0
-offset_bottom = 492.0
-texture_normal = ExtResource("15_r8kem")
-texture_pressed = ExtResource("16_u4qnu")
-texture_hover = ExtResource("17_i6rpw")
+[node name="GameLoop" type="Node" parent="GameManager" unique_id=1132199436]
 
-[node name="END_TURN_Button" type="TextureButton" parent="GameManager/END_TURN_Button" unique_id=733740413]
-layout_mode = 0
+[node name="PlayerTurn" type="Node" parent="GameManager/GameLoop" unique_id=1286788217]
+script = ExtResource("15_i6rpw")
+
+[node name="EnemyGetDamage" type="Node" parent="GameManager/GameLoop" unique_id=1597873543]
+script = ExtResource("16_1btp2")
+
+[node name="EnemyMove" type="Node" parent="GameManager/GameLoop" unique_id=1954799534]
+script = ExtResource("17_sgoko")
+
+[node name="EnemyGetDamage2" type="Node" parent="GameManager/GameLoop" unique_id=263554747]
+script = ExtResource("16_1btp2")
+
+[node name="WinWaveCheck" type="Node" parent="GameManager/GameLoop" unique_id=1599136794]
+script = ExtResource("18_jaxhv")
+
+[node name="END_TURN_Button" type="TextureButton" parent="GameManager" unique_id=463585131]
 offset_left = 1028.0
 offset_top = 363.0
 offset_right = 1147.0

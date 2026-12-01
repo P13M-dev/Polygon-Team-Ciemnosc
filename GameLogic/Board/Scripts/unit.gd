@@ -11,3 +11,6 @@ class_name Unit
 var sprite3D: Sprite3D
 var selected:bool=false
 @export var attack_texture: AnimatedTexture
+@export var path:Array[Vector3]=[]
+var path_time:float=0.0
+var dir:int=0

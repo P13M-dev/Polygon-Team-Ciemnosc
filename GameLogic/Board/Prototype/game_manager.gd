@@ -1,3 +1,4 @@
+class_name GameManager
 extends Node
 
 var is_player_turn:bool=true
@@ -13,9 +14,13 @@ signal update_board_signal()
 
 var is_shop:bool=false
 
+var request_show_deck : bool
+var request_show_discard : bool
+
 @onready var shop = $"../Shop"
 
 func _enter_tree() -> void:
+	Game.gm = self
 	if Game.deck!=null:
 		self.deck=Game.deck
 	if Game.wave!=null:
@@ -43,14 +48,7 @@ func _process(delta: float) -> void:
 	}
 	if not is_shop:
 		shop.visible=false
-		var current_mode_name:String=""
-		if Input.is_key_pressed(KEY_U):
-			current_mode_name="Trash"
-		else:
-			if Input.is_key_pressed(KEY_I):
-				current_mode_name="DECK"
-			else:
-				current_mode_name="Hand"
+		var current_mode_name = get_current_visible_zone()
 		if current_mode_name!="":
 				$"../Trash".visible=false
 				$"../Hand".visible=false
@@ -85,6 +83,13 @@ func _process(delta: float) -> void:
 				pos_y+=c.size.y
 		if Input.is_key_pressed(KEY_R):
 			end_shop()
+
+func get_current_visible_zone() -> String:
+	if Input.is_key_pressed(KEY_U) or request_show_discard:
+		return "Trash"
+	if Input.is_key_pressed(KEY_I) or request_show_deck:
+		return "DECK"
+	return "Hand"
 
 func show_shop() -> void:
 	is_shop=true

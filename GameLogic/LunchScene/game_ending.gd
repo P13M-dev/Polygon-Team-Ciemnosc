@@ -1,12 +1,19 @@
 extends Node
-var time=0.0
+var time:float=0.0
+var winning:bool=false
+func win()->void:
+	print("WWWWWWWWWWWWWww")
+	winning=true
 
 func _process(delta: float) -> void:
-	if  (not $"../BoardManager".is_enemy_life) or (not $"../BoardManager".is_player_life):
+	#if  (not $"../BoardManager".is_enemy_life) or (not $"../BoardManager".is_player_life):
+	if winning or (not $"../BoardManager".is_player_life):
 		print("DDDDD")
 		time+=delta
 		if time>0.3:
-			if not $"../BoardManager".is_enemy_life:
+			#if not $"../BoardManager".is_enemy_life:
+			#	$"../GameWIN".visible=true
+			if winning:
 				$"../GameWIN".visible=true
 			if not $"../BoardManager".is_player_life:
 				$"../GameOVER".visible=true

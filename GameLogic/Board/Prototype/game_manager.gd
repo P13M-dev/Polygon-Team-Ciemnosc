@@ -5,12 +5,15 @@ var is_player_turn:bool=true
 var anim_time:float=0.0
 var max_anim_time:float=1.0
 
+var wave_number=0
+
 signal update_board_signal()
 
 @export var empty_card:PackedScene
 @export var upgrade:UpgradeCardCollection
 @export var deck:CardDeck
 @export var wave:WaveResource
+@export var wave2:WaveResource
 
 var is_shop:bool=false
 
@@ -68,7 +71,10 @@ func _process(delta: float) -> void:
 			anim_time+=delta
 			if anim_time>max_anim_time:
 				is_player_turn=true
-				new_turn()
+				if not Game.bm.is_enemy_life:
+					next_wave()
+				else:
+					new_turn()
 		$EnemyTurnSplash.visible=not is_player_turn
 	else:
 		$"../Trash".visible=false
@@ -115,8 +121,8 @@ func new_turn() -> void:
 		$"../Mana".mana=$"../Mana".max_mana
 		var numer_draw:int=3
 		if turn_num==2:
-			show_shop()
-			shop.get_node("CardsToAdd").spawn(empty_card,upgrade)
+			#show_shop()
+			#shop.get_node("CardsToAdd").spawn(empty_card,upgrade)
 			return
 		for i in range(numer_draw):
 			if $"../Deck".get_child_count()==0:
@@ -125,7 +131,14 @@ func new_turn() -> void:
 			print("DRAW")
 			$"../Deck".get_child(0).reparent($"../Hand")
 	
-
+func next_wave()->void:
+	wave_number+=1
+	if wave_number==1:
+		shop.get_node("CardsToAdd").spawn(empty_card,upgrade)
+		show_shop()
+		Game.bm.spawn_wave(wave2)
+	else:
+		$"../GameEnding".win()
 
 func shuffle() -> void:
 	var ssize:int=$"../Trash".get_child_count()

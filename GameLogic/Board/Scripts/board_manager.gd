@@ -26,6 +26,17 @@ func _enter_tree() -> void:
 @export var fire:TileEntityResource
 var is_player_life=true
 var is_enemy_life=true
+
+@export var unit_die_partile:PackedScene
+func show_die(t:Tile,elemental:TileEntity.Type)->void:
+	var ud:UnitDie=unit_die_partile.instantiate()
+	t.add_child(ud)
+	print("SHOWWWWWWWWWWwww")
+	var c:Color=Color.LIGHT_SEA_GREEN
+	if elemental==TileEntity.Type.FIRE:
+		c=Color.RED
+	ud.set_up(t.unit.texture,c)
+
 func update_board()->void:
 	#this is random placeholder effect 
 	#TODO replace with fire spread
@@ -48,10 +59,13 @@ func update_board()->void:
 			if t.unit!=null:
 				var unit_type:Elemental.Type=t.unit.type
 				if unit_type==Elemental.Type.FIRE and t.has_entity(TileEntity.Type.PUDDLE):
+					show_die(t,TileEntity.Type.PUDDLE)
 					t.unit=null
 				if unit_type==Elemental.Type.FOREST and t.has_entity(TileEntity.Type.FIRE):
+					show_die(t,TileEntity.Type.FIRE)
 					t.unit=null
 				if unit_type==Elemental.Type.PUDDLE and t.has_entity(TileEntity.Type.FIRE):
+					show_die(t,TileEntity.Type.FIRE)
 					t.unit=null
 	var ar:Array[Vector2i]=[]
 	for x in range(0,board_width):
@@ -244,6 +258,10 @@ func _ready() -> void:
 			tiles[7][3].make_entity(preload("res://GameLogic/Board/Resources/TileEntities/rock_entity_resource.tres").duplicate())
 		
 		tiles[5][5].add_unit(hero.duplicate())
+		spawn_wave($"../GameManager".wave)
+
+
+func spawn_wave(w:WaveResource)->void:
 		var ps:Array[Vector2i]=[
 			Vector2i(3,0),Vector2i(6,0),Vector2i(3,9),Vector2i(6,9),
 			Vector2i(0,3),Vector2i(0,6),Vector2i(9,3),Vector2i(9,6),
@@ -251,7 +269,7 @@ func _ready() -> void:
 			Vector2i(0,2),Vector2i(0,7),Vector2i(9,2),Vector2i(9,7),
 			]
 		var eid:int=0
-		for e:Unit in $"../GameManager".wave.enemies:
+		for e:Unit in w.enemies:
 			eid+=1
 			var pi:Vector2i=ps[eid]
 			tiles[pi.x][pi.y].add_unit(e.duplicate())

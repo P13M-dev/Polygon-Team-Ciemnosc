@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://gtxw11kir7xt" path="res://Assets/Images/squares/square empty/sqr.png" id="4_oqpka"]
 [ext_resource type="Texture2D" uid="uid://c2jaext0tyst1" path="res://Assets/Images/sprites/sprites elemental/sprite fire/fire.png" id="5_57p7g"]
 [ext_resource type="Texture2D" uid="uid://cuqicm43cjh13" path="res://Assets/Images/sprites/sprites units/TEST_wojownik.png" id="6_l8pba"]
+[ext_resource type="PackedScene" uid="uid://dg37aui4ijxah" path="res://GameLogic/Board/Prototype/leftovers/unit_die.tscn" id="7_iwjoj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57p7g"]
 albedo_texture = ExtResource("4_oqpka")
@@ -49,3 +50,6 @@ flip_h = true
 pixel_size = 0.05
 billboard = 1
 texture = ExtResource("6_l8pba")
+
+[node name="Node3D2" parent="." unique_id=998613283 instance=ExtResource("7_iwjoj")]
+visible = false

@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="UnitCard" format=3 uid="uid://dttawl042dwba"]
 
-[ext_resource type="Texture2D" uid="uid://cbhx1qx002jev" path="res://Assets/Images/cards/frames/card_empty_v1.PNG" id="1_ye7e0"]
+[ext_resource type="Texture2D" uid="uid://cbhx1qx002jev" path="res://Graphics/Cards/Frames/card_empty_v1.PNG" id="1_ye7e0"]
 [ext_resource type="Script" uid="uid://eu62ag8wf7cd" path="res://GameLogic/Cards/unit_card.gd" id="1_yv533"]
-[ext_resource type="Texture2D" uid="uid://ben7vbxxpa8ji" path="res://Assets/Images/sprites/sprites units/sprites darkness/sprites darkness warriors/dark warrior empty/sprite_darkwarriorempty_default_v1.PNG" id="2_ye7e0"]
+[ext_resource type="Texture2D" uid="uid://ben7vbxxpa8ji" path="res://Graphics/Board/Units/dark warrior empty/sprite_darkwarriorempty_default_v1.PNG" id="2_ye7e0"]
 [ext_resource type="Resource" uid="uid://blg636lrn7p7r" path="res://Resources/Units/player_unit.tres" id="3_f1g1r"]
 
 [resource]

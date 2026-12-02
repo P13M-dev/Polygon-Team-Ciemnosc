@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://dg37aui4ijxah"]
 
 [ext_resource type="Script" uid="uid://caimj5dhy8ov0" path="res://GameLogic/Board/Prototype/leftovers/unit_die.gd" id="1_4n0wr"]
-[ext_resource type="Shader" uid="uid://c7go2klh1kb6j" path="res://Assets/shader/fire.gdshader" id="1_rylj7"]
-[ext_resource type="Texture2D" uid="uid://cuqicm43cjh13" path="res://Assets/Images/sprites/sprites units/TEST_wojownik.png" id="2_4n0wr"]
+[ext_resource type="Shader" uid="uid://c7go2klh1kb6j" path="res://Graphics/Shaders/fire.gdshader" id="1_rylj7"]
+[ext_resource type="Texture2D" uid="uid://cuqicm43cjh13" path="res://Graphics/Board/Units/light warrior empty/TEST_wojownik.png" id="2_4n0wr"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_b24ox"]
 viewport_path = NodePath("SubViewport")

@@ -7,7 +7,7 @@
 [ext_resource type="Resource" uid="uid://dbeos8fpsus03" path="res://GameLogic/Cards/collecion/forest2.tres" id="4_uiafs"]
 [ext_resource type="Resource" uid="uid://doc0fgnvs7jds" path="res://GameLogic/Cards/collecion/water2.tres" id="5_qwuhj"]
 [ext_resource type="Resource" uid="uid://3t5efwg65khi" path="res://GameLogic/Cards/collecion/select_card.tres" id="5_uiafs"]
-[ext_resource type="Texture2D" uid="uid://dgfap685hh3j6" path="res://Assets/Images/sprites/sprites elemental/sprite sacrum/sprite_sacrum_v1.png" id="6_7wvpm"]
+[ext_resource type="Texture2D" uid="uid://dgfap685hh3j6" path="res://Graphics/Board/Effects/sprite_sacrum_v1.png" id="6_7wvpm"]
 [ext_resource type="Script" uid="uid://dyrl5iijndsgk" path="res://GameLogic/Cards/card_deck.gd" id="7_4q41j"]
 [ext_resource type="Script" uid="uid://dpc4k6lmu238h" path="res://GameLogic/Cards/UpgradeCardCollection/UpgradeCardCollection.gd" id="8_h2ys2"]
 [ext_resource type="Resource" uid="uid://cc5mspxbmpgle" path="res://GameLogic/Cards/collecion/fire2.tres" id="9_180rj"]

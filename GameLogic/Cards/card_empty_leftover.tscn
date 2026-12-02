@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bq2hwuyo2uxlb"]
 
-[ext_resource type="Shader" uid="uid://bm6tmdj841x4l" path="res://Assets/shader/card_destroy.gdshader" id="1_v7vmn"]
+[ext_resource type="Shader" uid="uid://bm6tmdj841x4l" path="res://Graphics/Shaders/card_destroy.gdshader" id="1_v7vmn"]
 [ext_resource type="Script" uid="uid://4rwtlxt30cpr" path="res://GameLogic/Board/Prototype/leftovers/card_empty_leftover.gd" id="2_uycmk"]
 [ext_resource type="PackedScene" uid="uid://b52werdtbj7jy" path="res://GameLogic/Cards/card_empty.tscn" id="3_ac5u0"]
 

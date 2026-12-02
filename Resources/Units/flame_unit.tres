@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="Unit" format=3 uid="uid://dmjw0ox80ir7n"]
 
-[ext_resource type="Texture2D" uid="uid://be2qlvghw1km7" path="res://Assets/Animation/ani_fire.tres" id="1_7woy4"]
+[ext_resource type="Texture2D" uid="uid://be2qlvghw1km7" path="res://Graphics/Board/Units/light warrior fire/anim_lightwarriorfire_attack.tres" id="1_7woy4"]
 [ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://GameLogic/Board/Scripts/unit.gd" id="1_mg7uv"]
-[ext_resource type="Texture2D" uid="uid://dntoyo0oxmst4" path="res://Assets/Images/sprites/sprites units/sprites light/sprite light warriors/light warrior fire/sprite_lightwarriorfire_default_v1.PNG" id="2_mg7uv"]
-[ext_resource type="Texture2D" uid="uid://dqdwo228cwdut" path="res://Assets/Animation/f_walk.tres" id="4_ou1ce"]
+[ext_resource type="Texture2D" uid="uid://dntoyo0oxmst4" path="res://Graphics/Board/Units/light warrior fire/sprite_lightwarriorfire_default_v1.PNG" id="2_mg7uv"]
+[ext_resource type="Texture2D" uid="uid://dqdwo228cwdut" path="res://Graphics/Board/Units/light warrior fire/anim_lightwarriorfire_walk.tres" id="4_ou1ce"]
 
 [resource]
 script = ExtResource("1_mg7uv")

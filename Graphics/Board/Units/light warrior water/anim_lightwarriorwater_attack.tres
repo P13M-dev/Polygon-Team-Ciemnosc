@@ -1,0 +1,14 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://cysketih3qx4v"]
+
+[ext_resource type="Texture2D" uid="uid://b6k7af58v1f6l" path="res://Graphics/Board/Units/light warrior water/sprite_lightwarriorwater_aim_v1.PNG" id="1_uny6r"]
+[ext_resource type="Texture2D" uid="uid://bgdmrw05sq6dk" path="res://Graphics/Board/Units/light warrior water/sprite_lightwarriorwater_attack_v1.PNG" id="2_7nxdc"]
+[ext_resource type="Texture2D" uid="uid://bi3wjem6x4b8m" path="res://Graphics/Board/Units/light warrior water/sprite_lightwarriorwater_default_v1.PNG" id="3_cloyi"]
+
+[resource]
+frames = 3
+frame_0/texture = ExtResource("1_uny6r")
+frame_0/duration = 0.1
+frame_1/texture = ExtResource("2_7nxdc")
+frame_1/duration = 0.1
+frame_2/texture = ExtResource("3_cloyi")
+frame_2/duration = 0.1

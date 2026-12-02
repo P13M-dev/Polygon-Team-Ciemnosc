@@ -42,6 +42,7 @@ func _ready() -> void:
 				cn.card=c[i]
 				parent.add_child(cn)
 var is_player_turn_old:bool=true
+@export var card_pos_anim:=true
 func _process(delta: float) -> void:
 
 	var map:Dictionary={
@@ -61,8 +62,11 @@ func _process(delta: float) -> void:
 
 		var pos_x:float=300.0
 		for c:CardNode in map[current_mode_name].get_children():
-			c.position.x=pos_x
-			c.position.y=0.0
+			var goal_position:=Vector2(pos_x,0.0)
+			if card_pos_anim:
+				c.position+=(goal_position-c.position)*min(1.0,delta*3.0)
+			else:
+				c.position=goal_position
 			pos_x+=c.size.x+10.0
 		if not is_player_turn:
 			if is_player_turn_old!=is_player_turn:
@@ -120,10 +124,10 @@ func new_turn() -> void:
 		turn_num+=1
 		$"../Mana".mana=$"../Mana".max_mana
 		var numer_draw:int=3
-		if turn_num==2:
+		#if turn_num==2:
 			#show_shop()
 			#shop.get_node("CardsToAdd").spawn(empty_card,upgrade)
-			return
+		#	return
 		for i in range(numer_draw):
 			if $"../Deck".get_child_count()==0:
 				shuffle()

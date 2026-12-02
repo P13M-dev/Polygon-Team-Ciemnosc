@@ -1,0 +1,19 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://cgamy0mog3g22"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_5fd1a"]
+load_path = "res://.godot/imported/sprite_lightwarriornature_run1_v1.PNG-f171de42ae5a3e89e6f42ac54412667b.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_4vvcb"]
+load_path = "res://.godot/imported/sprite_lightwarriornature_run2_v1.PNG-85a4cd96b16fc95e9e876849391c550c.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_u8bny"]
+load_path = "res://.godot/imported/sprite_lightwarriornature_run3_v1.PNG-ddcd624ae775912c2b59109159072d44.ctex"
+
+[resource]
+frames = 3
+frame_0/texture = SubResource("CompressedTexture2D_5fd1a")
+frame_0/duration = 0.1
+frame_1/texture = SubResource("CompressedTexture2D_4vvcb")
+frame_1/duration = 0.1
+frame_2/texture = SubResource("CompressedTexture2D_u8bny")
+frame_2/duration = 0.1

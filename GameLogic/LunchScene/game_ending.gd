@@ -10,12 +10,12 @@ func _process(delta: float) -> void:
 	if winning or (not $"../BoardManager".is_player_life):
 		print("DDDDD")
 		time+=delta
-		if time>0.3:
+		if time>0.6:
 			#if not $"../BoardManager".is_enemy_life:
 			#	$"../GameWIN".visible=true
 			if winning:
 				$"../GameWIN".visible=true
 			if not $"../BoardManager".is_player_life:
 				$"../GameOVER".visible=true
-		if time>1.5:
+		if time>1.8:
 			get_tree().reload_current_scene()

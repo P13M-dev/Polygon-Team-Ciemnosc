@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://c8inogqodo075" path="res://GameLogic/Cards/card_select_and_spawn.gd" id="1_p75ir"]
 [ext_resource type="Texture2D" uid="uid://dbirwerge3ke1" path="res://Assets/Images/cards/frames/card_sacrum_v1.PNG" id="1_sturr"]
 [ext_resource type="Resource" uid="uid://ctcm8wb53verh" path="res://GameLogic/Board/Resources/TileEntities/fire_entity_resource.tres" id="2_3w54p"]
-[ext_resource type="Texture2D" uid="uid://8l8cw5b0sxad" path="res://Assets/Graphics/ciemnosc1024.png" id="2_mhd7l"]
 [ext_resource type="Resource" uid="uid://br065hkuxn23m" path="res://GameLogic/Board/Resources/TileEntities/rock_entity_resource.tres" id="3_qxg5d"]
 [ext_resource type="Resource" uid="uid://bulscwktoy7kr" path="res://GameLogic/Board/Resources/TileEntities/nature_entity_resource.tres" id="4_jybe2"]
+[ext_resource type="Texture2D" uid="uid://45kxhhoswuij" path="res://Assets/Images/cards/illustrations/illustration_cast_v1.PNG" id="5_3w54p"]
 
 [resource]
 script = ExtResource("1_p75ir")
-image = ExtResource("2_mhd7l")
+image = ExtResource("5_3w54p")
 enitity1 = ExtResource("2_3w54p")
 enitity1str = "Ogień"
 enitity2 = ExtResource("3_qxg5d")

@@ -65,10 +65,10 @@ wave = ExtResource("6_whcux")
 
 [node name="PlayDeckButton4" type="TextureButton" parent="ColorRect" unique_id=1875762400]
 layout_mode = 0
-offset_left = 55.0
-offset_top = 34.0
-offset_right = 257.0
-offset_bottom = 249.0
+offset_left = 75.0
+offset_top = -242.0
+offset_right = 277.0
+offset_bottom = -27.0
 texture_normal = ExtResource("1_wg0be")
 ignore_texture_size = true
 stretch_mode = 0

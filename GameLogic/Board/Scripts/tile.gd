@@ -89,7 +89,7 @@ func _process(delta: float) -> void:
 		at+=delta
 		$Sprite3D2.visible=true
 		if unit.attack_texture!=null and at<2.0:
-			$Sprite3D2.texture=unit.attack_texture
+			$Sprite3D2.texture=unit.walk_texture if Game.bm.is_player_life else unit.attack_texture
 		else:
 			$Sprite3D2.texture=unit.texture
 		#$Sprite3D2.texture=unit.texture if (at>1.0 or unit.attack_texture==null) else unit.attack_texture

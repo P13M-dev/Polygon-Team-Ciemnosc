@@ -14,3 +14,4 @@ var selected:bool=false
 @export var path:Array[Vector3]=[]
 var path_time:float=0.0
 var dir:int=0
+@export var walk_texture: AnimatedTexture

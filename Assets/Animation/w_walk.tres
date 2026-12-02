@@ -1,0 +1,19 @@
+[gd_resource type="AnimatedTexture" format=3 uid="uid://dgvck837qleyi"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sa424"]
+load_path = "res://.godot/imported/sprite_lightwarriorwater_run1_v1.PNG-1eef4d28ca5729c60d7bae5116eaf7e1.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_b2cen"]
+load_path = "res://.godot/imported/sprite_lightwarriorwater_run2_v1.PNG-f12fa3d26bc7f2ab0fc3da7abd4eb4d3.ctex"
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_fip2p"]
+load_path = "res://.godot/imported/sprite_lightwarriorwater_run3_v1.PNG-a95eb1c344a0b0c3b7316dbd5c9cd012.ctex"
+
+[resource]
+frames = 3
+frame_0/texture = SubResource("CompressedTexture2D_sa424")
+frame_0/duration = 0.1
+frame_1/texture = SubResource("CompressedTexture2D_b2cen")
+frame_1/duration = 0.1
+frame_2/texture = SubResource("CompressedTexture2D_fip2p")
+frame_2/duration = 0.1

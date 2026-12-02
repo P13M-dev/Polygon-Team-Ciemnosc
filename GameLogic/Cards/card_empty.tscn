@@ -41,10 +41,10 @@ text = "EFECT FIRE"
 
 [node name="TextureRect2" type="TextureRect" parent="." unique_id=1020848538]
 layout_mode = 0
-offset_left = 41.0
-offset_top = 29.0
-offset_right = 81.0
-offset_bottom = 69.0
+offset_left = 13.0
+offset_top = 15.0
+offset_right = 101.0
+offset_bottom = 86.0
 expand_mode = 1
 
 [node name="Label2" type="RichTextLabel" parent="." unique_id=1448520526]

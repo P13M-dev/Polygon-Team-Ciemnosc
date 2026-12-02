@@ -7,6 +7,14 @@
 [ext_resource type="Resource" uid="uid://bpjtb147cwgst" path="res://Game/proto/test_dect2.tres" id="5_cb8xy"]
 [ext_resource type="Texture2D" uid="uid://j0jdepcbtl88" path="res://Assets/Graphics/icon_enemy_tricolorspears.PNG" id="6_bunmu"]
 [ext_resource type="Resource" uid="uid://cs2pqbfgbx8wx" path="res://Game/proto/test_enemies2.tres" id="6_whcux"]
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://GameLogic/Board/Scripts/unit.gd" id="8_i2bmo"]
+[ext_resource type="Resource" uid="uid://cdnu3uu64rbnm" path="res://Resources/Units/nature_unit.tres" id="9_yumsb"]
+[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://GameLogic/Board/WaveResource.gd" id="10_npm0e"]
+
+[sub_resource type="Resource" id="Resource_jr4oh"]
+script = ExtResource("10_npm0e")
+enemies = Array[ExtResource("8_i2bmo")]([ExtResource("9_yumsb"), ExtResource("9_yumsb")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"
 
 [node name="MenuTmpConfig" type="Node" unique_id=1938854120]
 
@@ -54,6 +62,19 @@ stretch_mode = 0
 script = ExtResource("2_3oh6i")
 deck = ExtResource("5_cb8xy")
 wave = ExtResource("6_whcux")
+
+[node name="PlayDeckButton4" type="TextureButton" parent="ColorRect" unique_id=1875762400]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 34.0
+offset_right = 257.0
+offset_bottom = 249.0
+texture_normal = ExtResource("1_wg0be")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_3oh6i")
+deck = ExtResource("3_j6tjo")
+wave = SubResource("Resource_jr4oh")
 
 [node name="Label" type="Label" parent="." unique_id=1371554126]
 anchors_preset = 5

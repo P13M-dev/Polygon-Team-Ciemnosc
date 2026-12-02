@@ -78,15 +78,23 @@ func _process(_delta: float) -> void:
 								current_widgets[wid].on_play(active_card.card,wRes[wid])
 							#Call the card
 							#card.
+							make_ani(active_card)
 							active_card.card.cast(wRes)
 							if not active_card.card.exile:
 								active_card.reparent($"../Trash")
 							else:
 								active_card.reparent($"../Exile")
+							make_ani(active_card)
 							$"../Mana".mana-=1
 							active_card=null
 							current_widgets=[]
-				
+@export var card_leftover:PackedScene
+func make_ani(active_card:CardNode)->void:
+	var cl:TextureRect=card_leftover.instantiate()
+	$"../HandAnim".add_child(cl)
+	cl.position=active_card.position
+	cl.set_up(active_card.card)
+	
 func _process2(_delta: float) -> void:
 	if Input.is_action_just_pressed("mouse_click"):
 		if (true) if active_card==null else (not active_card.card is MovementCard):

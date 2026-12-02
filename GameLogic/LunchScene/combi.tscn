@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://b52werdtbj7jy" path="res://GameLogic/Cards/card_empty.tscn" id="4_2f3ga"]
 [ext_resource type="Resource" uid="uid://ctcm8wb53verh" path="res://GameLogic/Board/Resources/TileEntities/fire_entity_resource.tres" id="4_gd2sq"]
 [ext_resource type="Script" uid="uid://fpmeilx3p5c6" path="res://GameLogic/Cards/card_resource.gd" id="5_4n2ge"]
+[ext_resource type="PackedScene" uid="uid://dg37aui4ijxah" path="res://GameLogic/Board/Prototype/leftovers/unit_die.tscn" id="5_sgoko"]
 [ext_resource type="Resource" uid="uid://blg636lrn7p7r" path="res://Resources/Units/player_unit.tres" id="5_sqilg"]
 [ext_resource type="Resource" uid="uid://dmjw0ox80ir7n" path="res://Resources/Units/flame_unit.tres" id="6_ag71y"]
 [ext_resource type="Script" uid="uid://dpc4k6lmu238h" path="res://GameLogic/Cards/UpgradeCardCollection/UpgradeCardCollection.gd" id="7_xh3py"]
@@ -32,16 +33,20 @@
 [ext_resource type="Script" uid="uid://cvjklyr2lr306" path="res://GameLogic/Board/Prototype/GameLoop/enemy_get_damage.gd" id="16_1btp2"]
 [ext_resource type="Script" uid="uid://bqpv642xysmd3" path="res://GameLogic/Board/Prototype/change_2d_mode.gd" id="16_ag71y"]
 [ext_resource type="Texture2D" uid="uid://ben7vbxxpa8ji" path="res://Assets/Images/sprites/sprites units/sprites darkness/sprites darkness warriors/dark warrior empty/sprite_darkwarriorempty_default_v1.PNG" id="16_fxdx4"]
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://GameLogic/Board/Scripts/unit.gd" id="16_jr4oh"]
 [ext_resource type="Texture2D" uid="uid://gitccag1tkyc" path="res://Assets/Game UI/end turn_pressed.png" id="16_u4qnu"]
 [ext_resource type="Texture2D" uid="uid://ilb84g4jecen" path="res://Assets/Game UI/end turn_hover.png" id="17_i6rpw"]
 [ext_resource type="Script" uid="uid://eu62ag8wf7cd" path="res://GameLogic/Cards/unit_card.gd" id="17_q5ci2"]
 [ext_resource type="Script" uid="uid://hy5d67e0jaoi" path="res://GameLogic/Board/Prototype/GameLoop/enemy_move.gd" id="17_sgoko"]
+[ext_resource type="Resource" uid="uid://cdnu3uu64rbnm" path="res://Resources/Units/nature_unit.tres" id="17_tiiva"]
+[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://GameLogic/Board/WaveResource.gd" id="18_cn1eh"]
 [ext_resource type="Script" uid="uid://cstdtqrsei87a" path="res://GameLogic/Board/Prototype/GameLoop/win_wave_check.gd" id="18_jaxhv"]
 [ext_resource type="Resource" uid="uid://c71ye3fnaeh6i" path="res://Resources/Units/flame_unit2.tres" id="18_qrdam"]
 [ext_resource type="Script" uid="uid://dcvvqe0r7acdw" path="res://GameLogic/LunchScene/deck_counter.gd" id="32_p78ok"]
 [ext_resource type="Texture2D" uid="uid://dcxhgyvtxo5p3" path="res://Assets/Game UI/deck.png" id="32_xh4nh"]
 [ext_resource type="Script" uid="uid://bysv4rvh6bwj5" path="res://GameLogic/LunchScene/game_ending.gd" id="34_mxl7e"]
 [ext_resource type="Script" uid="uid://bw07wc7pvp6v1" path="res://GameLogic/LunchScene/discard_counter.gd" id="34_r8kem"]
+[ext_resource type="PackedScene" uid="uid://bq2hwuyo2uxlb" path="res://GameLogic/Cards/card_empty_leftover.tscn" id="34_tiiva"]
 [ext_resource type="Texture2D" uid="uid://bj1qwdhrok5yj" path="res://Assets/Game UI/discard pile.png" id="35_u4qnu"]
 
 [sub_resource type="Resource" id="Resource_5p37r"]
@@ -49,6 +54,11 @@ script = ExtResource("7_xh3py")
 posibilities = Array[ExtResource("5_4n2ge")]([ExtResource("14_kjjx7"), ExtResource("8_4n2ge")])
 count = 2
 metadata/_custom_type_script = "uid://dpc4k6lmu238h"
+
+[sub_resource type="Resource" id="Resource_sgoko"]
+script = ExtResource("18_cn1eh")
+enemies = Array[ExtResource("16_jr4oh")]([ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"
 
 [sub_resource type="Resource" id="Resource_ef3u2"]
 script = ExtResource("17_q5ci2")
@@ -72,6 +82,7 @@ ray = NodePath("../BoardManager/RayCast3D")
 script = ExtResource("2_4n2ge")
 rock = ExtResource("4_1chki")
 fire = ExtResource("4_gd2sq")
+unit_die_partile = ExtResource("5_sgoko")
 hero = ExtResource("5_sqilg")
 enemy = ExtResource("6_ag71y")
 
@@ -92,6 +103,7 @@ empty_card = ExtResource("4_2f3ga")
 upgrade = SubResource("Resource_5p37r")
 deck = ExtResource("13_ipprl")
 wave = ExtResource("14_2gey6")
+wave2 = SubResource("Resource_sgoko")
 
 [node name="GameLoop" type="Node" parent="GameManager" unique_id=1132199436]
 
@@ -287,6 +299,7 @@ script = ExtResource("12_ef3u2")
 mouse = NodePath("../3dMouse")
 library = NodePath("../WidgetLibrary")
 rm = NodePath("../RuchManager")
+card_leftover = ExtResource("34_tiiva")
 
 [node name="Card10" parent="Hand" unique_id=283247813 instance=ExtResource("4_2f3ga")]
 layout_mode = 0
@@ -320,6 +333,16 @@ offset_top = 11.0
 offset_right = 853.0
 offset_bottom = 190.0
 card = ExtResource("14_kjjx7")
+
+[node name="HandAnim" type="Control" parent="." unique_id=1730353059]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -181.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="Trash" type="Control" parent="." unique_id=749869203]
 visible = false

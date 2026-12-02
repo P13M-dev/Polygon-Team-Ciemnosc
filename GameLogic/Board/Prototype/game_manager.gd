@@ -5,12 +5,15 @@ var is_player_turn:bool=true
 var anim_time:float=0.0
 var max_anim_time:float=1.0
 
+var wave_number=0
+
 signal update_board_signal()
 
 @export var empty_card:PackedScene
 @export var upgrade:UpgradeCardCollection
 @export var deck:CardDeck
 @export var wave:WaveResource
+@export var wave2:WaveResource
 
 var is_shop:bool=false
 
@@ -39,6 +42,7 @@ func _ready() -> void:
 				cn.card=c[i]
 				parent.add_child(cn)
 var is_player_turn_old:bool=true
+@export var card_pos_anim:=true
 func _process(delta: float) -> void:
 
 	var map:Dictionary={
@@ -58,8 +62,11 @@ func _process(delta: float) -> void:
 
 		var pos_x:float=300.0
 		for c:CardNode in map[current_mode_name].get_children():
-			c.position.x=pos_x
-			c.position.y=0.0
+			var goal_position:=Vector2(pos_x,0.0)
+			if card_pos_anim:
+				c.position+=(goal_position-c.position)*min(1.0,delta*3.0)
+			else:
+				c.position=goal_position
 			pos_x+=c.size.x+10.0
 		if not is_player_turn:
 			if is_player_turn_old!=is_player_turn:
@@ -68,7 +75,10 @@ func _process(delta: float) -> void:
 			anim_time+=delta
 			if anim_time>max_anim_time:
 				is_player_turn=true
-				new_turn()
+				if not Game.bm.is_enemy_life:
+					next_wave()
+				else:
+					new_turn()
 		$EnemyTurnSplash.visible=not is_player_turn
 	else:
 		$"../Trash".visible=false
@@ -114,10 +124,10 @@ func new_turn() -> void:
 		turn_num+=1
 		$"../Mana".mana=$"../Mana".max_mana
 		var numer_draw:int=3
-		if turn_num==2:
-			show_shop()
-			shop.get_node("CardsToAdd").spawn(empty_card,upgrade)
-			return
+		#if turn_num==2:
+			#show_shop()
+			#shop.get_node("CardsToAdd").spawn(empty_card,upgrade)
+		#	return
 		for i in range(numer_draw):
 			if $"../Deck".get_child_count()==0:
 				shuffle()
@@ -125,7 +135,14 @@ func new_turn() -> void:
 			print("DRAW")
 			$"../Deck".get_child(0).reparent($"../Hand")
 	
-
+func next_wave()->void:
+	wave_number+=1
+	if wave_number==1:
+		shop.get_node("CardsToAdd").spawn(empty_card,upgrade)
+		show_shop()
+		Game.bm.spawn_wave(wave2)
+	else:
+		$"../GameEnding".win()
 
 func shuffle() -> void:
 	var ssize:int=$"../Trash".get_child_count()

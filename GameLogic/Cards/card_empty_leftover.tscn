@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bq2hwuyo2uxlb"]
+
+[ext_resource type="Shader" uid="uid://bm6tmdj841x4l" path="res://Assets/shader/card_destroy.gdshader" id="1_v7vmn"]
+[ext_resource type="Script" uid="uid://4rwtlxt30cpr" path="res://GameLogic/Board/Prototype/leftovers/card_empty_leftover.gd" id="2_uycmk"]
+[ext_resource type="PackedScene" uid="uid://b52werdtbj7jy" path="res://GameLogic/Cards/card_empty.tscn" id="3_ac5u0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xfnnq"]
+shader = ExtResource("1_v7vmn")
+shader_parameter/d = -0.1
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_xfnnq"]
+viewport_path = NodePath("SubViewport")
+
+[node name="CardLeftover" type="TextureRect" unique_id=1034023940]
+material = SubResource("ShaderMaterial_xfnnq")
+offset_left = 944.0
+offset_right = 1072.0
+offset_bottom = 179.0
+texture = SubResource("ViewportTexture_xfnnq")
+script = ExtResource("2_uycmk")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=684173778]
+size = Vector2i(128, 179)
+
+[node name="Card7" parent="SubViewport" unique_id=283247813 instance=ExtResource("3_ac5u0")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 0.0
+offset_right = 0.0
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 2

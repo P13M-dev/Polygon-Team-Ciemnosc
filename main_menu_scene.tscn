@@ -7,9 +7,9 @@
 [ext_resource type="Resource" uid="uid://bpjtb147cwgst" path="res://Content/Decks/test_deck2.tres" id="5_7s77t"]
 [ext_resource type="Texture2D" uid="uid://j0jdepcbtl88" path="res://Graphics/UI/Menu/icon_enemy_tricolorspears.PNG" id="6_8i0bo"]
 [ext_resource type="Resource" uid="uid://cs2pqbfgbx8wx" path="res://Content/Waves/test_enemies2.tres" id="7_jcv7h"]
-[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Scripts/unit.gd" id="8_j275c"]
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Unit/unit_resource.gd" id="8_j275c"]
 [ext_resource type="Resource" uid="uid://cdnu3uu64rbnm" path="res://Content/Units/nature_unit.tres" id="9_u5mbx"]
-[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/Board/WaveResource.gd" id="10_r23f0"]
+[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/DataDefinitions/WaveResource.gd" id="10_r23f0"]
 
 [sub_resource type="Resource" id="Resource_jr4oh"]
 script = ExtResource("10_r23f0")

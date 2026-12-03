@@ -1,52 +1,46 @@
 [gd_scene format=3 uid="uid://dfxcy2x554w3c"]
 
-[ext_resource type="Script" uid="uid://bf67go8wabsda" path="res://Logic/Board/Prototype/3d_mouse.gd" id="1_2f3ga"]
-[ext_resource type="Script" uid="uid://c3gwxs3egci3b" path="res://Logic/Board/Prototype/ruch_manager.gd" id="1_4n2ge"]
-[ext_resource type="Script" uid="uid://dlhtqremb2urf" path="res://Logic/Board/board_manager.gd" id="2_4n2ge"]
+[ext_resource type="PackedScene" uid="uid://b5ocar3tlp0i3" path="res://Logic/Board/board_manager.tscn" id="1_xwjhp"]
+[ext_resource type="PackedScene" uid="uid://bjjvbsodip5ac" path="res://Logic/UI/CardWidgets/MoveWidget/move_widget.tscn" id="2_xwjhp"]
 [ext_resource type="Script" uid="uid://csyx7xn6oqwtp" path="res://Logic/game_manager.gd" id="3_1chki"]
-[ext_resource type="Resource" uid="uid://br065hkuxn23m" path="res://Content/Effects/rock_entity_resource.tres" id="4_1chki"]
-[ext_resource type="PackedScene" uid="uid://b52werdtbj7jy" path="res://Logic/Cards/card_empty.tscn" id="4_2f3ga"]
-[ext_resource type="Resource" uid="uid://ctcm8wb53verh" path="res://Content/Effects/fire_entity_resource.tres" id="4_gd2sq"]
-[ext_resource type="Script" uid="uid://fpmeilx3p5c6" path="res://Logic/Cards/card_resource.gd" id="5_4n2ge"]
-[ext_resource type="PackedScene" uid="uid://dg37aui4ijxah" path="res://Logic/Board/Prototype/leftovers/unit_die.tscn" id="5_sgoko"]
-[ext_resource type="Resource" uid="uid://blg636lrn7p7r" path="res://Content/Units/player_unit.tres" id="5_sqilg"]
-[ext_resource type="Resource" uid="uid://dmjw0ox80ir7n" path="res://Content/Units/flame_unit.tres" id="6_ag71y"]
-[ext_resource type="Script" uid="uid://dpc4k6lmu238h" path="res://Logic/Cards/UpgradeCardCollection/UpgradeCardCollection.gd" id="7_xh3py"]
+[ext_resource type="PackedScene" uid="uid://b52werdtbj7jy" path="res://Logic/UI/Card/card_node.tscn" id="4_2f3ga"]
+[ext_resource type="Script" uid="uid://fpmeilx3p5c6" path="res://Logic/DataDefinitions/Cards/card_base.gd" id="5_4n2ge"]
+[ext_resource type="Script" uid="uid://dpc4k6lmu238h" path="res://Logic/DataDefinitions/UpgradeCardCollection.gd" id="7_xh3py"]
 [ext_resource type="Resource" uid="uid://cc5mspxbmpgle" path="res://Content/Cards/fire2.tres" id="8_4n2ge"]
 [ext_resource type="Resource" uid="uid://cm0gmftxee73v" path="res://Content/Cards/fire1.tres" id="9_i7l3v"]
-[ext_resource type="Script" uid="uid://dogxj228jwij8" path="res://Logic/Board/Prototype/shop_2.gd" id="10_q5ci2"]
-[ext_resource type="Script" uid="uid://bscxdkgobr5ba" path="res://Logic/Board/Prototype/mana.gd" id="11_qrdam"]
-[ext_resource type="Script" uid="uid://dd7bijkku55k8" path="res://Logic/Board/Prototype/hand.gd" id="12_ef3u2"]
+[ext_resource type="Script" uid="uid://dogxj228jwij8" path="res://Test/shop_2.gd" id="10_q5ci2"]
+[ext_resource type="Script" uid="uid://bscxdkgobr5ba" path="res://Logic/UI/mana.gd" id="11_qrdam"]
+[ext_resource type="Script" uid="uid://dd7bijkku55k8" path="res://Logic/UI/hand.gd" id="12_ef3u2"]
 [ext_resource type="Resource" uid="uid://gbeicvn60mtq" path="res://Content/Decks/test_deck.tres" id="13_ipprl"]
-[ext_resource type="Script" uid="uid://cbudi844eb31" path="res://Logic/UI/widget_library.gd" id="13_q5ci2"]
+[ext_resource type="Script" uid="uid://cbudi844eb31" path="res://Logic/UI/CardWidgets/widget_library.gd" id="13_q5ci2"]
 [ext_resource type="Resource" uid="uid://dxvq02skta1qd" path="res://Content/Waves/test_enemies.tres" id="14_2gey6"]
-[ext_resource type="PackedScene" uid="uid://cxnecmkd1k81o" path="res://Logic/Board/Prototype/CardCastWidget/MenuWidget/menu_widget_scn.tscn" id="14_ef3u2"]
+[ext_resource type="PackedScene" uid="uid://cxnecmkd1k81o" path="res://Logic/UI/CardWidgets/MenuWidget/menu_widget_scn.tscn" id="14_ef3u2"]
 [ext_resource type="Resource" uid="uid://doc0fgnvs7jds" path="res://Content/Cards/water2.tres" id="14_kjjx7"]
 [ext_resource type="Texture2D" uid="uid://cn6gh25ok0pak" path="res://Graphics/UI/game UI.png" id="15_5uupa"]
-[ext_resource type="Script" uid="uid://bptf7ib0h30fi" path="res://Logic/Board/Prototype/GameLoop/player_turn.gd" id="15_i6rpw"]
+[ext_resource type="Script" uid="uid://bptf7ib0h30fi" path="res://Logic/PhasesAndSteps/player_turn.gd" id="15_i6rpw"]
 [ext_resource type="Resource" uid="uid://dbeos8fpsus03" path="res://Content/Cards/forest2.tres" id="15_i7l3v"]
-[ext_resource type="PackedScene" uid="uid://c7djsft6h15bt" path="res://Logic/Board/Prototype/CardCastWidget/CastWidget/cast_widget_scn.tscn" id="15_ooyk5"]
+[ext_resource type="PackedScene" uid="uid://c7djsft6h15bt" path="res://Logic/UI/CardWidgets/CastWidget/cast_widget.tscn" id="15_ooyk5"]
 [ext_resource type="Texture2D" uid="uid://du1qwiiqasvqj" path="res://Graphics/UI/end turn.png" id="15_r8kem"]
 [ext_resource type="Texture2D" uid="uid://cbhx1qx002jev" path="res://Graphics/Cards/Frames/card_empty_v1.PNG" id="15_riajs"]
-[ext_resource type="Script" uid="uid://d0lgwgt6jkcay" path="res://Logic/Board/Prototype/card_direction_line.gd" id="15_sqilg"]
+[ext_resource type="Script" uid="uid://d0lgwgt6jkcay" path="res://Logic/UI/card_direction_line.gd" id="15_sqilg"]
 [ext_resource type="Resource" uid="uid://dttawl042dwba" path="res://Content/Cards/new_player.tres" id="15_xh3py"]
-[ext_resource type="Script" uid="uid://cvjklyr2lr306" path="res://Logic/Board/Prototype/GameLoop/enemy_get_damage.gd" id="16_1btp2"]
-[ext_resource type="Script" uid="uid://bqpv642xysmd3" path="res://Logic/Board/Prototype/change_2d_mode.gd" id="16_ag71y"]
+[ext_resource type="Script" uid="uid://cvjklyr2lr306" path="res://Logic/PhasesAndSteps/enemy_get_damage.gd" id="16_1btp2"]
+[ext_resource type="Script" uid="uid://bqpv642xysmd3" path="res://Test/change_2d_mode.gd" id="16_ag71y"]
 [ext_resource type="Texture2D" uid="uid://ben7vbxxpa8ji" path="res://Graphics/Board/Units/dark warrior empty/sprite_darkwarriorempty_default_v1.PNG" id="16_fxdx4"]
-[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Scripts/unit.gd" id="16_jr4oh"]
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Unit/unit_resource.gd" id="16_jr4oh"]
 [ext_resource type="Texture2D" uid="uid://gitccag1tkyc" path="res://Graphics/UI/end turn_pressed.png" id="16_u4qnu"]
 [ext_resource type="Texture2D" uid="uid://ilb84g4jecen" path="res://Graphics/UI/end turn_hover.png" id="17_i6rpw"]
-[ext_resource type="Script" uid="uid://eu62ag8wf7cd" path="res://Logic/Cards/unit_card.gd" id="17_q5ci2"]
-[ext_resource type="Script" uid="uid://hy5d67e0jaoi" path="res://Logic/Board/Prototype/GameLoop/enemy_move.gd" id="17_sgoko"]
+[ext_resource type="Script" uid="uid://eu62ag8wf7cd" path="res://Logic/DataDefinitions/Cards/card_unit.gd" id="17_q5ci2"]
+[ext_resource type="Script" uid="uid://hy5d67e0jaoi" path="res://Logic/PhasesAndSteps/enemy_move.gd" id="17_sgoko"]
 [ext_resource type="Resource" uid="uid://cdnu3uu64rbnm" path="res://Content/Units/nature_unit.tres" id="17_tiiva"]
-[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/Board/WaveResource.gd" id="18_cn1eh"]
-[ext_resource type="Script" uid="uid://cstdtqrsei87a" path="res://Logic/Board/Prototype/GameLoop/win_wave_check.gd" id="18_jaxhv"]
+[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/DataDefinitions/WaveResource.gd" id="18_cn1eh"]
+[ext_resource type="Script" uid="uid://cstdtqrsei87a" path="res://Logic/PhasesAndSteps/win_wave_check.gd" id="18_jaxhv"]
 [ext_resource type="Resource" uid="uid://c71ye3fnaeh6i" path="res://Content/Units/flame_unit2.tres" id="18_qrdam"]
 [ext_resource type="Script" uid="uid://dcvvqe0r7acdw" path="res://Logic/UI/deck_counter.gd" id="32_p78ok"]
 [ext_resource type="Texture2D" uid="uid://dcxhgyvtxo5p3" path="res://Graphics/UI/deck.png" id="32_xh4nh"]
 [ext_resource type="Script" uid="uid://bysv4rvh6bwj5" path="res://Logic/UI/game_ending.gd" id="34_mxl7e"]
 [ext_resource type="Script" uid="uid://bw07wc7pvp6v1" path="res://Logic/UI/discard_counter.gd" id="34_r8kem"]
-[ext_resource type="PackedScene" uid="uid://bq2hwuyo2uxlb" path="res://Logic/Cards/card_empty_leftover.tscn" id="34_tiiva"]
+[ext_resource type="PackedScene" uid="uid://bq2hwuyo2uxlb" path="res://Logic/UI/Card/card_empty_leftover.tscn" id="34_tiiva"]
 [ext_resource type="Texture2D" uid="uid://bj1qwdhrok5yj" path="res://Graphics/UI/discard pile.png" id="35_u4qnu"]
 
 [sub_resource type="Resource" id="Resource_5p37r"]
@@ -73,29 +67,15 @@ metadata/_custom_type_script = "uid://eu62ag8wf7cd"
 
 [node name="Node" type="Node" unique_id=2010123915]
 
-[node name="3dMouse" type="Node" parent="." unique_id=818053327 node_paths=PackedStringArray("cam", "ray")]
-script = ExtResource("1_2f3ga")
-cam = NodePath("../BoardManager/Camera3D")
-ray = NodePath("../BoardManager/RayCast3D")
+[node name="BoardManager" parent="." unique_id=222929601 instance=ExtResource("1_xwjhp")]
 
-[node name="BoardManager" type="Node" parent="." unique_id=1875096060]
-script = ExtResource("2_4n2ge")
-rock = ExtResource("4_1chki")
-fire = ExtResource("4_gd2sq")
-unit_die_partile = ExtResource("5_sgoko")
-hero = ExtResource("5_sqilg")
-enemy = ExtResource("6_ag71y")
+[node name="WidgetLibrary" type="Node" parent="." unique_id=960192735 node_paths=PackedStringArray("move")]
+script = ExtResource("13_q5ci2")
+menu = ExtResource("14_ef3u2")
+cast = ExtResource("15_ooyk5")
+move = NodePath("../MoveWidget")
 
-[node name="Camera3D" type="Camera3D" parent="BoardManager" unique_id=1279491687]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 901.212, 100, 504.745)
-projection = 1
-size = 1000.0
-
-[node name="RayCast3D" type="RayCast3D" parent="BoardManager" unique_id=392256088]
-collide_with_areas = true
-collide_with_bodies = false
-
-[node name="Wave" type="Node" parent="BoardManager" unique_id=1044587847]
+[node name="MoveWidget" parent="." unique_id=1072773561 instance=ExtResource("2_xwjhp")]
 
 [node name="GameManager" type="Node" parent="." unique_id=753281393]
 script = ExtResource("3_1chki")
@@ -104,7 +84,6 @@ upgrade = SubResource("Resource_5p37r")
 deck = ExtResource("13_ipprl")
 wave = ExtResource("14_2gey6")
 wave2 = SubResource("Resource_sgoko")
-card_pos_anim = null
 
 [node name="GameLoop" type="Node" parent="GameManager" unique_id=1132199436]
 
@@ -246,12 +225,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "1"
 
-[node name="WidgetLibrary" type="Node" parent="." unique_id=960192735 node_paths=PackedStringArray("r")]
-script = ExtResource("13_q5ci2")
-menu = ExtResource("14_ef3u2")
-cast = ExtResource("15_ooyk5")
-r = NodePath("../RuchManager")
-
 [node name="Deck" type="Control" parent="." unique_id=1893861018]
 visible = false
 layout_mode = 3
@@ -287,7 +260,7 @@ offset_right = 692.0
 offset_bottom = 183.0
 card = ExtResource("9_i7l3v")
 
-[node name="Hand" type="Control" parent="." unique_id=1269184274 node_paths=PackedStringArray("mouse", "library", "rm")]
+[node name="Hand" type="Control" parent="." unique_id=1269184274 node_paths=PackedStringArray("library")]
 layout_mode = 3
 anchors_preset = 12
 anchor_top = 1.0
@@ -297,9 +270,7 @@ offset_top = -181.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("12_ef3u2")
-mouse = NodePath("../3dMouse")
 library = NodePath("../WidgetLibrary")
-rm = NodePath("../RuchManager")
 card_leftover = ExtResource("34_tiiva")
 
 [node name="Card10" parent="Hand" unique_id=283247813 instance=ExtResource("4_2f3ga")]
@@ -418,35 +389,6 @@ script = ExtResource("16_ag71y")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1617212171]
 transform = Transform3D(1, 0, 0, 0, 0.48040482, 0.8770469, 0, -0.8770469, 0.48040482, 0, 0, 0)
-
-[node name="RuchManager" type="Node" parent="." unique_id=328429934]
-script = ExtResource("1_4n2ge")
-
-[node name="ColorRect" type="ColorRect" parent="RuchManager" unique_id=1918083849]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -63.0
-offset_right = 63.0
-offset_bottom = 100.0
-grow_horizontal = 2
-color = Color(0, 0, 0, 1)
-
-[node name="Label" type="Label" parent="RuchManager/ColorRect" unique_id=1804277383]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -41.5
-offset_top = -24.5
-offset_right = 41.5
-offset_bottom = 24.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "MOVMENT
-MODE"
 
 [node name="GameEnding" type="Node" parent="." unique_id=7049854]
 script = ExtResource("34_mxl7e")

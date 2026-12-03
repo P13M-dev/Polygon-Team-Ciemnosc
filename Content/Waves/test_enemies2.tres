@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="WaveResource" format=3 uid="uid://cs2pqbfgbx8wx"]
 
-[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Scripts/unit.gd" id="1_hi0w1"]
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Unit/unit_resource.gd" id="1_hi0w1"]
 [ext_resource type="Resource" uid="uid://dmjw0ox80ir7n" path="res://Content/Units/flame_unit.tres" id="2_mjppc"]
 [ext_resource type="Resource" uid="uid://cdnu3uu64rbnm" path="res://Content/Units/nature_unit.tres" id="3_7x24v"]
-[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/Board/WaveResource.gd" id="5_8y26x"]
+[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/DataDefinitions/WaveResource.gd" id="5_8y26x"]
 
 [resource]
 script = ExtResource("5_8y26x")

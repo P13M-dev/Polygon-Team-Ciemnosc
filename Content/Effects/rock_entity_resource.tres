@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="TileEffectResource" format=3 uid="uid://br065hkuxn23m"]
 
-[ext_resource type="Script" uid="uid://cihoydslg0gps" path="res://Logic/Board/Scripts/tile_effect_resource.gd" id="1_g84pq"]
+[ext_resource type="Script" uid="uid://cihoydslg0gps" path="res://Logic/Board/TileEntities/Types/tile_effect_resource.gd" id="1_g84pq"]
 [ext_resource type="Texture2D" uid="uid://gtxw11kir7xt" path="res://Graphics/Board/Tiles/sqr.png" id="2_g84pq"]
 [ext_resource type="Texture2D" uid="uid://bvqtaqsnhn5ah" path="res://Graphics/Board/Effects/sprite_rock_v2.PNG" id="3_g84pq"]
 

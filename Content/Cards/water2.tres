@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SpawnCard" format=3 uid="uid://doc0fgnvs7jds"]
 
 [ext_resource type="Texture2D" uid="uid://bweitgrjprp7n" path="res://Graphics/Cards/Frames/card_water_v1.PNG" id="1_6d2lv"]
-[ext_resource type="Script" uid="uid://sa0offqnfmtg" path="res://Logic/Cards/spawn_card.gd" id="1_d6hli"]
+[ext_resource type="Script" uid="uid://sa0offqnfmtg" path="res://Logic/DataDefinitions/Cards/card_spawn.gd" id="1_d6hli"]
 [ext_resource type="Texture2D" uid="uid://iydv4n0y2c7o" path="res://Graphics/Cards/Ilustrations/illustration_water3_v1.PNG" id="2_6d2lv"]
 [ext_resource type="Resource" uid="uid://bptwia0u1f0ut" path="res://Content/Effects/water_entity_resource.tres" id="4_6d2lv"]
 

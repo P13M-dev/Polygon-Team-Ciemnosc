@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="CardDeck" format=3 uid="uid://gbeicvn60mtq"]
 
-[ext_resource type="Script" uid="uid://fpmeilx3p5c6" path="res://Logic/Cards/card_resource.gd" id="1_tnk20"]
-[ext_resource type="Script" uid="uid://dyrl5iijndsgk" path="res://Logic/Cards/card_deck.gd" id="2_s2elc"]
+[ext_resource type="Script" uid="uid://fpmeilx3p5c6" path="res://Logic/DataDefinitions/Cards/card_base.gd" id="1_tnk20"]
+[ext_resource type="Script" uid="uid://dyrl5iijndsgk" path="res://Logic/DataDefinitions/card_deck.gd" id="2_s2elc"]
 [ext_resource type="Resource" uid="uid://cl8vtpmiqdwul" path="res://Content/Cards/ruch.tres" id="2_sff85"]
-[ext_resource type="Script" uid="uid://dpc4k6lmu238h" path="res://Logic/Cards/UpgradeCardCollection/UpgradeCardCollection.gd" id="3_u2wwy"]
+[ext_resource type="Script" uid="uid://dpc4k6lmu238h" path="res://Logic/DataDefinitions/UpgradeCardCollection.gd" id="3_u2wwy"]
 [ext_resource type="Resource" uid="uid://cm0gmftxee73v" path="res://Content/Cards/fire1.tres" id="3_uo7km"]
 [ext_resource type="Resource" uid="uid://dbeos8fpsus03" path="res://Content/Cards/forest2.tres" id="4_0g5pe"]
 [ext_resource type="Resource" uid="uid://doc0fgnvs7jds" path="res://Content/Cards/water2.tres" id="5_ifwl8"]

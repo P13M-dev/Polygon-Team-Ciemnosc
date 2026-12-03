@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Unit" format=3 uid="uid://cdnu3uu64rbnm"]
 
-[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Scripts/unit.gd" id="1_odd0g"]
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Unit/unit_resource.gd" id="1_odd0g"]
 [ext_resource type="Texture2D" uid="uid://lqpxdpuuna1g" path="res://Graphics/Board/Units/light warrior nature/anim_lightwarriornature_attack.tres" id="1_vqgmk"]
 [ext_resource type="Texture2D" uid="uid://ce3ks1ec7ci5o" path="res://Graphics/Board/Units/light warrior nature/sprite_lightwarriornature_default_v1.PNG" id="2_odd0g"]
 [ext_resource type="Texture2D" uid="uid://cgamy0mog3g22" path="res://Graphics/Board/Units/light warrior nature/anim_lightwarriornature_walk.tres" id="4_sxxkj"]

@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c1it2n1dia2jo" path="res://Graphics/Cards/Frames/card_fire_v1.PNG" id="1_rgjcn"]
 [ext_resource type="Texture2D" uid="uid://bhndkhxjcglcg" path="res://Graphics/Cards/Ilustrations/illustration_fire1_v1.PNG" id="2_8yqdy"]
-[ext_resource type="Script" uid="uid://sa0offqnfmtg" path="res://Logic/Cards/spawn_card.gd" id="3_kebpg"]
+[ext_resource type="Script" uid="uid://sa0offqnfmtg" path="res://Logic/DataDefinitions/Cards/card_spawn.gd" id="3_kebpg"]
 [ext_resource type="Resource" uid="uid://ctcm8wb53verh" path="res://Content/Effects/fire_entity_resource.tres" id="4_cetkb"]
 
 [resource]

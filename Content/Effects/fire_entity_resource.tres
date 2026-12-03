@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FireEntityResource" format=3 uid="uid://ctcm8wb53verh"]
 
-[ext_resource type="Script" uid="uid://dnb3gcpbro82o" path="res://Logic/Board/Scripts/TileEntityResources/fire_entity_resource.gd" id="1_4rfsd"]
+[ext_resource type="Script" uid="uid://dnb3gcpbro82o" path="res://Logic/Board/TileEntities/Types/Special/fire_entity_resource.gd" id="1_4rfsd"]
 [ext_resource type="Texture2D" uid="uid://b66nfa0bj5jgp" path="res://Graphics/Board/Effects/sprite_fire_v2.png" id="2_4rfsd"]
 [ext_resource type="Texture2D" uid="uid://cy4g3pim8bq65" path="res://Graphics/Board/Tiles/square_fire_v1.png" id="2_h0yuh"]
 

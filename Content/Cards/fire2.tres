@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="SpawnCard" format=3 uid="uid://cc5mspxbmpgle"]
 
 [ext_resource type="Texture2D" uid="uid://c1it2n1dia2jo" path="res://Graphics/Cards/Frames/card_fire_v1.PNG" id="1_cwo6a"]
-[ext_resource type="Script" uid="uid://sa0offqnfmtg" path="res://Logic/Cards/spawn_card.gd" id="2_cwo6a"]
+[ext_resource type="Script" uid="uid://sa0offqnfmtg" path="res://Logic/DataDefinitions/Cards/card_spawn.gd" id="2_cwo6a"]
 [ext_resource type="Texture2D" uid="uid://b3ovkg4ubeaol" path="res://Graphics/Cards/Ilustrations/illustration_fire3_v1.PNG" id="2_g86jx"]
 [ext_resource type="Resource" uid="uid://ctcm8wb53verh" path="res://Content/Effects/fire_entity_resource.tres" id="3_g86jx"]
 

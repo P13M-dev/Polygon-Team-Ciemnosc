@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="CastAndMoveCard" format=3 uid="uid://br5t2fnvu53fw"]
 
-[ext_resource type="Script" uid="uid://bq2wtt5lu3e1a" path="res://Logic/Cards/cast_and_move_card.gd" id="1_2p5f7"]
+[ext_resource type="Script" uid="uid://bq2wtt5lu3e1a" path="res://Logic/DataDefinitions/Cards/cast_and_move_card.gd" id="1_2p5f7"]
 [ext_resource type="Texture2D" uid="uid://dbirwerge3ke1" path="res://Graphics/Cards/Frames/card_sacrum_v1.PNG" id="1_mvtv4"]
 [ext_resource type="Resource" uid="uid://bulscwktoy7kr" path="res://Content/Effects/nature_entity_resource.tres" id="2_bw4rr"]
 [ext_resource type="Resource" uid="uid://br065hkuxn23m" path="res://Content/Effects/rock_entity_resource.tres" id="3_wit4n"]

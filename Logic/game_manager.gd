@@ -9,7 +9,7 @@ var wave_number=0
 
 signal update_board_signal()
 
-var card_scene : PackedScene = preload("res://Logic/Cards/card_empty.tscn")
+var card_scene : PackedScene = preload("res://Logic/UI/Card/card_node.tscn")
 
 @export var empty_card:PackedScene
 @export var upgrade:UpgradeCardCollection
@@ -186,15 +186,15 @@ func next_wave()->void:
 		game_end_splash.win()
 
 func shuffle() -> void:
-	var ssize:int=$"../Trash".get_child_count()
+	var ssize:int=trash_node.get_child_count()
 	for i in range(ssize):
 		var cid:int=randi()%(ssize-i)
 		print("REP")
-		$"../Trash".get_child(cid).reparent($"../Deck")
+		trash_node.get_child(cid).reparent(deck_node)
 	
 func _on_end_turn_button_pressed() -> void:
 	if is_player_turn:
 		is_player_turn=false
 		anim_time=0.0
-		for c in $"../Hand".get_children():
-			c.reparent($"../Trash")
+		for c in hand_node.get_children():
+			c.reparent(trash_node)

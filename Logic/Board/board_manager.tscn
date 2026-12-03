@@ -1,13 +1,33 @@
-[gd_scene format=3 uid="uid://cvm6qbs77vr1e"]
+[gd_scene format=3 uid="uid://b5ocar3tlp0i3"]
 
-[ext_resource type="Script" uid="uid://dlhtqremb2urf" path="res://Logic/Board/board_manager.gd" id="1_ykfb1"]
+[ext_resource type="Script" uid="uid://dlhtqremb2urf" path="res://Logic/Board/board_manager.gd" id="1_5su4v"]
+[ext_resource type="Resource" uid="uid://br065hkuxn23m" path="res://Content/Effects/rock_entity_resource.tres" id="2_x23tw"]
+[ext_resource type="Resource" uid="uid://ctcm8wb53verh" path="res://Content/Effects/fire_entity_resource.tres" id="3_mo5fd"]
+[ext_resource type="PackedScene" uid="uid://dg37aui4ijxah" path="res://Logic/Board/Unit/UnitDeath/unit_die.tscn" id="4_hjfyp"]
+[ext_resource type="Resource" uid="uid://blg636lrn7p7r" path="res://Content/Units/player_unit.tres" id="5_3c77d"]
+[ext_resource type="Resource" uid="uid://dmjw0ox80ir7n" path="res://Content/Units/flame_unit.tres" id="6_pga8v"]
+[ext_resource type="Script" uid="uid://bf67go8wabsda" path="res://Logic/Board/3d_mouse.gd" id="7_g2c27"]
 
-[node name="BoardManager" type="Node" unique_id=945065281]
-script = ExtResource("1_ykfb1")
+[node name="BoardManager" type="Node" unique_id=222929601]
+script = ExtResource("1_5su4v")
+rock = ExtResource("2_x23tw")
+fire = ExtResource("3_mo5fd")
+unit_die_partile = ExtResource("4_hjfyp")
+hero = ExtResource("5_3c77d")
+enemy = ExtResource("6_pga8v")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1136464084]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 901.21185, 1.4072397, 504.74512)
+[node name="Camera3D" type="Camera3D" parent="." unique_id=814490372]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 901.212, 100, 504.745)
 projection = 1
 size = 1000.0
 
-[connection signal="update_board_signal" from="." to="." method="update_board"]
+[node name="RayCast3D" type="RayCast3D" parent="." unique_id=1689780892]
+collide_with_areas = true
+collide_with_bodies = false
+
+[node name="Wave" type="Node" parent="." unique_id=1806990322]
+
+[node name="3dMouse" type="Node" parent="." unique_id=570255413 node_paths=PackedStringArray("cam", "ray")]
+script = ExtResource("7_g2c27")
+cam = NodePath("../Camera3D")
+ray = NodePath("../RayCast3D")

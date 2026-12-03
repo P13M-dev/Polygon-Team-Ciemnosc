@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="MovementCard" format=3 uid="uid://cl8vtpmiqdwul"]
 
-[ext_resource type="Script" uid="uid://cl1ugffoii0wl" path="res://Logic/Cards/ruch.gd" id="1_movement"]
+[ext_resource type="Script" uid="uid://cl1ugffoii0wl" path="res://Logic/DataDefinitions/Cards/card_movement.gd" id="1_movement"]
 [ext_resource type="Texture2D" uid="uid://cbhx1qx002jev" path="res://Graphics/Cards/Frames/card_empty_v1.PNG" id="1_ob4uy"]
 [ext_resource type="Texture2D" uid="uid://by67rbi01aja5" path="res://Graphics/Cards/Ilustrations/illustration_move_v2.PNG" id="2_ob4uy"]
 

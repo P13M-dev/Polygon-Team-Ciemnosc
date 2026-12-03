@@ -4,7 +4,7 @@ extends Node
 var gm:GameManager
 var bm:BoardManager
 var mouse3d:Mouse3D
-var ruch:Node
+var ruch:MoveWidget
 var hand:Hand
 var deck:CardDeck
 var wave:WaveResource

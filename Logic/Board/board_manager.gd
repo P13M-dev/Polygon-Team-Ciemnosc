@@ -8,7 +8,7 @@ const board_width: int = 10
 const tile_size: float = 68
 const vertical_scale_factor: float = 0.5
 
-var tile_scene : PackedScene = preload("res://Logic/Board/Tiles/empty_tile.tscn")
+var tile_scene : PackedScene = preload("res://Logic/Board/Tile/tile.tscn")
 var rock_effect : TileEntityResource = preload("res://Content/Effects/rock_entity_resource.tres")
 var water_effect : TileEntityResource = preload("res://Content/Effects/water_entity_resource.tres")
 

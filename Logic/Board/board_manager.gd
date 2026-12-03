@@ -29,15 +29,16 @@ func get_tile(postion:Vector2i)->Tile:
 
 func _enter_tree() -> void:
 	Game.bm=self
+
 @export var fire:TileEntityResource
-var is_player_life=true
-var is_enemy_life=true
+var is_player_life:=true
+var is_enemy_life:=true
 
 @export var unit_die_partile:PackedScene
 func show_die(t:Tile,elemental:TileEntity.Type)->void:
 	var ud:UnitDie=unit_die_partile.instantiate()
 	t.add_child(ud)
-	print("SHOWWWWWWWWWWwww")
+	print("UNIT DEATH")
 	var c:Color=Color.LIGHT_SEA_GREEN
 	if elemental==TileEntity.Type.FIRE:
 		c=Color.RED
@@ -177,7 +178,7 @@ func move_enemy_units() -> void:
 
 func find_destination(from: Vector2i, unit: Unit, occupied: Dictionary) -> Vector2i:
 	var targets: Array[Vector2i] = find_nearest_units(from.x, from.y, false)
-	print("finded",targets)
+	print("found",targets)
 	for i: int in mini(targets.size(), MAX_TARGETS_TO_TRY):
 		var path: PackedVector2Array = path_find_grid.get_point_path(from, targets[i])
 		#var furthest: int = mini(unit.movesPerTurn, path.size() - 2)

@@ -1,21 +1,24 @@
+class_name GameEndSplash
 extends Node
+
 var time:float=0.0
 var winning:bool=false
+
+
 func win()->void:
-	print("WWWWWWWWWWWWWww")
+	print("GAME WON")
 	winning=true
 
 func _process(delta: float) -> void:
-	#if  (not $"../BoardManager".is_enemy_life) or (not $"../BoardManager".is_player_life):
-	if winning or (not $"../BoardManager".is_player_life):
-		print("DDDDD")
-		time+=delta
-		if time>0.6:
-			#if not $"../BoardManager".is_enemy_life:
-			#	$"../GameWIN".visible=true
+	var player_is_dead := not Game.get_board().is_player_life
+	if winning or player_is_dead:
+		time += delta
+		if time > 0.6:
+			print("SHOW_END_SPLASH")
 			if winning:
-				$"../GameWIN".visible=true
-			if not $"../BoardManager".is_player_life:
-				$"../GameOVER".visible=true
-		if time>1.8:
+				$"GameWIN".visible=true
+			else:
+				$"GameOVER".visible=true
+		if time > 1.8:
+			print("RESTART LEVEL")
 			get_tree().reload_current_scene()

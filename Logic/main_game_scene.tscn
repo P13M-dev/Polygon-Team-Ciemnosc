@@ -104,6 +104,7 @@ upgrade = SubResource("Resource_5p37r")
 deck = ExtResource("13_ipprl")
 wave = ExtResource("14_2gey6")
 wave2 = SubResource("Resource_sgoko")
+card_pos_anim = null
 
 [node name="GameLoop" type="Node" parent="GameManager" unique_id=1132199436]
 
@@ -450,7 +451,7 @@ MODE"
 [node name="GameEnding" type="Node" parent="." unique_id=7049854]
 script = ExtResource("34_mxl7e")
 
-[node name="GameOVER" type="ColorRect" parent="." unique_id=1054320351]
+[node name="GameOVER" type="ColorRect" parent="GameEnding" unique_id=1054320351]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -459,7 +460,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Label" type="Label" parent="GameOVER" unique_id=100943649]
+[node name="Label" type="Label" parent="GameEnding/GameOVER" unique_id=100943649]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -476,7 +477,7 @@ theme_override_font_sizes/font_size = 32
 text = "GAME OVER"
 horizontal_alignment = 1
 
-[node name="GameWIN" type="ColorRect" parent="." unique_id=1825580356]
+[node name="GameWIN" type="ColorRect" parent="GameEnding" unique_id=1825580356]
 visible = false
 anchors_preset = 15
 anchor_right = 1.0
@@ -485,7 +486,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
-[node name="Label" type="Label" parent="GameWIN" unique_id=1586751219]
+[node name="Label" type="Label" parent="GameEnding/GameWIN" unique_id=1586751219]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Unit" format=3 uid="uid://c71ye3fnaeh6i"]
+
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Scripts/unit.gd" id="1_htluo"]
+[ext_resource type="Texture2D" uid="uid://bi3wjem6x4b8m" path="res://Graphics/Board/Units/light warrior water/sprite_lightwarriorwater_default_v1.PNG" id="2_htluo"]
+[ext_resource type="Texture2D" uid="uid://dqdwo228cwdut" path="res://Graphics/Board/Units/light warrior fire/anim_lightwarriorfire_walk.tres" id="3_k3jr8"]
+
+[resource]
+script = ExtResource("1_htluo")
+type = 0
+texture = ExtResource("2_htluo")
+modulate = Color(1, 1, 1, 1)
+modulate2 = Color(1, 0.3900456, 0.84166056, 1)
+walk_texture = ExtResource("3_k3jr8")

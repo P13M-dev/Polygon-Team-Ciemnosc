@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dg37aui4ijxah"]
+
+[ext_resource type="Script" uid="uid://caimj5dhy8ov0" path="res://Logic/Board/Prototype/leftovers/unit_die.gd" id="1_4n0wr"]
+[ext_resource type="Shader" uid="uid://c7go2klh1kb6j" path="res://Graphics/Shaders/fire.gdshader" id="1_rylj7"]
+[ext_resource type="Texture2D" uid="uid://cuqicm43cjh13" path="res://Graphics/Board/Units/light warrior empty/TEST_wojownik.png" id="2_4n0wr"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_b24ox"]
+viewport_path = NodePath("SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b24ox"]
+shader = ExtResource("1_rylj7")
+shader_parameter/d = 0.0
+shader_parameter/d2 = 0.0
+shader_parameter/c = Color(0.9999985, 0.19217068, 0.7288681, 1)
+
+[node name="UnitDieDecoration" type="Node3D" unique_id=998613283]
+script = ExtResource("1_4n0wr")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=782542926]
+transform = Transform3D(1, 0, 0, 0, 0.75263727, 0.65843534, 0, -0.65843534, 0.75263727, 10.295715, 56.330986, -48.837967)
+flip_h = true
+pixel_size = 0.25
+billboard = 1
+texture = SubResource("ViewportTexture_b24ox")
+
+[node name="SubViewport" type="SubViewport" parent="." unique_id=14525069]
+transparent_bg = true
+
+[node name="TextureRect" type="TextureRect" parent="SubViewport" unique_id=1157834778]
+material = SubResource("ShaderMaterial_b24ox")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_4n0wr")

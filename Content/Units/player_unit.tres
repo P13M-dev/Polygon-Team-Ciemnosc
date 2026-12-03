@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Unit" format=3 uid="uid://blg636lrn7p7r"]
+
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Scripts/unit.gd" id="1_bfs8f"]
+[ext_resource type="Texture2D" uid="uid://dcrp0ugbj4hxo" path="res://Graphics/Board/Units/lord_of_darkness/dark lord.png" id="2_bfs8f"]
+
+[resource]
+script = ExtResource("1_bfs8f")
+type = 0
+texture = ExtResource("2_bfs8f")
+modulate = Color(1, 1, 1, 1)
+enemy = false

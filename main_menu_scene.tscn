@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://o33b4urb3a41"]
+
+[ext_resource type="Texture2D" uid="uid://cjx2ftj60gjmv" path="res://Graphics/UI/Menu/icon_enemy_tricolor.PNG" id="1_jcw2v"]
+[ext_resource type="Script" uid="uid://bjqo63ok70pg5" path="res://Logic/Menu/play_deck_button.gd" id="2_jcw2v"]
+[ext_resource type="Resource" uid="uid://gbeicvn60mtq" path="res://Content/Decks/test_deck.tres" id="3_7qpdu"]
+[ext_resource type="Texture2D" uid="uid://dpiiqpfxsidoq" path="res://Graphics/UI/Menu/icon_enemy_lightspears.PNG" id="4_sg7b2"]
+[ext_resource type="Resource" uid="uid://bpjtb147cwgst" path="res://Content/Decks/test_deck2.tres" id="5_7s77t"]
+[ext_resource type="Texture2D" uid="uid://j0jdepcbtl88" path="res://Graphics/UI/Menu/icon_enemy_tricolorspears.PNG" id="6_8i0bo"]
+[ext_resource type="Resource" uid="uid://cs2pqbfgbx8wx" path="res://Content/Waves/test_enemies2.tres" id="7_jcv7h"]
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Scripts/unit.gd" id="8_j275c"]
+[ext_resource type="Resource" uid="uid://cdnu3uu64rbnm" path="res://Content/Units/nature_unit.tres" id="9_u5mbx"]
+[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/Board/WaveResource.gd" id="10_r23f0"]
+
+[sub_resource type="Resource" id="Resource_jr4oh"]
+script = ExtResource("10_r23f0")
+enemies = Array[ExtResource("8_j275c")]([ExtResource("9_u5mbx"), ExtResource("9_u5mbx")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"
+
+[node name="MenuTmpConfig" type="Node" unique_id=1938854120]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1841766632]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.7129625, 0.71296245, 0.71296257, 1)
+
+[node name="PlayDeckButton" type="TextureButton" parent="ColorRect" unique_id=167973341]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 241.0
+offset_right = 370.0
+offset_bottom = 611.0
+texture_normal = ExtResource("1_jcw2v")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_jcw2v")
+deck = ExtResource("3_7qpdu")
+
+[node name="PlayDeckButton2" type="TextureButton" parent="ColorRect" unique_id=972437125]
+layout_mode = 0
+offset_left = 367.0
+offset_top = 262.0
+offset_right = 732.0
+offset_bottom = 632.0
+texture_normal = ExtResource("4_sg7b2")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_jcw2v")
+deck = ExtResource("5_7s77t")
+
+[node name="PlayDeckButton3" type="TextureButton" parent="ColorRect" unique_id=2080956292]
+layout_mode = 0
+offset_left = 779.0
+offset_top = 241.0
+offset_right = 1144.0
+offset_bottom = 611.0
+texture_normal = ExtResource("6_8i0bo")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_jcw2v")
+deck = ExtResource("5_7s77t")
+wave = ExtResource("7_jcv7h")
+
+[node name="PlayDeckButton4" type="TextureButton" parent="ColorRect" unique_id=1875762400]
+layout_mode = 0
+offset_left = 75.0
+offset_top = -242.0
+offset_right = 277.0
+offset_bottom = -27.0
+texture_normal = ExtResource("1_jcw2v")
+ignore_texture_size = true
+stretch_mode = 0
+script = ExtResource("2_jcw2v")
+deck = ExtResource("3_7qpdu")
+wave = SubResource("Resource_jr4oh")
+
+[node name="Label" type="Label" parent="." unique_id=1371554126]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -215.0
+offset_top = 77.0
+offset_right = 246.0
+offset_bottom = 207.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "CHOSE THE GAMEMODE"

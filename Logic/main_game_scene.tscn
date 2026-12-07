@@ -36,6 +36,10 @@
 [ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/DataDefinitions/WaveResource.gd" id="18_cn1eh"]
 [ext_resource type="Script" uid="uid://cstdtqrsei87a" path="res://Logic/PhasesAndSteps/win_wave_check.gd" id="18_jaxhv"]
 [ext_resource type="Resource" uid="uid://c71ye3fnaeh6i" path="res://Content/Units/flame_unit2.tres" id="18_qrdam"]
+[ext_resource type="Texture2D" uid="uid://0w46gq5mvvfe" path="res://Graphics/UI/button.png" id="26_sy20h"]
+[ext_resource type="Texture2D" uid="uid://c5wdgipfltp7q" path="res://Graphics/UI/button_hover.png" id="27_fjog8"]
+[ext_resource type="Texture2D" uid="uid://xpgt3tqbw8lu" path="res://Graphics/UI/button_pressed.png" id="28_3sqq1"]
+[ext_resource type="Script" uid="uid://5oj5w3oxe26e" path="res://Logic/Menu/back_to_menu_button.gd" id="29_fjog8"]
 [ext_resource type="Script" uid="uid://dcvvqe0r7acdw" path="res://Logic/UI/deck_counter.gd" id="32_p78ok"]
 [ext_resource type="Texture2D" uid="uid://dcxhgyvtxo5p3" path="res://Graphics/UI/deck.png" id="32_xh4nh"]
 [ext_resource type="Script" uid="uid://bysv4rvh6bwj5" path="res://Logic/UI/game_ending.gd" id="34_mxl7e"]
@@ -307,6 +311,7 @@ offset_bottom = 190.0
 card = ExtResource("14_kjjx7")
 
 [node name="HandAnim" type="Control" parent="." unique_id=1730353059]
+visible = false
 layout_mode = 3
 anchors_preset = 12
 anchor_top = 1.0
@@ -383,6 +388,28 @@ offset_bottom = -72.66669
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "123"
+
+[node name="MenuButton" type="TextureButton" parent="." unique_id=1806162652]
+offset_left = 1088.0
+offset_top = 605.0
+offset_right = 1196.1664
+offset_bottom = 684.8768
+scale = Vector2(0.600926, 0.6009259)
+texture_normal = ExtResource("26_sy20h")
+texture_pressed = ExtResource("27_fjog8")
+texture_hover = ExtResource("28_3sqq1")
+script = ExtResource("29_fjog8")
+
+[node name="Label" type="Label" parent="MenuButton" unique_id=1854217952]
+layout_mode = 0
+offset_left = 11.891618
+offset_top = 11.64869
+offset_right = 100.89162
+offset_bottom = 56.64869
+scale = Vector2(0.762167, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+text = "Menu"
 
 [node name="change_2d_mode" type="Node" parent="." unique_id=357346418]
 script = ExtResource("16_ag71y")

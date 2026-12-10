@@ -6,6 +6,7 @@ extends Resource
 @export var description:String
 @export var card_image:Texture2D
 @export var font_color:Color
+@export var sound:MusicClass.Sounds=MusicClass.Sounds.NONE
 
 
 class WidetResult:

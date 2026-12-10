@@ -44,10 +44,11 @@ var turn_num:int=0
 
 func _enter_tree() -> void:
 	Game.gm = self
-	if Game.deck!=null:
-		self.deck=Game.deck
-	if Game.wave!=null:
-		self.wave=Game.wave
+	if Game.level!=null:
+		if Game.level.deck!=null:
+			self.deck=Game.level.deck
+		if Game.level.waves!=null:
+			self.wave=Game.level.waves[0]
 
 func _ready() -> void:
 	if deck!=null:
@@ -170,7 +171,7 @@ func new_turn() -> void:
 		for i in range(numer_draw):
 			if deck_node.get_child_count()==0:
 				shuffle()
-			if get_child_count() == 0:
+			if deck_node.get_child_count() == 0:
 				print("DECK EMPTY, SKIPPING DRAW")
 				break
 			print("DRAW")
@@ -178,10 +179,12 @@ func new_turn() -> void:
 	
 func next_wave()->void:
 	wave_number+=1
-	if wave_number==1:
-		shop.get_node("CardsToAdd").spawn(empty_card,upgrade)
+	if wave_number<Game.level.waves.size():
+		print(Game.level.deck.upgrades.size())
+		assert(wave_number<=Game.level.deck.upgrades.size())
+		shop.get_node("CardsToAdd").spawn(empty_card,Game.level.deck.upgrades[wave_number-1])
 		show_shop()
-		Game.bm.spawn_wave(wave2)
+		Game.bm.spawn_wave(Game.level.waves[wave_number])
 	else:
 		game_end_splash.win()
 

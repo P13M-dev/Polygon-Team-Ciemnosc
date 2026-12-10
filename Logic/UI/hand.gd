@@ -71,7 +71,7 @@ func _process(_delta: float) -> void:
 						else:
 							print(w)
 				print("####")
-				if $"../Mana".mana>1:
+				if $"../Mana".mana>=1:
 							print("cast")
 							for wid in range(current_widgets.size()):
 								current_widgets[wid].on_play(active_card.card,wRes[wid])

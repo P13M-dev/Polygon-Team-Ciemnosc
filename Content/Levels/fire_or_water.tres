@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://cwx4jltkepfl3"]
+
+[ext_resource type="Resource" uid="uid://gbeicvn60mtq" path="res://Content/Decks/test_deck.tres" id="1_qhvsc"]
+[ext_resource type="Script" uid="uid://cyuv46m00q4mi" path="res://Logic/DataDefinitions/level.gd" id="7_hwvci"]
+[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/DataDefinitions/WaveResource.gd" id="8_1u6ky"]
+[ext_resource type="Resource" uid="uid://dxvq02skta1qd" path="res://Content/Waves/test_enemies.tres" id="9_xlmp8"]
+
+[resource]
+script = ExtResource("7_hwvci")
+level_name = "Fire or Water battle"
+waves = Array[ExtResource("8_1u6ky")]([ExtResource("9_xlmp8")])
+deck = ExtResource("1_qhvsc")
+metadata/_custom_type_script = "uid://cyuv46m00q4mi"

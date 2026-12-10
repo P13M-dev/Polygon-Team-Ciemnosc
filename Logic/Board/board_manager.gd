@@ -68,15 +68,27 @@ func update_board()->void:
 			if t.unit!=null:
 				var unit_type:Elemental.Type=t.unit.type
 				if unit_type==Elemental.Type.FIRE and t.has_entity(TileEntity.Type.PUDDLE):
-					show_die(t,TileEntity.Type.PUDDLE)
-					flag_water_kill=true
-					t.unit=null
+					if t.unit.shield_stacks==0:
+						show_die(t,TileEntity.Type.PUDDLE)
+						flag_water_kill=true
+						t.unit=null
+					else:
+						t.unit.shield_stacks-=1
+						#t.unit.shield_modulate=t.unit.shield_modulate-0.5*Color.WHITE
 				if unit_type==Elemental.Type.FOREST and t.has_entity(TileEntity.Type.FIRE):
-					show_die(t,TileEntity.Type.FIRE)
-					t.unit=null
+					if t.unit.shield_stacks==0:
+						show_die(t,TileEntity.Type.FIRE)
+						t.unit=null
+					else:
+						t.unit.shield_stacks-=1
+						#t.unit.shield_modulate=t.unit.shield_modulate-0.5*Color.WHITE
 				if unit_type==Elemental.Type.PUDDLE and t.has_entity(TileEntity.Type.FIRE):
-					show_die(t,TileEntity.Type.FIRE)
-					t.unit=null
+					if t.unit.shield_stacks==0:
+						show_die(t,TileEntity.Type.FIRE)
+						t.unit=null
+					else:
+						t.unit.shield_stacks-=1
+						#t.unit.shield_modulate=t.unit.shield_modulate-0.5*Color.WHITE
 	if flag_water_kill:
 		Music.make_sound(Music.Sounds.DIE_WATER)
 	var ar:Array[Vector2i]=[]

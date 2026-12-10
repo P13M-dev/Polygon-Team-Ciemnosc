@@ -6,8 +6,10 @@ var bm:BoardManager
 var mouse3d:Mouse3D
 var ruch:MoveWidget
 var hand:Hand
-var deck:CardDeck
-var wave:WaveResource
+#var deck:CardDeck
+#var wave:WaveResource
+var level:Level
+var mana:Mana
 
 func get_board()->BoardManager:
 	assert(bm!=null)

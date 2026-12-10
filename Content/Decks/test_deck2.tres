@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="CardDeck" format=3]
+[gd_resource type="Resource" script_class="CardDeck" format=3 uid="uid://3il1to6fkbyn"]
 
 [ext_resource type="Script" uid="uid://fpmeilx3p5c6" path="res://Logic/DataDefinitions/Cards/card_base.gd" id="1_tnk20"]
 [ext_resource type="Script" uid="uid://dyrl5iijndsgk" path="res://Logic/DataDefinitions/card_deck.gd" id="2_s2elc"]

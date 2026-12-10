@@ -84,6 +84,7 @@ func _process(delta: float) -> void:
 	
 	if unit==null:
 		$Sprite3D2.visible=false
+		$Sprite3D3.visible=false
 	else:
 		#print("uu")
 		at+=delta
@@ -98,4 +99,12 @@ func _process(delta: float) -> void:
 			unit.path_time=min(1.0,unit.path_time+delta)
 			$Sprite3D2.global_position=sprite_offset+unit.path[0]+unit.path_time*(unit.path[1]-unit.path[0])
 		$Sprite3D2.flip_h=unit.dir==-1
+		$Sprite3D3.global_position=$Sprite3D2.global_position
+		if unit.shield_texture!=null:
+			if unit.shield_modulate.size()>0:
+				$Sprite3D3.visible=true
+				$Sprite3D3.texture=unit.shield_texture
+				$Sprite3D3.modulate=unit.shield_modulate[unit.shield_stacks]
+			else:
+				$Sprite3D3.visible=false
 		#$Sprite3D2.texture=unit.texture

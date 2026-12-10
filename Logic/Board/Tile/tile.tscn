@@ -51,5 +51,12 @@ pixel_size = 0.05
 billboard = 1
 texture = ExtResource("6_pgufv")
 
+[node name="Sprite3D3" type="Sprite3D" parent="." unique_id=133160279]
+transform = Transform3D(1, 0, 0, 0, 0.75263727, 0.65843534, 0, -0.65843534, 0.75263727, 12.434105, 56.330986, -43.378586)
+visible = false
+flip_h = true
+pixel_size = 0.05
+billboard = 1
+
 [node name="Node3D2" parent="." unique_id=998613283 instance=ExtResource("7_xub6y")]
 visible = false

@@ -4,6 +4,8 @@ extends Resource
 @export var shield_stacks: int = 0
 @export var type: Elemental.Type = Elemental.Type.NONE
 @export var texture: Texture2D
+@export var shield_texture: Texture2D
+@export var shield_modulate:Array[Color]=[]
 @export var modulate:Color
 @export var modulate2:Color
 @export var movesPerTurn:int=1 #ile pól na ture może przejść

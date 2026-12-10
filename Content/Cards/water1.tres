@@ -12,7 +12,6 @@ r = 1
 image = ExtResource("2_hyrj6")
 tile = ExtResource("4_hyrj6")
 name = "kropla"
-exile = true
 description = "Spawn 1 water"
 card_image = ExtResource("1_hyrj6")
 font_color = Color(1, 1, 1, 1)

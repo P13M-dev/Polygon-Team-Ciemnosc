@@ -19,7 +19,40 @@
         "visibility": 0.0
       }
     },
+    "res://Content/": {
+      "metadata/_custom_type_script": {
+        "visibility": 0.0
+      },
+      "resource_local_to_scene": {
+        "visibility": 0.0
+      },
+      "resource_name": {
+        "visibility": 0.0
+      }
+    },
     "res://Content/Cards/": {
+      "metadata/_custom_type_script": {
+        "visibility": 0.0
+      },
+      "resource_local_to_scene": {
+        "visibility": 0.0
+      },
+      "resource_name": {
+        "visibility": 0.0
+      }
+    },
+    "res://Content/Decks/": {
+      "metadata/_custom_type_script": {
+        "visibility": 0.0
+      },
+      "resource_local_to_scene": {
+        "visibility": 0.0
+      },
+      "resource_name": {
+        "visibility": 0.0
+      }
+    },
+    "res://Content/Levels/": {
       "metadata/_custom_type_script": {
         "visibility": 0.0
       },
@@ -227,7 +260,10 @@
     }
   },
   "recent_paths": [
-    "res://Content/Cards/"
+    "res://Content/Cards/",
+    "res://Content/",
+    "res://Content/Levels/",
+    "res://Content/Decks/"
   ],
   "table_functions": {
     "filter": [

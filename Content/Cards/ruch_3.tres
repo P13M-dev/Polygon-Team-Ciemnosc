@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Movement3Card" format=3]
+
+[ext_resource type="Script" path="res://Logic/DataDefinitions/Cards/card_movement_3.gd" id="1_movement_3"]
+[ext_resource type="Texture2D" uid="uid://cbhx1qx002jev" path="res://Graphics/Cards/Frames/card_empty_v1.PNG" id="1_frame"]
+[ext_resource type="Texture2D" uid="uid://by67rbi01aja5" path="res://Graphics/Cards/Ilustrations/illustration_move_v2.PNG" id="2_illustration"]
+
+[resource]
+script = ExtResource("1_movement_3")
+move = 3
+image = ExtResource("2_illustration")
+name = "Ruch 3"
+description = "Ruch o 3 pola."
+card_image = ExtResource("1_frame")
+font_color = Color(1, 1, 1, 1)
+sound = 4

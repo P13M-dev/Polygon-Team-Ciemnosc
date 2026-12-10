@@ -10,11 +10,56 @@ enum MovementState {
 func _ready() -> void:
 	Game.ruch=self
 	
-func widget_ready(_card:CardBase)->void:
+func widget_ready(card:CardBase)->void:
 	state = MovementState.select_player
 	player = null
 	player_unit =null
+	move_distance = _get_move_distance(card)
 	print("Wybieranie gracza")
+
+func _get_move_distance(card:CardBase)->int:
+	for property:Dictionary in card.get_property_list():
+		if property.name == &"move":
+			return maxi(1, int(card.get("move")))
+	return 1
+
+func is_walkable(tile:Tile)->bool:
+	return tile != null and tile.unit == null
+
+func _is_reachable(from_tile:Tile, to_tile:Tile, max_steps:int)->bool:
+	if from_tile == to_tile or max_steps < 1:
+		return false
+
+	var start := Vector2i(from_tile.board_position_x, from_tile.board_position_y)
+	var target := Vector2i(to_tile.board_position_x, to_tile.board_position_y)
+	var queue:Array[Vector2i] = [start]
+	var distances:Dictionary = {start: 0}
+	var directions:Array[Vector2i] = [
+		Vector2i.RIGHT,
+		Vector2i.LEFT,
+		Vector2i.UP,
+		Vector2i.DOWN,
+	]
+
+	while not queue.is_empty():
+		var current:Vector2i = queue.pop_front()
+		var distance:int = distances[current]
+		if distance >= max_steps:
+			continue
+
+		for direction:Vector2i in directions:
+			var next:Vector2i = current + direction
+			if distances.has(next):
+				continue
+			var next_tile:Tile = Game.get_board().get_tile(next)
+			if not is_walkable(next_tile):
+				continue
+			if next == target:
+				return distance + 1 == max_steps
+			distances[next] = distance + 1
+			queue.append(next)
+
+	return false
 	
 
 class RuchData extends CardWidgetBase.WidgetResult:
@@ -39,20 +84,14 @@ func on_fail()->void:
 	player_unit = null
 	state = MovementState.nieaktywny
 
-#signal selected_optoin(bool)
-#var option:Array[Vector2i]
 
-#func start_selecting()
-
-#func appay(option)
 
 
 var state: MovementState = MovementState.nieaktywny
 var player: FieldCollider = null
 var player_unit: Unit = null
+var move_distance: int = 1
 signal wykonano_ruch(success: bool	)
-
-
 
 
 func _process(_delta: float) -> void:
@@ -71,7 +110,7 @@ func _process(_delta: float) -> void:
 		return
 
 	if state == MovementState.select_player:
-		#if clicked_field.state != FieldCollider.FieldState.PLAYER:
+		
 		var ok:bool=true
 		if clicked_field.get_tile().unit==null:
 			ok=false
@@ -97,36 +136,19 @@ func _process(_delta: float) -> void:
 		return
 
 	if state == MovementState.select_field:
-		if clicked_field not in player.near:
-			print("nie jest obok?")
-			print(player.get_tile().board_position_x," ",player.get_tile().board_position_y)
-			print(clicked_field.get_tile().board_position_x," ",clicked_field.get_tile().board_position_y)
-			#TODO FIX
-			if abs(player.get_tile().board_position_x-clicked_field.get_tile().board_position_x)+abs(player.get_tile().board_position_y-clicked_field.get_tile().board_position_y)>1:
-				print("nie jest obok")
-				state = MovementState.nieaktywny
-				on_bad_input()
-				emit_signal("wykonano_ruch",  false)
-				return
-
-		if clicked_field.state != FieldCollider.FieldState.NONE: #cos tu nie działa
-			print("skala czy cos")
+		var from_tile:Tile = player.get_tile()
+		var to_tile:Tile = clicked_field.get_tile()
+		if not is_walkable(to_tile) or not _is_reachable(from_tile,to_tile,move_distance):
+			print("nie można przejść na wybrane pole")
 			state = MovementState.nieaktywny
 			on_bad_input()
 			emit_signal("wykonano_ruch",  false)
 			return
 
-		#player.state = FieldCollider.FieldState.NONE
-		#clicked_field.state = FieldCollider.FieldState.PLAYER
-
-		#var player_u:Unit=player.get_tile().unit
-		#clicked_field.get_tile().unit=player_u
-		#player.get_tile().unit=null
-		emit_signal("widget_input",RuchData.new(player.get_tile(),clicked_field.get_tile()))
+		emit_signal("widget_input",RuchData.new(from_tile,to_tile))
 		player = null
 		player_unit = null
 		state = MovementState.nieaktywny
-		#emit_signal("wykonano_ruch", true)
 
 func on_bad_input()->void:
 	player = null

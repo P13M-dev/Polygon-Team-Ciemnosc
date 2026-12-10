@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://dpc4k6lmu238h"
 [resource]
 script = ExtResource("7_4q41j")
 deck_name = "Test"
-cards = Array[ExtResource("1_hk1hv")]([ExtResource("2_sv1i4"), ExtResource("3_c7anp"), ExtResource("4_c7anp"), ExtResource("5_uiafs"), ExtResource("5_uiafs")])
+cards = Array[ExtResource("1_hk1hv")]([ExtResource("2_uiafs"), ExtResource("2_sv1i4"), ExtResource("3_c7anp"), ExtResource("4_c7anp"), ExtResource("5_uiafs"), ExtResource("5_uiafs")])
 deck_ico = ExtResource("6_7wvpm")
 upgrades = Array[ExtResource("8_h2ys2")]([SubResource("Resource_macs0")])
 metadata/_custom_type_script = "uid://dyrl5iijndsgk"

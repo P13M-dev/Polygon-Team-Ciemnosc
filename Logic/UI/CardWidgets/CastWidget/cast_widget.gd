@@ -38,5 +38,7 @@ func _process(_delta: float) -> void:
 				var fc:FieldCollider=Game.mouse3d.current_field
 				active=false
 				self.emit_signal("widget_input",WidgetField.new(fc))
+			else:
+				self.emit_signal("widget_input",null)
 	else:
 		$Line2D.visible=false

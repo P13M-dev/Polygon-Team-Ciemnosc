@@ -36,6 +36,7 @@ config/icon="uid://8l8cw5b0sxad"
 [autoload]
 
 Game="*uid://br0gru32ugqqq"
+Music="*uid://sbn52rgdgsct"
 
 [debug]
 

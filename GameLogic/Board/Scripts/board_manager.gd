@@ -52,6 +52,8 @@ func update_board()->void:
 				e.state.on_tick(e)
 			if t.unit!=null:
 				t.at=0.0
+	var flag_water_kill:=false
+	
 	for x in range(0,board_width):
 		for y in range(0,board_width):
 			var pos:Vector2i=Vector2i(x,y)
@@ -60,6 +62,7 @@ func update_board()->void:
 				var unit_type:Elemental.Type=t.unit.type
 				if unit_type==Elemental.Type.FIRE and t.has_entity(TileEntity.Type.PUDDLE):
 					show_die(t,TileEntity.Type.PUDDLE)
+					flag_water_kill=true
 					t.unit=null
 				if unit_type==Elemental.Type.FOREST and t.has_entity(TileEntity.Type.FIRE):
 					show_die(t,TileEntity.Type.FIRE)
@@ -67,6 +70,8 @@ func update_board()->void:
 				if unit_type==Elemental.Type.PUDDLE and t.has_entity(TileEntity.Type.FIRE):
 					show_die(t,TileEntity.Type.FIRE)
 					t.unit=null
+	if flag_water_kill:
+		Music.make_sound(Music.Sounds.DIE_WATER)
 	var ar:Array[Vector2i]=[]
 	for x in range(0,board_width):
 		for y in range(0,board_width):

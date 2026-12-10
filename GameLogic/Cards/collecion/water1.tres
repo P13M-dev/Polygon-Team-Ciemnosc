@@ -16,4 +16,5 @@ exile = true
 description = "Spawn 1 water"
 card_image = ExtResource("1_hyrj6")
 font_color = Color(1, 1, 1, 1)
+sound = 2
 metadata/_custom_type_script = "uid://sa0offqnfmtg"

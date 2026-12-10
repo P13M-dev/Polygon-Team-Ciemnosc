@@ -15,4 +15,5 @@ name = "Iskra"
 description = "Spawn 1 fire"
 card_image = ExtResource("1_l0dbg")
 font_color = Color(1, 1, 1, 1)
+sound = 1
 metadata/_custom_type_script = "uid://sa0offqnfmtg"

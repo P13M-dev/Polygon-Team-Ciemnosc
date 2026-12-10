@@ -94,6 +94,7 @@ func make_ani(active_card:CardNode)->void:
 	$"../HandAnim".add_child(cl)
 	cl.position=active_card.position
 	cl.set_up(active_card.card)
+	Music.make_sound(active_card.card.sound)
 	
 func _process2(_delta: float) -> void:
 	if Input.is_action_just_pressed("mouse_click"):

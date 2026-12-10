@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://fpmeilx3p5c6" path="res://GameLogic/Cards/card_resource.gd" id="1_hk1hv"]
 [ext_resource type="Resource" uid="uid://cl8vtpmiqdwul" path="res://GameLogic/Cards/collecion/ruch.tres" id="2_sv1i4"]
+[ext_resource type="Resource" uid="uid://dttawl042dwba" path="res://GameLogic/Cards/collecion/new_player.tres" id="2_uiafs"]
 [ext_resource type="Resource" uid="uid://cm0gmftxee73v" path="res://GameLogic/Cards/collecion/fire1.tres" id="3_c7anp"]
 [ext_resource type="Resource" uid="uid://br5t2fnvu53fw" path="res://GameLogic/Cards/collecion/move_with_trace.tres" id="4_c7anp"]
 [ext_resource type="Resource" uid="uid://dbeos8fpsus03" path="res://GameLogic/Cards/collecion/forest2.tres" id="4_uiafs"]
@@ -20,7 +21,7 @@ metadata/_custom_type_script = "uid://dpc4k6lmu238h"
 [resource]
 script = ExtResource("7_4q41j")
 deck_name = "Test"
-cards = Array[ExtResource("1_hk1hv")]([ExtResource("2_sv1i4"), ExtResource("3_c7anp"), ExtResource("4_c7anp"), ExtResource("5_uiafs"), ExtResource("5_uiafs")])
+cards = Array[ExtResource("1_hk1hv")]([ExtResource("2_uiafs"), ExtResource("2_sv1i4"), ExtResource("3_c7anp"), ExtResource("4_c7anp"), ExtResource("5_uiafs"), ExtResource("5_uiafs")])
 deck_ico = ExtResource("6_7wvpm")
 upgrades = Array[ExtResource("8_h2ys2")]([SubResource("Resource_macs0")])
 metadata/_custom_type_script = "uid://dyrl5iijndsgk"

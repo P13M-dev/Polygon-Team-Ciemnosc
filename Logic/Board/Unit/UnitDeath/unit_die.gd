@@ -1,11 +1,8 @@
-extends Node3D
 class_name UnitDie
+extends Node3D
+
 var t:float=0.0
-func set_up(tex:Texture2D,c:Color)->void:
-	$SubViewport/TextureRect.texture=tex
-	var m:ShaderMaterial=$SubViewport/TextureRect.material.duplicate()
-	$SubViewport/TextureRect.material=m
-	m.set_shader_parameter("c",c)
+
 func _process(delta: float) -> void:
 	t+=delta
 	var m:ShaderMaterial=$SubViewport/TextureRect.material
@@ -16,3 +13,10 @@ func _process(delta: float) -> void:
 			t=0.0
 		else:
 			self.queue_free()
+
+
+func set_up(tex:Texture2D,c:Color)->void:
+	$SubViewport/TextureRect.texture=tex
+	var m:ShaderMaterial=$SubViewport/TextureRect.material.duplicate()
+	$SubViewport/TextureRect.material=m
+	m.set_shader_parameter("c",c)

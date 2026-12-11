@@ -12,41 +12,73 @@ var defalut_sqeure_ma:BaseMaterial3D
 var sprite_offset:Vector3
 
 
+@onready var ground_mesh:MeshInstance3D = $Node3D/MeshInstance3D
+@onready var sprite:Sprite3D = $Sprite
+@onready var shield_sprite:Sprite3D = $ShieldSprite
+
+
 func _ready() -> void:
-	var ma:BaseMaterial3D=$Node3D/MeshInstance3D.material_override
+	var ma:BaseMaterial3D=ground_mesh.material_override
 	defalut_sqeure=ma.albedo_texture
 	defalut_sqeure_ma=ma
-	sprite_offset=$Sprite3D2.position
+	sprite_offset = sprite.position
+	name = "Tile%dx%d" % [board_position_x,board_position_y]
 
 func _process(delta: float) -> void:
 	update_squere_texture()
-	
+	update_unit_texture(delta)
+
+func update_squere_texture() -> void:
+	ground_mesh.material_override=defalut_sqeure_ma
+	for e in entities:
+		if e.tile!=null:
+			if e.resource is TileEffectResource:
+				if e.resource.squere_texture!=null:
+					if ground_mesh.material_override!=null:
+						var ma2:BaseMaterial3D=ground_mesh.material_override.duplicate()
+						ma2.albedo_texture=e.resource.squere_texture
+						ground_mesh.material_override=ma2
+
+func update_unit_texture(delta:float) -> void:
 	if unit==null:
-		$Sprite3D2.visible=false
-		$Sprite3D3.visible=false
-	else:
-		#print("uu")
-		at+=delta
-		$Sprite3D2.visible=true
-		if unit.attack_texture!=null and at<2.0:
-			$Sprite3D2.texture=unit.walk_texture if Game.bm.is_player_life else unit.attack_texture
+		sprite.visible=false
+		return
+	#print("uu")
+	sprite.visible=true
+	at += delta
+	sprite.texture = get_texture_for(unit)
+	sprite.modulate = get_modulate_for(unit)
+	sprite.position = get_position_for(unit, delta)
+	sprite.flip_h = unit.dir == -1
+	if unit.shield_texture != null:
+		if unit.shield_modulate.size()>0:
+			shield_sprite.visible=true
+			shield_sprite.texture=unit.shield_texture
+			shield_sprite.modulate=unit.shield_modulate[unit.shield_stacks]
 		else:
-			$Sprite3D2.texture=unit.texture
-		#$Sprite3D2.texture=unit.texture if (at>1.0 or unit.attack_texture==null) else unit.attack_texture
-		$Sprite3D2.modulate=unit.modulate2 if unit==Game.move_widget.player_unit else unit.modulate
-		if unit.path.size()>1:
-			unit.path_time=min(1.0,unit.path_time+delta)
-			$Sprite3D2.global_position=sprite_offset+unit.path[0]+unit.path_time*(unit.path[1]-unit.path[0])
-		$Sprite3D2.flip_h=unit.dir==-1
-		$Sprite3D3.global_position=$Sprite3D2.global_position
-		if unit.shield_texture!=null:
-			if unit.shield_modulate.size()>0:
-				$Sprite3D3.visible=true
-				$Sprite3D3.texture=unit.shield_texture
-				$Sprite3D3.modulate=unit.shield_modulate[unit.shield_stacks]
-			else:
-				$Sprite3D3.visible=false
-		#$Sprite3D2.texture=unit.texture
+			shield_sprite.visible=false
+
+
+func get_texture_for(u:Unit)->Texture2D:
+	if u.attack_texture != null and at < 2.0:
+		if Game.bm.is_player_life:
+			return u.walk_texture
+		return u.attack_texture
+	return u.texture
+
+
+func get_modulate_for(u:Unit)->Color:
+	if u == Game.move_widget.player_unit:
+		return u.modulate2
+	return u.modulate
+
+
+func get_position_for(u:Unit, delta:float)->Vector3:
+	if u.path.size()>1:
+		u.path_time=min(1.0,u.path_time+delta)
+		var move_offset := u.path[0] - u.path[1].lerp(u.path[0], u.path_time)
+		return sprite_offset + move_offset
+	return sprite_offset
 
 
 func add_unit(u:Unit)->void:
@@ -100,15 +132,3 @@ func make_entity(resource: TileEntityResource) -> void:
 
 func is_treversible(_ignore_enemy_units:bool)->bool:
 	return not has_entity(TileEntity.Type.ROCK)
-
-
-func update_squere_texture() -> void:
-	$Node3D/MeshInstance3D.material_override=defalut_sqeure_ma
-	for e in entities:
-		if e.tile!=null:
-			if e.resource is TileEffectResource:
-				if e.resource.squere_texture!=null:
-					if $Node3D/MeshInstance3D.material_override!=null:
-						var ma2:BaseMaterial3D=$Node3D/MeshInstance3D.material_override.duplicate()
-						ma2.albedo_texture=e.resource.squere_texture
-						$Node3D/MeshInstance3D.material_override=ma2

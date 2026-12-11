@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CastAndMoveCard" format=3 uid="uid://br5t2fnvu53fw"]
+
+[ext_resource type="Texture2D" uid="uid://dbirwerge3ke1" path="res://Graphics/Cards/Frames/card_sacrum_v1.PNG" id="1_7b6s2"]
+[ext_resource type="Resource" uid="uid://bulscwktoy7kr" path="res://Content/Effects/nature_entity_resource.tres" id="2_ak1od"]
+[ext_resource type="Resource" uid="uid://br065hkuxn23m" path="res://Content/Effects/rock_entity_resource.tres" id="3_v6exf"]
+[ext_resource type="Resource" uid="uid://bptwia0u1f0ut" path="res://Content/Effects/water_entity_resource.tres" id="4_2doae"]
+[ext_resource type="Texture2D" uid="uid://cy4g3pim8bq65" path="res://Graphics/Board/Tiles/square_fire_v1.png" id="5_13h8y"]
+[ext_resource type="Script" uid="uid://bq2wtt5lu3e1a" path="res://Logic/DataDefinitions/Cards/cast_and_move_card.gd" id="6_4baf6"]
+
+[resource]
+script = ExtResource("6_4baf6")
+image = ExtResource("5_13h8y")
+enitity1 = ExtResource("2_ak1od")
+enitity1str = "Spawn Nature"
+enitity2 = ExtResource("3_v6exf")
+enitity2str = "Spawn Rock"
+enitity3 = ExtResource("4_2doae")
+enitity3str = "Spawn Water"
+name = "Burned Ground"
+description = "Move 1. Spawn earth/nature or rock on the initial field."
+card_image = ExtResource("1_7b6s2")
+font_color = Color(1, 1, 1, 1)
+metadata/_custom_type_script = "uid://bq2wtt5lu3e1a"

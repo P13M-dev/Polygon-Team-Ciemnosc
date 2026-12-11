@@ -129,7 +129,7 @@ func _is_reachable(from_tile:Tile, to_tile:Tile, max_steps:int)->bool:
 				continue
 			if next == target:
 				print ("DISTANCE ", distance+1, " MAX STEPS ", max_steps)
-				return distance + 1 == max_steps
+				return distance + 1 <= max_steps
 			distances[next] = distance + 1
 			queue.append(next)
 

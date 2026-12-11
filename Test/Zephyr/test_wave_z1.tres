@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="WaveResource" format=3 uid="uid://bfy2bi8es6rai"]
+
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Unit/unit_resource.gd" id="1_t8qme"]
+[ext_resource type="Resource" uid="uid://dmjw0ox80ir7n" path="res://Content/Units/flame_unit.tres" id="2_dan8h"]
+[ext_resource type="Resource" uid="uid://cdnu3uu64rbnm" path="res://Content/Units/nature_unit.tres" id="3_jwgol"]
+[ext_resource type="Resource" uid="uid://ce2kb031a3p5c" path="res://Content/Units/water_unit.tres" id="4_nuenx"]
+[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/DataDefinitions/WaveResource.gd" id="5_j14il"]
+
+[resource]
+script = ExtResource("5_j14il")
+enemies = Array[ExtResource("1_t8qme")]([ExtResource("2_dan8h"), ExtResource("3_jwgol"), ExtResource("2_dan8h"), ExtResource("3_jwgol"), ExtResource("2_dan8h"), ExtResource("4_nuenx"), ExtResource("2_dan8h"), ExtResource("4_nuenx")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"

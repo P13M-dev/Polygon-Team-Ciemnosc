@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="Level" format=3 uid="uid://cugublnpkrr8r"]
+
+[ext_resource type="Script" uid="uid://fpmeilx3p5c6" path="res://Logic/DataDefinitions/Cards/card_base.gd" id="1_wb7lv"]
+[ext_resource type="Resource" uid="uid://pqliyofdagh7" path="res://Content/Cards/forest1.tres" id="2_65njr"]
+[ext_resource type="Resource" uid="uid://cm0gmftxee73v" path="res://Content/Cards/fire1.tres" id="3_dkkab"]
+[ext_resource type="Resource" uid="uid://doc0fgnvs7jds" path="res://Content/Cards/water2.tres" id="4_dc241"]
+[ext_resource type="Script" uid="uid://dyrl5iijndsgk" path="res://Logic/DataDefinitions/card_deck.gd" id="5_ky8um"]
+[ext_resource type="Resource" uid="uid://br5t2fnvu53fw" path="res://Content/Cards/burned_ground.tres" id="6_8mdkc"]
+[ext_resource type="Script" uid="uid://dpc4k6lmu238h" path="res://Logic/DataDefinitions/UpgradeCardCollection.gd" id="6_fqpv1"]
+[ext_resource type="Resource" uid="uid://dmftnqsq52ps0" path="res://Content/Cards/water1.tres" id="9_vjmrx"]
+[ext_resource type="Resource" uid="uid://3t5efwg65khi" path="res://Content/Cards/terraform.tres" id="11_50uqw"]
+[ext_resource type="Script" uid="uid://cyuv46m00q4mi" path="res://Logic/DataDefinitions/level.gd" id="12_461x5"]
+[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/DataDefinitions/WaveResource.gd" id="13_xf1i7"]
+[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Unit/unit_resource.gd" id="14_6kw0t"]
+[ext_resource type="Resource" uid="uid://cdnu3uu64rbnm" path="res://Content/Units/nature_unit.tres" id="15_56m7s"]
+[ext_resource type="Resource" uid="uid://dmjw0ox80ir7n" path="res://Content/Units/flame_unit.tres" id="16_n4wap"]
+[ext_resource type="Resource" uid="uid://diudssp0cpkxn" path="res://Content/Units/shielded_flame_unit.tres" id="17_kix7c"]
+[ext_resource type="Resource" uid="uid://ce2kb031a3p5c" path="res://Content/Units/water_unit.tres" id="18_m2axs"]
+[ext_resource type="Resource" uid="uid://dgmq5ufj2m0qs" path="res://Content/Units/shielded_water_unit.tres" id="19_2jxmq"]
+[ext_resource type="Resource" uid="uid://gby75jr18fl3" path="res://Content/Units/shielded_nature_unit.tres" id="20_n3uyl"]
+[ext_resource type="Resource" uid="uid://ds5ko8dj6cdc6" path="res://Content/Units/shielded_water_unit2.tres" id="21_7fhjm"]
+
+[sub_resource type="Resource" id="Resource_gl6qq"]
+script = ExtResource("6_fqpv1")
+posibilities = Array[ExtResource("1_wb7lv")]([ExtResource("9_vjmrx")])
+metadata/_custom_type_script = "uid://dpc4k6lmu238h"
+
+[sub_resource type="Resource" id="Resource_158tq"]
+script = ExtResource("5_ky8um")
+deck_name = "ZephTest"
+cards = Array[ExtResource("1_wb7lv")]([ExtResource("2_65njr"), ExtResource("3_dkkab"), ExtResource("4_dc241"), ExtResource("11_50uqw"), ExtResource("6_8mdkc")])
+first_draw = 8
+upgrades = Array[ExtResource("6_fqpv1")]([SubResource("Resource_gl6qq")])
+metadata/_custom_type_script = "uid://dyrl5iijndsgk"
+
+[sub_resource type="Resource" id="Resource_bwjs5"]
+script = ExtResource("13_xf1i7")
+enemies = Array[ExtResource("14_6kw0t")]([ExtResource("15_56m7s")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"
+
+[sub_resource type="Resource" id="Resource_5dvn7"]
+script = ExtResource("13_xf1i7")
+enemies = Array[ExtResource("14_6kw0t")]([ExtResource("16_n4wap"), ExtResource("17_kix7c")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"
+
+[sub_resource type="Resource" id="Resource_g26r4"]
+script = ExtResource("13_xf1i7")
+enemies = Array[ExtResource("14_6kw0t")]([ExtResource("16_n4wap"), ExtResource("17_kix7c"), ExtResource("16_n4wap"), ExtResource("17_kix7c"), ExtResource("16_n4wap"), ExtResource("17_kix7c")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"
+
+[sub_resource type="Resource" id="Resource_7wqca"]
+script = ExtResource("13_xf1i7")
+enemies = Array[ExtResource("14_6kw0t")]([ExtResource("16_n4wap"), ExtResource("16_n4wap"), ExtResource("16_n4wap"), ExtResource("16_n4wap"), ExtResource("16_n4wap"), ExtResource("16_n4wap"), ExtResource("16_n4wap"), ExtResource("16_n4wap"), ExtResource("16_n4wap"), ExtResource("16_n4wap"), ExtResource("16_n4wap")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"
+
+[sub_resource type="Resource" id="Resource_ttj7i"]
+script = ExtResource("13_xf1i7")
+enemies = Array[ExtResource("14_6kw0t")]([ExtResource("18_m2axs"), ExtResource("18_m2axs"), ExtResource("18_m2axs"), ExtResource("18_m2axs"), ExtResource("18_m2axs"), ExtResource("18_m2axs"), ExtResource("18_m2axs"), ExtResource("18_m2axs")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"
+
+[sub_resource type="Resource" id="Resource_ai3cb"]
+script = ExtResource("13_xf1i7")
+enemies = Array[ExtResource("14_6kw0t")]([ExtResource("18_m2axs"), ExtResource("19_2jxmq"), ExtResource("18_m2axs"), ExtResource("20_n3uyl"), ExtResource("18_m2axs"), ExtResource("20_n3uyl"), ExtResource("18_m2axs"), ExtResource("20_n3uyl"), ExtResource("18_m2axs"), ExtResource("21_7fhjm"), ExtResource("18_m2axs"), ExtResource("21_7fhjm")])
+metadata/_custom_type_script = "uid://csl7rmm56578r"
+
+[resource]
+script = ExtResource("12_461x5")
+max_mana = 1
+level_name = "test_zeph"
+waves = Array[ExtResource("13_xf1i7")]([SubResource("Resource_bwjs5"), SubResource("Resource_5dvn7"), SubResource("Resource_g26r4"), SubResource("Resource_7wqca"), SubResource("Resource_ttj7i"), SubResource("Resource_ai3cb")])
+deck = SubResource("Resource_158tq")
+metadata/_custom_type_script = "uid://cyuv46m00q4mi"

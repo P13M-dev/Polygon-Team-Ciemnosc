@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://yyofqhdnrffm"]
+
+[ext_resource type="Script" uid="uid://co5impbnfq68a" path="res://Logic/Menu/test_level_chooser.gd" id="1_gl6qq"]
+
+[node name="TestBG" type="ColorRect" unique_id=1445143467]
+offset_left = -1.0
+offset_right = 447.0
+offset_bottom = 206.0
+script = ExtResource("1_gl6qq")
+
+[node name="LabelTest" type="Label" parent="." unique_id=1604954635]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -121.0
+offset_top = 16.0
+offset_right = 127.0
+offset_bottom = 74.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "Test Levels:"
+
+[node name="TestLevelsList" type="OptionButton" parent="." unique_id=67089350]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 82.0
+offset_right = -23.0
+offset_bottom = 125.0
+grow_horizontal = 2
+
+[node name="RunTestLevel" type="Button" parent="." unique_id=1927222446]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -203.0
+offset_top = -66.0
+offset_right = -21.0
+offset_bottom = -25.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Run test level"

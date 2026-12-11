@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://d4ets0t5106a8" path="res://Graphics/UI/Menu/icon_button_01.png" id="5_jcw2v"]
 [ext_resource type="Resource" uid="uid://blj40oo3qq4r" path="res://Content/Levels/small_level.tres" id="6_jcv7h"]
 [ext_resource type="Texture2D" uid="uid://b0gp5xxri3022" path="res://Graphics/UI/Menu/icon_button_02.png" id="6_k6ink"]
+[ext_resource type="PackedScene" uid="uid://yyofqhdnrffm" path="res://Logic/Menu/test_level_chooser.tscn" id="9_tvtds"]
 
 [node name="MenuTmpConfig" type="Node" unique_id=1938854120]
 
@@ -137,8 +138,14 @@ anchor_right = 0.5
 offset_left = -215.0
 offset_top = 77.0
 offset_right = 246.0
-offset_bottom = 207.0
+offset_bottom = 135.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "CHOSE THE GAMEMODE"
+
+[node name="TestLevelChooser" parent="." unique_id=1445143467 instance=ExtResource("9_tvtds")]
+offset_left = 674.0
+offset_top = 354.0
+offset_right = 1122.0
+offset_bottom = 560.0

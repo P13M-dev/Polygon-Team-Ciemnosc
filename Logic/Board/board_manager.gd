@@ -83,7 +83,7 @@ func init_board() -> void:
 
 
 func spawn_tile(x:int, y:int)->Tile:
-	var offset =  -(BOARD_SIZE * TILE_X + BOARD_SIZE * TILE_Y)/2
+	var offset :=  -(BOARD_SIZE * TILE_X + BOARD_SIZE * TILE_Y)/2
 	var tile:Tile = tile_scene.instantiate()
 	tile.board_position_x = x
 	tile.board_position_y = y

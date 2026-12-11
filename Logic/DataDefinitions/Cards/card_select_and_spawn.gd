@@ -19,7 +19,7 @@ func get_widget(library:WidgetLibrary) -> Array[CardWidgetBase]:
 	Game.bm.get_parent().add_child(field_widget)
 	return [menu_wigdet,field_widget]
 	
-func cast_on(f:FieldCollider) -> void:
+func cast_on(_f:FieldCollider) -> void:
 	pass
 
 

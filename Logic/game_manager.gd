@@ -7,8 +7,6 @@ var max_anim_time:float = 1.0
 
 var wave_number:int = 0
 
-signal update_board_signal()
-
 var card_scene : PackedScene = preload("res://Logic/UI/Card/card_node.tscn")
 
 @export var empty_card:PackedScene

@@ -11,11 +11,11 @@ func get_widget(library:WidgetLibrary) -> Array[CardWidgetBase]:
 	return w
 
 
-func cast_on(f:FieldCollider):
+func cast_on(_f:FieldCollider)->void:
 	pass
 
 
-func cast_on2(f:FieldCollider):
+func cast_on2(f:FieldCollider)->void:
 	var t:Tile=f.get_tile()
 	if t.unit==null:
 		t.unit=unit.duplicate()

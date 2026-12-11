@@ -13,7 +13,7 @@ func get_widget(library:WidgetLibrary) -> Array[CardWidgetBase]:
 	var w:Array[CardWidgetBase]=[filed_cast]#CardBase.SecelectFieldWidget.new()
 	return w
 	
-func cast_on(f:FieldCollider)->void:
+func cast_on(_f:FieldCollider)->void:
 	pass
 
 func cast_on2(f:FieldCollider)->void:
@@ -33,7 +33,7 @@ func cast_on2(f:FieldCollider)->void:
 			var place:Tile=f.get_tile()
 			print(tile.resource_path)
 			var bp:=Vector2i(place.board_position_x,place.board_position_y)
-			for vec in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1),Vector2i(1,1),Vector2i(-1,-1),Vector2i(1,-1),Vector2i(-1,1)]:
+			for vec:Vector2i in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1),Vector2i(1,1),Vector2i(-1,-1),Vector2i(1,-1),Vector2i(-1,1)]:
 				var np:Vector2i=bp+vec
 				var t:Tile=Game.bm.get_tile(np)
 				if t!=null:

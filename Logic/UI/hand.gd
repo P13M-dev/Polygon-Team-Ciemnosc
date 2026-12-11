@@ -49,7 +49,7 @@ func clicked_card(c:CardNode)->void:
 
 func activate_widget(w:CardWidgetBase) -> void:
 	w.widget_ready(active_card.card)
-	w.widget_input.connect(on_widget_completed)
+	w.widget_input.connect(func (c:CardWidgetBase.WidgetResult)->void: on_widget_completed(c))
 
 
 func on_widget_completed(r:CardWidgetBase.WidgetResult)->void:

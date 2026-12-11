@@ -5,16 +5,13 @@
 [ext_resource type="Script" uid="uid://dd7bijkku55k8" path="res://Logic/UI/hand.gd" id="3_ig1g6"]
 [ext_resource type="Script" uid="uid://edqox8i4u0vm" path="res://Logic/UI/Card/card_node.gd" id="4_wqcbw"]
 [ext_resource type="Script" uid="uid://d0lgwgt6jkcay" path="res://Logic/UI/card_direction_line.gd" id="5_m3ab6"]
-[ext_resource type="Script" uid="uid://bqpv642xysmd3" path="res://Test/change_2d_mode.gd" id="6_0d27h"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xfnnq"]
 
 [node name="Node" type="Node" unique_id=1270944060]
 
-[node name="3dMouse" type="Node" parent="." unique_id=1984876358 node_paths=PackedStringArray("cam2d")]
+[node name="3dMouse" type="Node" parent="." unique_id=1984876358]
 script = ExtResource("1_dcmsw")
-cam2d = NodePath("Camera2D")
-is_2D = true
 
 [node name="ColisonPoint" type="Area2D" parent="3dMouse" unique_id=517453443]
 position = Vector2(1069, 30.00001)
@@ -115,6 +112,3 @@ default_color = Color(0.89407384, 0.00029436767, 0.8112464, 1)
 begin_cap_mode = 2
 end_cap_mode = 2
 script = ExtResource("5_m3ab6")
-
-[node name="change_2d_mode" type="Node" parent="." unique_id=719517513]
-script = ExtResource("6_0d27h")

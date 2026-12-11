@@ -25,7 +25,6 @@
 [ext_resource type="Script" uid="uid://d0lgwgt6jkcay" path="res://Logic/UI/card_direction_line.gd" id="15_sqilg"]
 [ext_resource type="Resource" uid="uid://dttawl042dwba" path="res://Content/Cards/new_player.tres" id="15_xh3py"]
 [ext_resource type="Script" uid="uid://cvjklyr2lr306" path="res://Logic/PhasesAndSteps/enemy_get_damage.gd" id="16_1btp2"]
-[ext_resource type="Script" uid="uid://bqpv642xysmd3" path="res://Test/change_2d_mode.gd" id="16_ag71y"]
 [ext_resource type="Texture2D" uid="uid://ben7vbxxpa8ji" path="res://Graphics/Board/Units/dark warrior empty/sprite_darkwarriorempty_default_v1.PNG" id="16_fxdx4"]
 [ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Unit/unit_resource.gd" id="16_jr4oh"]
 [ext_resource type="Texture2D" uid="uid://gitccag1tkyc" path="res://Graphics/UI/end turn_pressed.png" id="16_u4qnu"]
@@ -410,9 +409,6 @@ scale = Vector2(0.762167, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "Menu"
-
-[node name="change_2d_mode" type="Node" parent="." unique_id=357346418]
-script = ExtResource("16_ag71y")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1617212171]
 transform = Transform3D(1, 0, 0, 0, 0.48040482, 0.8770469, 0, -0.8770469, 0.48040482, 0, 0, 0)

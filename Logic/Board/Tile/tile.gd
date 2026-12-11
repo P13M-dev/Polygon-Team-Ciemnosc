@@ -4,83 +4,22 @@ extends Node3D
 var entities: Array[TileEntity]
 var board_position_x:int=-1
 var board_position_y:int=-1
-#var unit:UnitEntityResource.UnitState
 var unit:Unit
 
-#func add_unit(u:UnitEntityResource)->void:
-#	self.unit=u.UnitState.new()
-func add_unit(u:Unit)->void:
-	self.unit=u
-func pop_unit()->Unit:
-	print("POP!!!!!!!!!!!!!!!111")
-	var u:Unit = unit
-	unit = null
-	return u
-
-func has_entity(type: TileEntity.Type) -> bool:
-	for i: TileEntity in entities:
-		if i.resource.type==type:
-			return true
-	return false
-
-func get_entity(type: TileEntity.Type) -> TileEntity:
-	for i: TileEntity in entities:
-		if i.resource.type==type:
-			return i
-	return null
-
-func get_entities(type: TileEntity.Type) -> Array[TileEntity]:
-	var result: Array[TileEntity]
-	for i: TileEntity in entities:
-		if i.resource.type==type:
-			result.append(i)
-	return result
-
-func add_entity(entity: TileEntity) -> void:
-	if entity.tile!=null:
-		entity.tile.entities.erase(entity)
-	entity.tile = self
-	entity.position=Vector3.ZERO
-	entities.append(entity)
-	self.add_child(entity)
-	entity.state.placed_on(entity.tile)
-	
-
-func make_entity(resource: TileEntityResource) -> void:
-	var entity: TileEntity = TileEntity.new()
-	entity.resource = resource
-	add_entity(entity)
-
-func is_treversible(ignore_enemy_units:bool)->bool:
-	
-	return not has_entity(TileEntity.Type.ROCK)
 var at:=1.0
 var defalut_sqeure:Texture2D
 var defalut_sqeure_ma:BaseMaterial3D
 var sprite_offset:Vector3
+
+
 func _ready() -> void:
 	var ma:BaseMaterial3D=$Node3D/MeshInstance3D.material_override
 	defalut_sqeure=ma.albedo_texture
 	defalut_sqeure_ma=ma
 	sprite_offset=$Sprite3D2.position
 
-func update_squere_texture():
-	$Node3D/MeshInstance3D.material_override=defalut_sqeure_ma
-	for e in entities:
-		if e.tile!=null:
-			if e.resource is TileEffectResource:
-				if e.resource.squere_texture!=null:
-					if $Node3D/MeshInstance3D.material_override!=null:
-						var ma2:BaseMaterial3D=$Node3D/MeshInstance3D.material_override.duplicate()
-						ma2.albedo_texture=e.resource.squere_texture
-						$Node3D/MeshInstance3D.material_override=ma2
-
-
 func _process(delta: float) -> void:
-	
 	update_squere_texture()
-
-	
 	
 	if unit==null:
 		$Sprite3D2.visible=false
@@ -108,3 +47,68 @@ func _process(delta: float) -> void:
 			else:
 				$Sprite3D3.visible=false
 		#$Sprite3D2.texture=unit.texture
+
+
+func add_unit(u:Unit)->void:
+	self.unit=u
+
+
+func pop_unit()->Unit:
+	print("POP UNIT")
+	var u:Unit = unit
+	unit = null
+	return u
+
+
+func has_entity(type: TileEntity.Type) -> bool:
+	for i: TileEntity in entities:
+		if i.resource.type==type:
+			return true
+	return false
+
+
+func get_entity(type: TileEntity.Type) -> TileEntity:
+	for i: TileEntity in entities:
+		if i.resource.type==type:
+			return i
+	return null
+
+
+func get_entities(type: TileEntity.Type) -> Array[TileEntity]:
+	var result: Array[TileEntity]
+	for i: TileEntity in entities:
+		if i.resource.type==type:
+			result.append(i)
+	return result
+
+
+func add_entity(entity: TileEntity) -> void:
+	if entity.tile!=null:
+		entity.tile.entities.erase(entity)
+	entity.tile = self
+	entity.position=Vector3.ZERO
+	entities.append(entity)
+	self.add_child(entity)
+	entity.state.placed_on(entity.tile)
+
+
+func make_entity(resource: TileEntityResource) -> void:
+	var entity: TileEntity = TileEntity.new()
+	entity.resource = resource
+	add_entity(entity)
+
+
+func is_treversible(_ignore_enemy_units:bool)->bool:
+	return not has_entity(TileEntity.Type.ROCK)
+
+
+func update_squere_texture() -> void:
+	$Node3D/MeshInstance3D.material_override=defalut_sqeure_ma
+	for e in entities:
+		if e.tile!=null:
+			if e.resource is TileEffectResource:
+				if e.resource.squere_texture!=null:
+					if $Node3D/MeshInstance3D.material_override!=null:
+						var ma2:BaseMaterial3D=$Node3D/MeshInstance3D.material_override.duplicate()
+						ma2.albedo_texture=e.resource.squere_texture
+						$Node3D/MeshInstance3D.material_override=ma2

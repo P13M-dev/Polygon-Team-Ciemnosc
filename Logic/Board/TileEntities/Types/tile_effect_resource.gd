@@ -15,10 +15,10 @@ class EffectState extends TileEntityState:
 				j.die()
 		self.board_position=Vector2i(tile.board_position_x,tile.board_position_y)
 	
-	func on_kill(killed: TileEntity) -> void:
+	func on_kill(_killed: TileEntity) -> void:
 		pass
 		
-	func on_tick(t:TileEntity):
+	func on_tick(_t:TileEntity) -> void:
 		pass
 
 func create_state()->TileEntityResource.TileEntityState:

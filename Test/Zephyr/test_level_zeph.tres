@@ -65,7 +65,7 @@ metadata/_custom_type_script = "uid://csl7rmm56578r"
 
 [resource]
 script = ExtResource("12_461x5")
-max_mana = 1
+max_mana = 2
 level_name = "test_zeph"
 waves = Array[ExtResource("13_xf1i7")]([SubResource("Resource_bwjs5"), SubResource("Resource_5dvn7"), SubResource("Resource_g26r4"), SubResource("Resource_7wqca"), SubResource("Resource_ttj7i"), SubResource("Resource_ai3cb")])
 deck = SubResource("Resource_158tq")

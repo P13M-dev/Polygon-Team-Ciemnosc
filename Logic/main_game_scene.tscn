@@ -413,7 +413,7 @@ text = "Menu"
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1617212171]
 transform = Transform3D(1, 0, 0, 0, 0.48040482, 0.8770469, 0, -0.8770469, 0.48040482, 0, 0, 0)
 
-[node name="GameEnding" type="Node" parent="." unique_id=7049854]
+[node name="GameEnding" type="CanvasLayer" parent="." unique_id=1462931149]
 script = ExtResource("34_mxl7e")
 
 [node name="GameOVER" type="ColorRect" parent="GameEnding" unique_id=1054320351]

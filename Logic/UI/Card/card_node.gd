@@ -1,12 +1,9 @@
 class_name CardNode
 extends ColorRect
 
-
-
 @export var efect:String="XX"
 
 @export var card:CardBase
-
 
 func _ready() -> void:
 	if card!=null:

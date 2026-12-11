@@ -37,6 +37,7 @@ config/icon="uid://8l8cw5b0sxad"
 
 Game="*uid://br0gru32ugqqq"
 Music="*uid://sbn52rgdgsct"
+Console="*uid://ouiu5xh1cs8n"
 
 [debug]
 
@@ -53,7 +54,7 @@ project/assembly_name="Game"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/publish/plugin.cfg", "res://addons/resources_spreadsheet_view/plugin.cfg")
+enabled=PackedStringArray("res://addons/console/plugin.cfg", "res://addons/publish/plugin.cfg", "res://addons/resources_spreadsheet_view/plugin.cfg")
 
 [global_group]
 

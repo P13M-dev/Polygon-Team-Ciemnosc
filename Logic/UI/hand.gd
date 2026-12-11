@@ -64,8 +64,10 @@ func on_widget_completed(r:CardWidgetBase.WidgetResult)->void:
 
 
 func widget_failed() -> void:
-	print("CLEANING WIDGETS up to ", current_widget_id+1)
-	for i in range(current_widget_id+1):
+	print("CLEANING WIDGETS up to idx", current_widget_id)
+	for i in range(current_widgets.size()):
+		if i > current_widget_id:
+			pass
 		current_widgets[i].on_fail()
 	active_card = null
 	current_widget = null

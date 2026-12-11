@@ -8,17 +8,18 @@
 [ext_resource type="Resource" uid="uid://dmjw0ox80ir7n" path="res://Content/Units/flame_unit.tres" id="6_pga8v"]
 [ext_resource type="Script" uid="uid://bf67go8wabsda" path="res://Logic/Board/3d_mouse.gd" id="7_g2c27"]
 
-[node name="BoardManager" type="Node" unique_id=222929601]
+[node name="BoardManager" type="Node3D" unique_id=277565629]
 script = ExtResource("1_5su4v")
-rock = ExtResource("2_x23tw")
 fire = ExtResource("3_mo5fd")
 unit_die_partile = ExtResource("4_hjfyp")
+rock = ExtResource("2_x23tw")
 hero = ExtResource("5_3c77d")
 enemy = ExtResource("6_pga8v")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=814490372]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 901.212, 100, 504.745)
 projection = 1
+current = true
 size = 1000.0
 
 [node name="RayCast3D" type="RayCast3D" parent="." unique_id=1689780892]
@@ -31,3 +32,5 @@ collide_with_bodies = false
 script = ExtResource("7_g2c27")
 cam = NodePath("../Camera3D")
 ray = NodePath("../RayCast3D")
+
+[node name="Tiles" type="Node3D" parent="." unique_id=449515996]

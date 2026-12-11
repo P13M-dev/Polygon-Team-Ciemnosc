@@ -1,3 +1,4 @@
+class_name ShopCardsToAdd
 extends Control
 
 func spawn(emp:PackedScene,up:UpgradeCardCollection) -> void:
@@ -19,6 +20,6 @@ func _process(_delta: float) -> void:
 				card.reparent($"../../Hand")
 				for c in self.get_children():
 					c.queue_free()
-				$"../../GameManager".end_shop()
+				Game.gm.end_shop()
 		else:
 			card.color=Color.BLACK

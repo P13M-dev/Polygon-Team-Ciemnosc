@@ -1,11 +1,11 @@
 class_name GameManager
 extends Node
 
-var is_player_turn:bool=true
-var anim_time:float=0.0
-var max_anim_time:float=1.0
+var is_player_turn := true
+var anim_time:float = 0.0
+var max_anim_time:float = 1.0
 
-var wave_number=0
+var wave_number:int = 0
 
 signal update_board_signal()
 
@@ -19,7 +19,8 @@ var card_scene : PackedScene = preload("res://Logic/UI/Card/card_node.tscn")
 @export var card_pos_anim := true
 
 @onready var shop:Node = $"../Shop"
-@onready var shop_cards_preview:Node = $"../Shop/DeckPreview"
+@onready var shop_cards_to_add:ShopCardsToAdd = $"../Shop/CardsToAdd"
+@onready var shop_old_cards_preview:Node = $"../Shop/DeckPreview"
 
 @onready var hand_node:Node = $"../Hand"
 @onready var deck_node:Node = $"../Deck"
@@ -34,7 +35,7 @@ var card_scene : PackedScene = preload("res://Logic/UI/Card/card_node.tscn")
 }
 @onready var current_zone_label:Label = $CardsShown/Label
 @onready var enemy_turn_splash:Node = $EnemyTurnSplash
-@onready var game_end_splash = $"../GameEnding"
+@onready var game_end_splash:Node = $"../GameEnding"
 
 var is_shop:bool = false
 var request_show_deck:bool
@@ -113,9 +114,42 @@ func clear_zones() -> void:
 
 
 func hide_zones() -> void:
-	deck_node.visible=false
-	hand_node.visible=false
-	trash_node.visible=false
+	deck_node.visible = false
+	hand_node.visible = false
+	trash_node.visible = false
+
+
+func move_to_hand(card:CardNode)->void:
+	card.reparent(hand_node)
+
+
+func move_to_discard(card:CardNode)->void:
+	card.reparent(trash_node)
+
+
+func move_to_deck_bottom(card:CardNode)->void:
+	card.reparent(deck_node)
+
+
+func is_deck_empty()->bool:
+	return deck_node.get_child_count() == 0
+
+
+func get_all_cards() -> Array[CardNode]:
+	var result := []
+	for zone:Control in zone_to_node.values():
+		result.append_array(zone.get_children())
+	return result
+
+func draw_a_card()->bool:
+	if is_deck_empty():
+		shuffle_discard_below_deck()
+	if is_deck_empty():
+		print("DECK EMPTY, SKIPPING DRAW")
+		return false
+	print("DRAW")
+	deck_node.get_child(0).reparent(hand_node)
+	return true
 
 
 func position_cards(node:Node, delta:float) -> void:
@@ -132,7 +166,7 @@ func position_cards(node:Node, delta:float) -> void:
 func position_shop_items() -> void:
 	var pos_x:float=0.0
 	var pos_y:float=0.0
-	for c:CardNode in shop.get_node("DeckPreview").get_children():
+	for c:CardNode in shop_old_cards_preview.get_children():
 		c.position.x=pos_x
 		c.position.y=pos_y
 		pos_x+=c.size.x+50.0
@@ -151,15 +185,14 @@ func get_current_visible_zone() -> String:
 
 func show_shop() -> void:
 	is_shop=true
-	for c:Control in zone_to_node.values():
-		for i in range(c.get_child_count()):
-			c.get_child(0).reparent(shop_cards_preview)
+	for c in get_all_cards():
+		c.reparent(shop_old_cards_preview)
 
 
 func end_shop() -> void:
 	is_shop=false
-	for i in range(shop_cards_preview.get_child_count()):
-		shop_cards_preview.get_child(0).reparent(deck_node)
+	for c in shop_old_cards_preview.get_children():
+		move_to_deck_bottom(c)
 	new_turn()
 
 
@@ -167,37 +200,39 @@ func new_turn() -> void:
 	if not is_shop:
 		turn_num += 1
 		mana_node.new_turn()
-		var numer_draw:int=3
+		var numer_draw:int = 3
 		for i in range(numer_draw):
-			if deck_node.get_child_count()==0:
-				shuffle()
-			if deck_node.get_child_count() == 0:
-				print("DECK EMPTY, SKIPPING DRAW")
+			var result := draw_a_card()
+			if not result:
 				break
-			print("DRAW")
-			deck_node.get_child(0).reparent(hand_node)
-	
-func next_wave()->void:
-	wave_number+=1
-	if wave_number<Game.level.waves.size():
-		print(Game.level.deck.upgrades.size())
-		assert(wave_number<=Game.level.deck.upgrades.size())
-		shop.get_node("CardsToAdd").spawn(empty_card,Game.level.deck.upgrades[wave_number-1])
-		show_shop()
-		Game.bm.spawn_wave(Game.level.waves[wave_number])
-	else:
-		game_end_splash.win()
 
-func shuffle() -> void:
-	var ssize:int=trash_node.get_child_count()
-	for i in range(ssize):
-		var cid:int=randi()%(ssize-i)
-		print("REP")
-		trash_node.get_child(cid).reparent(deck_node)
+
+func next_wave()->void:
+	wave_number += 1
+	if wave_number >= Game.level.waves.size():
+		print("LAST WAVE : ",wave_number," GAME WON")
+		game_end_splash.win()
+		return
 	
+	print("WAVE : ",wave_number," Upgrades for waves count ", Game.level.deck.upgrades.size())
+	assert(wave_number <= Game.level.deck.upgrades.size())
+	var current_upgrades := Game.level.deck.upgrades[wave_number-1]
+	shop_cards_to_add.spawn(empty_card, current_upgrades)
+	show_shop()
+	Game.bm.spawn_wave(Game.level.waves[wave_number])
+
+
+func shuffle_discard_below_deck() -> void:
+	print("shuffling all DISCARD -> DECK")
+	var cards := trash_node.get_children()
+	cards.shuffle()
+	for c in cards:
+		move_to_deck_bottom(c)
+
+
 func _on_end_turn_button_pressed() -> void:
 	if is_player_turn:
-		is_player_turn=false
-		anim_time=0.0
+		is_player_turn = false
+		anim_time = 0.0
 		for c in hand_node.get_children():
-			c.reparent(trash_node)
+			move_to_discard(c)

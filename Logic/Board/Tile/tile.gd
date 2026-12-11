@@ -10,6 +10,7 @@ var at:=1.0
 var defalut_sqeure:Texture2D
 var defalut_sqeure_ma:BaseMaterial3D
 var sprite_offset:Vector3
+var shield_sprite_offset:Vector3
 
 
 @onready var ground_mesh:MeshInstance3D = $Node3D/MeshInstance3D
@@ -22,6 +23,7 @@ func _ready() -> void:
 	defalut_sqeure=ma.albedo_texture
 	defalut_sqeure_ma=ma
 	sprite_offset = sprite.position
+	shield_sprite_offset = shield_sprite.position
 	name = "Tile%dx%d" % [board_position_x,board_position_y]
 
 func _process(delta: float) -> void:
@@ -40,8 +42,9 @@ func update_squere_texture() -> void:
 						ground_mesh.material_override=ma2
 
 func update_unit_texture(delta:float) -> void:
-	if unit==null:
-		sprite.visible=false
+	if unit == null:
+		sprite.visible = false
+		shield_sprite.visible = false
 		return
 	#print("uu")
 	sprite.visible=true
@@ -52,11 +55,12 @@ func update_unit_texture(delta:float) -> void:
 	sprite.flip_h = unit.dir == -1
 	if unit.shield_texture != null:
 		if unit.shield_modulate.size()>0:
-			shield_sprite.visible=true
-			shield_sprite.texture=unit.shield_texture
-			shield_sprite.modulate=unit.shield_modulate[unit.shield_stacks]
+			shield_sprite.visible = true
+			shield_sprite.texture = unit.shield_texture
+			shield_sprite.modulate = unit.shield_modulate[unit.shield_stacks]
+			shield_sprite.position = get_shield_poosition_for(unit)
 		else:
-			shield_sprite.visible=false
+			shield_sprite.visible = false
 
 
 func get_texture_for(u:Unit)->Texture2D:
@@ -74,11 +78,18 @@ func get_modulate_for(u:Unit)->Color:
 
 
 func get_position_for(u:Unit, delta:float)->Vector3:
-	if u.path.size()>1:
+	if u.path.size() > 1:
 		u.path_time=min(1.0,u.path_time+delta)
 		var move_offset := u.path[0] - u.path[1].lerp(u.path[0], u.path_time)
 		return sprite_offset + move_offset
 	return sprite_offset
+
+
+func get_shield_poosition_for(u:Unit)->Vector3:
+	if u.path.size() > 1:
+		var move_offset := u.path[0] - u.path[1].lerp(u.path[0], u.path_time)
+		return shield_sprite_offset + move_offset
+	return shield_sprite_offset
 
 
 func add_unit(u:Unit)->void:

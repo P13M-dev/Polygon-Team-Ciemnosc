@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://og2jj3tbwidk"]
 
 [ext_resource type="Script" uid="uid://bgm70cypeoxym" path="res://Logic/Board/Tile/tile.gd" id="1_0rphr"]
-[ext_resource type="Texture2D" uid="uid://fj1qt6j3wblc" path="res://Graphics/Board/Tiles/empty_tile.png" id="2_gnhec"]
 [ext_resource type="PackedScene" uid="uid://du36yurnho130" path="res://Logic/Board/Tile/field.tscn" id="3_pvawt"]
 [ext_resource type="Texture2D" uid="uid://gtxw11kir7xt" path="res://Graphics/Board/Tiles/sqr.png" id="4_gt7g2"]
 [ext_resource type="Texture2D" uid="uid://c2jaext0tyst1" path="res://Graphics/Board/Effects/fire.png" id="5_1fcac"]
+[ext_resource type="Texture2D" uid="uid://cdeilmmpqggna" path="res://Graphics/Board/Units/shield/shield_wb.png" id="5_t7yy7"]
 [ext_resource type="Texture2D" uid="uid://cuqicm43cjh13" path="res://Graphics/Board/Units/light warrior empty/TEST_wojownik.png" id="6_pgufv"]
 [ext_resource type="PackedScene" uid="uid://dg37aui4ijxah" path="res://Logic/Board/Unit/UnitDeath/unit_die.tscn" id="7_xub6y"]
 
@@ -40,10 +40,12 @@ billboard = 1
 texture = ExtResource("6_pgufv")
 
 [node name="ShieldSprite" type="Sprite3D" parent="." unique_id=136702199]
-transform = Transform3D(1, 0, 0, 0, -2.9802322e-08, 0.99999994, 0, -0.99999994, -2.9802322e-08, 0, 3.8146973e-06, 0)
+transform = Transform3D(1, 0, 0, 0, 0.75263727, 0.65843534, 0, -0.65843534, 0.75263727, 12.434105, 56.330986, -43.378586)
 visible = false
-pixel_size = 1.0
-texture = ExtResource("2_gnhec")
+flip_h = true
+pixel_size = 0.05
+billboard = 1
+texture = ExtResource("5_t7yy7")
 
 [node name="TestSpriteFire" type="Sprite3D" parent="." unique_id=705797764]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.768814, 0)

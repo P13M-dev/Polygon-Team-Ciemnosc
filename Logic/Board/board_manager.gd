@@ -1,12 +1,10 @@
 extends Node
 class_name BoardManager
 
-@warning_ignore("unused_signal")
-signal update_board_signal()
+const BOARD_SIZE: int = 10
+const TILE_X := Vector3(41,0,24)
+const TILE_Y := Vector3(-41,0,24)
 
-const board_width: int = 10
-const tile_size: float = 68
-const vertical_scale_factor: float = 0.5
 const MAX_TARGETS_TO_TRY: int = 3
 
 
@@ -35,7 +33,7 @@ func _enter_tree() -> void:
 
 func _init() -> void:
 	path_find_grid = AStarGrid2D.new()
-	path_find_grid.region = Rect2i(0, 0, board_width, board_width)
+	path_find_grid.region = Rect2i(0, 0, BOARD_SIZE, BOARD_SIZE)
 	path_find_grid.cell_size = Vector2(1, 1)
 	path_find_grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_NEVER
 	path_find_grid.update()
@@ -51,9 +49,10 @@ func init_board() -> void:
 		return
 
 	# EMPTY TILES
-	for x in range(0,board_width):
+	for x in range(BOARD_SIZE):
 		tiles.append([])
-		for y in range(0,board_width):
+		tiles[x].resize(BOARD_SIZE)
+		for y in range(BOARD_SIZE):
 			spawn_tile(x, y)
 
 	#for x in range(0,board_width):
@@ -84,16 +83,13 @@ func init_board() -> void:
 
 
 func spawn_tile(x:int, y:int)->Tile:
+	var offset =  -(BOARD_SIZE * TILE_X + BOARD_SIZE * TILE_Y)/2
 	var tile:Tile = tile_scene.instantiate()
 	tile.board_position_x = x
 	tile.board_position_y = y
+	tiles[x][y] = tile
 	tile.unit = null
-	tiles[x].append(tile)
-	var tile_position: Vector2 = Vector2(x*tile_size-board_width*tile_size/2,y*tile_size-board_width*tile_size/2)
-	tile_position = tile_position.rotated(PI/4)
-	tile_position.y *= vertical_scale_factor
-	tile_position = tile_position+Vector2(542.0,348.0)
-	tile.position = Vector3(tile_position.x,0,tile_position.y)
+	tile.position = offset + x * TILE_X + y * TILE_Y
 	tiles_parent.add_child(tile)
 	return tile
 
@@ -125,19 +121,19 @@ func update_board()->void:
 	#	for y in range(0,board_width):
 	#		if randi()%50==0:
 	#			tiles[x][y].make_entity(rock)
-	for x in range(0,board_width):
-		for y in range(0,board_width):
-			var pos:Vector2i=Vector2i(x,y)
-			var t:Tile=get_tile(pos)
+	for x in range(BOARD_SIZE):
+		for y in range(BOARD_SIZE):
+			var pos := Vector2i(x,y)
+			var t:Tile = get_tile(pos)
 			for e in t.entities:
 				e.state.on_tick(e)
 			if t.unit!=null:
 				t.at=0.0
 	var flag_water_kill:=false
 	
-	for x in range(0,board_width):
-		for y in range(0,board_width):
-			var pos:Vector2i=Vector2i(x,y)
+	for x in range(BOARD_SIZE):
+		for y in range(BOARD_SIZE):
+			var pos := Vector2i(x,y)
 			var t:Tile=get_tile(pos)
 			if t.unit!=null:
 				var unit_type:Elemental.Type=t.unit.type
@@ -166,10 +162,10 @@ func update_board()->void:
 	if flag_water_kill:
 		Music.make_sound(Music.Sounds.DIE_WATER)
 	var ar:Array[Vector2i]=[]
-	for x in range(0,board_width):
-		for y in range(0,board_width):
-			var pos:Vector2i=Vector2i(x,y)
-			var t:Tile=get_tile(pos)
+	for x in range(BOARD_SIZE):
+		for y in range(BOARD_SIZE):
+			var pos := Vector2i(x,y)
+			var t:Tile = get_tile(pos)
 			if t.has_entity(TileEntity.Type.FIRE):
 				for n:Vector2i in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,-1),Vector2i(0,1)]:
 					var np:Vector2i=pos+n
@@ -191,10 +187,10 @@ func update_board()->void:
 	update_unit_pathing()
 	move_enemy_units()
 	
-	for x in range(0,board_width):
-		for y in range(0,board_width):
-			var pos:Vector2i=Vector2i(x,y)
-			var t:Tile=get_tile(pos)
+	for x in range(BOARD_SIZE):
+		for y in range(BOARD_SIZE):
+			var pos := Vector2i(x,y)
+			var t : Tile=get_tile(pos)
 			if t.unit!=null:
 				if t.unit.enemy:
 					for n:Vector2i in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,-1),Vector2i(0,1)]:
@@ -207,10 +203,10 @@ func update_board()->void:
 									ntile.unit=null
 	is_enemy_life=false
 	is_player_life=false
-	for x in range(0,board_width):
-		for y in range(0,board_width):
-			var pos:Vector2i=Vector2i(x,y)
-			var t:Tile=get_tile(pos)
+	for x in range(BOARD_SIZE):
+		for y in range(BOARD_SIZE):
+			var pos := Vector2i(x,y)
+			var t:Tile = get_tile(pos)
 			if t.unit!=null:
 				if t.unit.enemy:
 					is_enemy_life=true
@@ -219,8 +215,8 @@ func update_board()->void:
 
 
 func update_unit_pathing() -> void:
-	for x in board_width:
-		for y in board_width:
+	for x in BOARD_SIZE:
+		for y in BOARD_SIZE:
 			var treversible:bool = tiles[x][y].is_treversible(true)
 			if treversible:
 				path_find_grid.set_point_solid(Vector2i(x, y),false)

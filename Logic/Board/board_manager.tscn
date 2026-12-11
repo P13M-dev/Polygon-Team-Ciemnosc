@@ -7,6 +7,7 @@
 [ext_resource type="Resource" uid="uid://blg636lrn7p7r" path="res://Content/Units/player_unit.tres" id="5_3c77d"]
 [ext_resource type="Resource" uid="uid://dmjw0ox80ir7n" path="res://Content/Units/flame_unit.tres" id="6_pga8v"]
 [ext_resource type="Script" uid="uid://bf67go8wabsda" path="res://Logic/Board/3d_mouse.gd" id="7_g2c27"]
+[ext_resource type="Texture2D" uid="uid://driy2l18bv8kr" path="res://Graphics/Board/arena.PNG" id="8_j6in2"]
 
 [node name="BoardManager" type="Node3D" unique_id=277565629]
 script = ExtResource("1_5su4v")
@@ -17,7 +18,7 @@ hero = ExtResource("5_3c77d")
 enemy = ExtResource("6_pga8v")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=814490372]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 901.212, 100, 504.745)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 100, 0)
 projection = 1
 current = true
 size = 1000.0
@@ -34,3 +35,10 @@ cam = NodePath("../Camera3D")
 ray = NodePath("../RayCast3D")
 
 [node name="Tiles" type="Node3D" parent="." unique_id=449515996]
+
+[node name="ArenaBG" type="Sprite3D" parent="." unique_id=1472675009]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -50, 0)
+offset = Vector2(0, -240)
+pixel_size = 0.5
+axis = 1
+texture = ExtResource("8_j6in2")

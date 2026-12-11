@@ -320,7 +320,7 @@ offset_top = -181.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="Trash" type="Control" parent="." unique_id=749869203]
+[node name="Discard" type="Control" parent="." unique_id=749869203]
 visible = false
 layout_mode = 3
 anchors_preset = 12

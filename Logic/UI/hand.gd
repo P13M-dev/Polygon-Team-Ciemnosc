@@ -1,140 +1,116 @@
 class_name  Hand
 extends Control
 
+var active_card:CardNode = null
 
-var active_card:CardNode=null
 @export var mouse:Mouse3D
 @export var library:WidgetLibrary
-@export var rm:MoveWidget
 @export var card_leftover:PackedScene
 
-func _ready() -> void:
-	var ruch_manager := Game.ruch
-	ruch_manager.wykonano_ruch.connect(_czy_ruch)
-	Game.hand=self
+@onready var hand_anims_node:Node = $"../HandAnim"
 
-	
-func _czy_ruch(success: bool) -> void:#karta ruchu przesuwa gracza, to co jest do zrobienia z kartą zostawiam
-	if success == true:
-		print("udalo sie")
-	else:
-		print("nie udalo sie")
+func _ready() -> void:
+	Game.hand = self
 
 var current_widgets:Array[CardWidgetBase]=[]
 var current_widget_id:int=-2
 var current_widget:CardWidgetBase=null
-var wRes:Array[CardWidgetBase.WidgetResult]=[]
+var widgets_results:Array[CardWidgetBase.WidgetResult]=[]
 
 func _process(_delta: float) -> void:
-	if current_widgets.size()==0:
-		if Input.is_action_just_pressed("mouse_click"):
-			for c:CardNode in self.get_children():
-				if c.get_global_rect().has_point(c.get_global_mouse_position()):
-					var cb:CardBase=c.card
-					current_widgets=cb.get_widget(library)
-					current_widget_id=-1
-					active_card=c
-					wRes=[]
-	else:
-		assert(active_card!=null)
-		if current_widget==null:
-			print("NEXT")
-			current_widget_id+=1
-			
-			if current_widget_id<current_widgets.size():
-				current_widget=current_widgets[current_widget_id]
-				current_widget.widget_ready(active_card.card)
-				current_widget.widget_input.connect(func(r:CardWidgetBase.WidgetResult)->void:
-						print("EEEE")
-						#assert(r!=null)#TODO implement
-						if r!=null:
-							self.wRes.append(r)
-							self.current_widget=null
-						else:
-							for i in range(current_widget_id+1):
-								#if is_instance_valid(self.current_widgets[i]): #TODO CHECK WHY
-									self.current_widgets[i].on_fail()
-							active_card=null
-							self.current_widget=null
-							current_widgets=[]
-							current_widget_id=-1
-						)
-			else:
-				print("TRY CASTING")
-				for w in wRes:
-					if w is MenuWidget.WidgetString:
-						print(w.vaule)
-					else:
-						if w is CastWidget.WidgetField:
-							var tile:Tile=w.f.get_tile()
-							print("Tile(",tile.board_position_x," ",tile.board_position_y,")")
-						else:
-							print(w)
-				print("####")
-				if $"../Mana".mana>=1:
-							print("cast")
-							for wid in range(current_widgets.size()):
-								current_widgets[wid].on_play(active_card.card,wRes[wid])
-							#Call the card
-							#card.
-							make_ani(active_card)
-							active_card.card.cast(wRes)
-							if not active_card.card.exile:
-								active_card.reparent($"../Trash")
-							else:
-								active_card.reparent($"../Exile")
-							make_ani(active_card)
-							$"../Mana".mana-=1
-							active_card=null
-							current_widgets=[]
+	if current_widgets.size() > 0:
+		_process_widgets()
+		return
 
-
-func make_ani(active_card:CardNode)->void:
-	var cl:TextureRect=card_leftover.instantiate()
-	$"../HandAnim".add_child(cl)
-	cl.position=active_card.position
-	cl.set_up(active_card.card)
-	Music.make_sound(active_card.card.sound)
-	
-func _process2(_delta: float) -> void:
 	if Input.is_action_just_pressed("mouse_click"):
-		if (true) if active_card==null else (not active_card.card is MovementCard):
-			var pos:Vector2=get_viewport().get_mouse_position()
-			var last_active_card:CardNode=active_card
-			active_card=null
-			for c:CardNode in self.get_children():
-				print(c.global_position," ",pos)
-				#if c.global_position.distance_to(pos)<100.0:
-				if c.get_global_rect().has_point(c.get_global_mouse_position()):
-					active_card=c
-					if active_card.card is MovementCard:#dodałem to
-						var ruch_manager := Game.ruch
-						ruch_manager.activate()
-						#active_card = null
-					print(c.efect)
-			
-			if active_card==null:
-				if $"../Mana".mana>0:
-					if last_active_card!=null:
-						if mouse.current_field!=null:
-							print("USE")
-							if last_active_card.card!=null:
-								last_active_card.card.cast_on(mouse.current_field)
-							if not last_active_card.card.exile:
-								last_active_card.reparent($"../Trash")
-							else:
-								last_active_card.reparent($"../Exile")
-							$"../Mana".mana-=1
+		for c:CardNode in self.get_children():
+			if c.get_global_rect().has_point(c.get_global_mouse_position()):
+				clicked_card(c)
+
+
+func _process_widgets()->void:
+	assert(active_card != null)
+	if current_widget == null:
+		current_widget_id += 1
+		print("NEXT WIDGET ", current_widget_id)
+		
+		if current_widget_id < current_widgets.size():
+			current_widget=current_widgets[current_widget_id]
+			activate_widget(current_widget)
+		else:
+			cast_active_card()
+
+func clicked_card(c:CardNode)->void:
+	active_card = c
+	current_widgets = c.card.get_widget(library)
+	current_widget_id = -1
+	widgets_results=[]
+
+
+func activate_widget(w:CardWidgetBase) -> void:
+	w.widget_ready(active_card.card)
+	w.widget_input.connect(on_widget_completed)
+
+
+func on_widget_completed(r:CardWidgetBase.WidgetResult)->void:
+	print("WIDGET COMPLETED RESULT:")
+	if r == null:
+		print("FAILURE")
+		widget_failed()
+		return
+	r.print_widget_debug_value()
+	widgets_results.append(r)
+	current_widget = null
+
+
+func widget_failed() -> void:
+	print("CLEANING WIDGETS up to ", current_widget_id+1)
+	for i in range(current_widget_id+1):
+		current_widgets[i].on_fail()
+	active_card = null
+	current_widget = null
+	current_widgets = []
+	current_widget_id = -1
+
+
+func cast_active_card() -> void:
+	var card_name := active_card.card.name
+	print('TRY CASTING CARD: "', card_name , '"')
+	var mana_cost := 1
+	if not Game.mana.has_mana(mana_cost):
+		print("NOT ENOUG MANA ",  Game.mana.mana)
+		widget_failed()
+		return
+
+	print("WIDGET RESULTS:")
+	for w in widgets_results:
+		w.print_widget_debug_value()
+	print("#### WIDGET RESULTS END ####")
+	
+	for wid in range(current_widgets.size()):
+		current_widgets[wid].on_play(active_card.card,widgets_results[wid])
+	
+	active_card.card.cast(widgets_results)
+	Game.mana.use_mana(mana_cost)
+	animate_card(active_card)
+
+	print('CARD EFFECT COMPLETED: "', card_name, '"')
+
+	if active_card.card.exile:
+		Game.gm.exile_card(active_card)
+		print('CARD EXILED')
 	else:
-		if active_card!=null:
-			if active_card.card is MovementCard:
-				if rm.state==MoveWidget.MovementState.nieaktywny:
-								print("USE")
-								if active_card.card!=null:
-									active_card.card.cast_on(mouse.current_field)
-								if not active_card.card.exile:
-									active_card.reparent($"../Trash")
-								else:
-									active_card.reparent($"../Exile")
-								$"../Mana".mana-=1
-								active_card=null
+		Game.gm.move_to_discard(active_card)
+
+	active_card=null
+	current_widgets=[]
+	current_widget_id = -1
+	print('CARD CASTING COMPLETED: "', card_name, '"')
+
+
+func animate_card(c : CardNode) -> void:
+	var cl:TextureRect = card_leftover.instantiate()
+	hand_anims_node.add_child(cl)
+	cl.position = c.position
+	cl.set_up(c.card)
+	Music.make_sound(c.card.sound)

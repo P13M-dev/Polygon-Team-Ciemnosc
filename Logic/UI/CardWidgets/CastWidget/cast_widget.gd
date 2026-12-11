@@ -9,6 +9,10 @@ class WidgetField extends WidgetResult:
 	var f:FieldCollider
 	func _init(f_:FieldCollider) -> void:
 		f=f_
+	func print_widget_debug_value() -> void:
+		var x := f.get_tile().board_position_x
+		var y := f.get_tile().board_position_y
+		print("Field [X ", x, ", Y ", y, "]")
 
 func widget_ready(_card:CardBase)->void:
 	active=true

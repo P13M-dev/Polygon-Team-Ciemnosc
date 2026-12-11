@@ -12,6 +12,8 @@ class WidgetString extends WidgetResult:
 	var vaule:String
 	func _init(v:String) -> void:
 		vaule=v
+	func print_widget_debug_value() -> void:
+		print('MenuResult: "',vaule,'"')
 
 func _ready() -> void:
 	$".".visible=false

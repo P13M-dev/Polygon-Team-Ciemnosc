@@ -22,16 +22,19 @@ var card_scene : PackedScene = preload("res://Logic/UI/Card/card_node.tscn")
 @onready var shop_cards_to_add:ShopCardsToAdd = $"../Shop/CardsToAdd"
 @onready var shop_old_cards_preview:Node = $"../Shop/DeckPreview"
 
-@onready var hand_node:Node = $"../Hand"
+@onready var hand_node:Hand = $"../Hand"
 @onready var deck_node:Node = $"../Deck"
-@onready var trash_node:Node = $"../Trash"
+@onready var discard_node:Node = $"../Discard"
+@onready var exile_node:Node = $"../Exile"
+
 
 @onready var mana_node:Mana = $"../Mana"
 
+## Exile zone ommited by design
 @onready var zone_to_node:Dictionary = {
-	"Trash":trash_node,
-	"DECK":deck_node,
-	"Hand":hand_node,
+	"Discard" : discard_node,
+	"Deck" : deck_node,
+	"Hand" : hand_node,
 }
 @onready var current_zone_label:Label = $CardsShown/Label
 @onready var enemy_turn_splash:Node = $EnemyTurnSplash
@@ -109,14 +112,14 @@ func clear_zones() -> void:
 		n.queue_free()
 	for n:Node in hand_node.get_children():
 		n.queue_free()
-	for n:Node in trash_node.get_children():
+	for n:Node in discard_node.get_children():
 		n.queue_free()
 
 
 func hide_zones() -> void:
 	deck_node.visible = false
 	hand_node.visible = false
-	trash_node.visible = false
+	discard_node.visible = false
 
 
 func move_to_hand(card:CardNode)->void:
@@ -124,11 +127,15 @@ func move_to_hand(card:CardNode)->void:
 
 
 func move_to_discard(card:CardNode)->void:
-	card.reparent(trash_node)
+	card.reparent(discard_node)
 
 
 func move_to_deck_bottom(card:CardNode)->void:
 	card.reparent(deck_node)
+
+
+func exile_card(card:CardNode)->void:
+	card.reparent(exile_node)
 
 
 func is_deck_empty()->bool:
@@ -177,9 +184,9 @@ func position_shop_items() -> void:
 
 func get_current_visible_zone() -> String:
 	if Input.is_key_pressed(KEY_U) or request_show_discard:
-		return "Trash"
+		return "Discard"
 	if Input.is_key_pressed(KEY_I) or request_show_deck:
-		return "DECK"
+		return "Deck"
 	return "Hand"
 
 
@@ -224,7 +231,7 @@ func next_wave()->void:
 
 func shuffle_discard_below_deck() -> void:
 	print("shuffling all DISCARD -> DECK")
-	var cards := trash_node.get_children()
+	var cards := discard_node.get_children()
 	cards.shuffle()
 	for c in cards:
 		move_to_deck_bottom(c)

@@ -282,7 +282,7 @@ func _ready() -> void:
 			tiles[3][5].make_entity(rock_effect.duplicate())
 		
 		tiles[5][5].add_unit(hero.duplicate())
-		spawn_wave($"../GameManager".wave)
+		spawn_wave(Game.gm.wave)
 
 
 func spawn_wave(w:WaveResource)->void:

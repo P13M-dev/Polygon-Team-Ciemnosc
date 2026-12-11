@@ -15,7 +15,7 @@ func widget_ready(card:CardBase)->void:
 	player = null
 	player_unit =null
 	move_distance = _get_move_distance(card)
-	print("Wybieranie gracza")
+	print("Picking player")
 
 func _get_move_distance(card:CardBase)->int:
 	for property:Dictionary in card.get_property_list():
@@ -55,6 +55,7 @@ func _is_reachable(from_tile:Tile, to_tile:Tile, max_steps:int)->bool:
 			if not is_walkable(next_tile):
 				continue
 			if next == target:
+				print ("DISTANCE ", distance+1, " MAX STEPS ", max_steps)
 				return distance + 1 == max_steps
 			distances[next] = distance + 1
 			queue.append(next)
@@ -68,6 +69,12 @@ class RuchData extends CardWidgetBase.WidgetResult:
 	func _init(form_:Tile,to_:Tile) -> void:
 		to=to_
 		from=form_
+	func print_widget_debug_value() -> void:
+		var x1 := from.board_position_x
+		var y1 := from.board_position_y
+		var x2 := to.board_position_x
+		var y2 := to.board_position_y
+		print("Move [X ", x1, ", Y ", y1, "] -> [", x2,", ",y2,"]")
 
 #when player select taget eg "move" but before move and mana payment
 #result == null if cancelled:
@@ -79,7 +86,7 @@ func on_play(_card:CardBase,result:WidgetResult)->void:
 	m.from.unit=null
 
 func on_fail()->void:
-	print("ruch on fail")
+	print("move widget - on fail")
 	player = null
 	player_unit = null
 	state = MovementState.nieaktywny
@@ -91,7 +98,6 @@ var state: MovementState = MovementState.nieaktywny
 var player: FieldCollider = null
 var player_unit: Unit = null
 var move_distance: int = 1
-signal wykonano_ruch(success: bool	)
 
 
 func _process(_delta: float) -> void:
@@ -106,7 +112,6 @@ func _process(_delta: float) -> void:
 
 	if clicked_field == null:
 		emit_signal("widget_input",null)
-		emit_signal("wykonano_ruch",  false)
 		return
 
 	if state == MovementState.select_player:
@@ -118,31 +123,33 @@ func _process(_delta: float) -> void:
 			if clicked_field.get_tile().unit.enemy:
 				ok=false
 		if not ok:
-			print("pole bez gracza")
+			print("no player on field")
 			state = MovementState.nieaktywny
 			on_bad_input()
-			emit_signal("wykonano_ruch",  false)
 			return
 
 		player = clicked_field
 		player_unit = player.get_tile().unit
-		print("ddd")
-		print(Game.ruch.name,self.name)
-		print(Game.ruch.player_unit)
-		print(player_unit)
-		print(player_unit==Game.ruch.player_unit)
+		print("MOVE WIDGET DEBUG")
+		print("Game: ", Game.ruch.name, " me: ", self.name)
+		print("Widget.Player: ", Game.ruch.player_unit)
+		print("Unit on field: ",player_unit)
+		print("Is same: ",player_unit == Game.ruch.player_unit)
 		state = MovementState.select_field
-		print("gracz wybrany")
+		print("Player picked")
 		return
 
 	if state == MovementState.select_field:
 		var from_tile:Tile = player.get_tile()
 		var to_tile:Tile = clicked_field.get_tile()
-		if not is_walkable(to_tile) or not _is_reachable(from_tile,to_tile,move_distance):
+		var walkable := is_walkable(to_tile)
+		var reachable := _is_reachable(from_tile,to_tile,move_distance)
+		if not walkable or not reachable:
 			print("nie można przejść na wybrane pole")
+			print("walkable ", walkable)
+			print("reachable ", reachable, " [distance ", move_distance, " ]")
 			state = MovementState.nieaktywny
 			on_bad_input()
-			emit_signal("wykonano_ruch",  false)
 			return
 
 		emit_signal("widget_input",RuchData.new(from_tile,to_tile))

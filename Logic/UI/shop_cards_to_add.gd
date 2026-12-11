@@ -17,7 +17,7 @@ func _process(_delta: float) -> void:
 		if card.get_global_rect().has_point(card.get_global_mouse_position()):
 			card.color=Color.YELLOW
 			if Input.is_action_just_pressed("mouse_click"):
-				card.reparent($"../../Hand")
+				Game.gm.move_to_hand(card)
 				for c in self.get_children():
 					c.queue_free()
 				Game.gm.end_shop()

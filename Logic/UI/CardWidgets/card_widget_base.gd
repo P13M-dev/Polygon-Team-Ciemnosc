@@ -1,9 +1,8 @@
 @abstract class_name CardWidgetBase
 extends Node
 
-class WidgetResult:
-	pass
-
+@abstract class WidgetResult:
+	@abstract func print_widget_debug_value()->void
 
 @abstract
 func widget_ready(card:CardBase)->void

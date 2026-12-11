@@ -14,3 +14,9 @@ func _physics_process(_delta: float) -> void:
 
 func new_turn() -> void:
 	mana = max_mana
+
+func has_mana(n:int) -> bool:
+	return mana >= n
+
+func use_mana(n:int) -> void:
+	mana -= n

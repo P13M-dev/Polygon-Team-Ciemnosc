@@ -15,11 +15,11 @@ func get_widget(library:WidgetLibrary) -> Array[CardWidgetBase]:
 	menu_wigdet.option=[enitity1str,enitity2str,enitity3str]
 	return [library.r,menu_wigdet]
 
-func cast_on(f:FieldCollider) -> void:
+func cast_on(_f:FieldCollider) -> void:
 	pass
 
 func activate() -> void:
-	print("Aktywowano tryb ruchu")
+	print("MOVEMENT MODE ACTIVATED (move and cast)")
 
 func cast(f:Array[CardWidgetBase.WidgetResult]) -> void:
 	var r:MoveWidget.MovementWidgetResult=f[0]

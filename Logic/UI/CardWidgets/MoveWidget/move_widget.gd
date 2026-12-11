@@ -14,7 +14,7 @@ var move_distance: int = 1
 
 
 func _ready() -> void:
-	Game.ruch=self
+	Game.move_widget=self
 
 
 func _process(_delta: float) -> void:
@@ -55,10 +55,11 @@ func on_click_player_select(clicked_field:FieldCollider) -> void:
 	player_unit = player.get_tile().unit
 	
 	print("MOVE WIDGET PICK PLAYER DEBUG")
-	print("Game: ", Game.ruch.name, " me: ", self.name)
-	print("Widget.Player: ", Game.ruch.player_unit)
-	print("Unit on field: ",player_unit)
-	print("Is same: ",player_unit == Game.ruch.player_unit)
+	print("Game.move_widget: ", Game.move_widget.get_path())
+	print("self              ", self.get_path())
+	print("Game.move_widget.player_unit: ", Game.move_widget.player_unit)
+	print("self            .player_unit: ",player_unit)
+	print("Is same: ",player_unit == Game.move_widget.player_unit)
 	state = MovementState.select_field
 	print("[PLAYER PICKED]")
 

@@ -11,7 +11,7 @@ func cast_on(_f:FieldCollider) -> void:
 	pass
 
 func activate() -> void:
-	print("Aktywowano tryb ruchu")
+	print("MOVEMENT MODE ACTIVATED")
 
 func cast(f:Array[CardWidgetBase.WidgetResult]) -> void:
 	var r:MoveWidget.MovementWidgetResult=f[0]

@@ -33,7 +33,7 @@ func _process(delta: float) -> void:
 		else:
 			$Sprite3D2.texture=unit.texture
 		#$Sprite3D2.texture=unit.texture if (at>1.0 or unit.attack_texture==null) else unit.attack_texture
-		$Sprite3D2.modulate=unit.modulate2 if unit==Game.ruch.player_unit else unit.modulate
+		$Sprite3D2.modulate=unit.modulate2 if unit==Game.move_widget.player_unit else unit.modulate
 		if unit.path.size()>1:
 			unit.path_time=min(1.0,unit.path_time+delta)
 			$Sprite3D2.global_position=sprite_offset+unit.path[0]+unit.path_time*(unit.path[1]-unit.path[0])

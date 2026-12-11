@@ -4,7 +4,7 @@ extends Node
 var gm:GameManager
 var bm:BoardManager
 var mouse3d:Mouse3D
-var ruch:MoveWidget
+var move_widget:MoveWidget
 var hand:Hand
 var level:Level
 var mana:Mana

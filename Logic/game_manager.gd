@@ -7,13 +7,10 @@ var max_anim_time:float = 1.0
 
 var wave_number:int = 0
 
-var card_scene : PackedScene = preload("res://Logic/UI/Card/card_node.tscn")
-
 @export var empty_card:PackedScene
 @export var upgrade:UpgradeCardCollection
 @export var deck:CardDeck
 @export var wave:WaveResource
-@export var wave2:WaveResource
 @export var card_pos_anim := true
 
 @onready var shop:Node = $"../Shop"
@@ -46,6 +43,8 @@ var turn_num:int=0
 
 func _enter_tree() -> void:
 	Game.gm = self
+	if Game.loading_save:
+		return
 	if Game.level!=null:
 		if Game.level.deck!=null:
 			self.deck=Game.level.deck
@@ -57,12 +56,10 @@ func _ready() -> void:
 		clear_zones()
 		var c:Array[CardBase]=deck.cards
 		for i in range(c.size()):
-			var cn:CardNode=card_scene.instantiate()
-			cn.card=c[i]
-			var parent:Node = hand_node
-			if i >= deck.first_draw:
-				parent = deck_node
-			parent.add_child(cn)
+			if i < deck.first_draw:
+				move_to_hand(CardNode.create(c[i]))
+			else:
+				move_to_deck_bottom(CardNode.create(c[i]))
 
 
 func _process(delta: float) -> void:
@@ -121,19 +118,31 @@ func hide_zones() -> void:
 
 
 func move_to_hand(card:CardNode)->void:
-	card.reparent(hand_node)
+	if card.get_parent():
+		card.reparent(hand_node)
+	else:
+		hand_node.add_child(card)
 
 
 func move_to_discard(card:CardNode)->void:
-	card.reparent(discard_node)
+	if card.get_parent():
+		card.reparent(discard_node)
+	else:
+		discard_node.add_child(card)
 
 
 func move_to_deck_bottom(card:CardNode)->void:
-	card.reparent(deck_node)
+	if card.get_parent():
+		card.reparent(deck_node)
+	else:
+		deck_node.add_child(card)
 
 
 func exile_card(card:CardNode)->void:
-	card.reparent(exile_node)
+	if card.get_parent():
+		card.reparent(exile_node)
+	else:
+		exile_node.add_child(card)
 
 
 func is_deck_empty()->bool:

@@ -6,24 +6,25 @@ extends TileEntityResource
 @export var modulate:Color
 @export var modulate2:Color
 @export var movesPerTurn:int #ile pól na ture może przejść
+
 var enemy:bool # potem możemy zrobić jakiś enum jak chcemy neutral team
 var sprite3D: Sprite3D
 var selected:bool=false
 
-func create_state()->TileEntityResource.TileEntityState:
+func create_state()->TileEntityState:
 	return UnitState.new()
 
 func is_unit()->bool:
 	return false
 
-class UnitState:
-	extends TileEntityResource.TileEntityState
+class UnitState extends TileEntityState:
+	
 	var turns_left: int = 0
 	
-	func on_tick(tileEnitity: TileEntity) -> void:
+	func on_tick(_tileEnitity: TileEntity) -> void:
 		pass
 	
-	func placed_on(tile: Tile)->void:
+	func placed_on(_tile: Tile)->void:
 		turns_left += entity.resource.burn_time
 		#super(tile) #TODO CHANGE TO MOR NORMAL ENTINTY
 		#tile.unit=self

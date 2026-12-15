@@ -124,7 +124,7 @@ func _is_reachable(from_tile:Tile, to_tile:Tile, max_steps:int)->bool:
 			var next:Vector2i = current + direction
 			if distances.has(next):
 				continue
-			var next_tile:Tile = Game.get_board().get_tile(next)
+			var next_tile:Tile = Game.get_board().get_tile_v(next)
 			if not is_walkable(next_tile):
 				continue
 			if next == target:

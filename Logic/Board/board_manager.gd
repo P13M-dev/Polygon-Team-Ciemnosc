@@ -45,7 +45,7 @@ func _ready() -> void:
 
 func init_board() -> void:
 	if not tiles.is_empty():
-		spawn_wave(Game.gm.wave)
+		#spawn_wave(Game.gm.wave)
 		return
 
 	# EMPTY TILES
@@ -54,6 +54,9 @@ func init_board() -> void:
 		tiles[x].resize(BOARD_SIZE)
 		for y in range(BOARD_SIZE):
 			spawn_tile(x, y)
+
+	if Game.loading_save:
+		return
 
 	#for x in range(0,board_width):
 		#for y in range(0,board_width):
@@ -70,14 +73,14 @@ func init_board() -> void:
 			#
 	
 	# ROCKS
-	tiles[3][6].make_entity(rock_effect.duplicate())
-	tiles[3][7].make_entity(rock_effect.duplicate())
-	tiles[7][5].make_entity(rock_effect.duplicate())
-	tiles[7][4].make_entity(rock_effect.duplicate())
-	tiles[7][3].make_entity(rock_effect.duplicate())
-	tiles[3][5].make_entity(rock_effect.duplicate())
+	get_tile(3,6).make_entity(rock_effect)
+	get_tile(3,7).make_entity(rock_effect)
+	get_tile(7,5).make_entity(rock_effect)
+	get_tile(7,4).make_entity(rock_effect)
+	get_tile(7,3).make_entity(rock_effect)
+	get_tile(3,5).make_entity(rock_effect)
 	# PLAYER
-	tiles[5][5].add_unit(hero.duplicate())
+	get_tile(5,5).make_unit(hero)
 	# WAVE
 	spawn_wave(Game.gm.wave)
 
@@ -94,16 +97,16 @@ func spawn_tile(x:int, y:int)->Tile:
 	return tile
 
 
-func get_tile(postion:Vector2i)->Tile:
-	if postion.x<0:
+func get_tile_v(postion:Vector2i)->Tile:
+	return get_tile(postion.x, postion.y)
+
+
+func get_tile(x:int, y:int) ->Tile:
+	if x<0 or x>=tiles.size():
 		return null
-	if postion.x>=tiles.size():
+	if y<0 or y>=tiles[x].size():
 		return null
-	if postion.y<0:
-		return null
-	if postion.y>=tiles[postion.x].size():
-		return null
-	return tiles[postion.x][postion.y]
+	return tiles[x][y]
 
 func show_die(t:Tile,elemental:TileEntity.Type)->void:
 	var ud:UnitDie=unit_die_partile.instantiate()
@@ -124,7 +127,7 @@ func update_board()->void:
 	for x in range(BOARD_SIZE):
 		for y in range(BOARD_SIZE):
 			var pos := Vector2i(x,y)
-			var t:Tile = get_tile(pos)
+			var t:Tile = get_tile_v(pos)
 			for e in t.entities:
 				e.state.on_tick(e)
 			if t.unit!=null:
@@ -134,7 +137,7 @@ func update_board()->void:
 	for x in range(BOARD_SIZE):
 		for y in range(BOARD_SIZE):
 			var pos := Vector2i(x,y)
-			var t:Tile=get_tile(pos)
+			var t:Tile=get_tile_v(pos)
 			if t.unit!=null:
 				var unit_type:Elemental.Type=t.unit.type
 				if unit_type==Elemental.Type.FIRE and t.has_entity(TileEntity.Type.PUDDLE):
@@ -165,18 +168,18 @@ func update_board()->void:
 	for x in range(BOARD_SIZE):
 		for y in range(BOARD_SIZE):
 			var pos := Vector2i(x,y)
-			var t:Tile = get_tile(pos)
+			var t:Tile = get_tile_v(pos)
 			if t.has_entity(TileEntity.Type.FIRE):
 				for n:Vector2i in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,-1),Vector2i(0,1)]:
 					var np:Vector2i=pos+n
-					var t2:Tile=get_tile(np)
+					var t2:Tile=get_tile_v(np)
 					if t2!=null:
 						for e:TileEntity in t2.entities:
 							if e.resource.type==TileEntity.Type.FOREST:
 								ar.append(e.state.board_position)
 								e.die()
 	for p:Vector2i in ar:
-		var t2:Tile=get_tile(p)
+		var t2:Tile=get_tile_v(p)
 		t2.make_entity(fire)
 	
 
@@ -190,12 +193,12 @@ func update_board()->void:
 	for x in range(BOARD_SIZE):
 		for y in range(BOARD_SIZE):
 			var pos := Vector2i(x,y)
-			var t : Tile=get_tile(pos)
+			var t : Tile=get_tile_v(pos)
 			if t.unit!=null:
 				if t.unit.enemy:
 					for n:Vector2i in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,-1),Vector2i(0,1)]:
 						var np:Vector2i=pos+n
-						var ntile:Tile=get_tile(np)
+						var ntile:Tile=get_tile_v(np)
 						if ntile!=null:
 							if ntile.unit!=null:
 								if not ntile.unit.enemy:
@@ -206,7 +209,7 @@ func update_board()->void:
 	for x in range(BOARD_SIZE):
 		for y in range(BOARD_SIZE):
 			var pos := Vector2i(x,y)
-			var t:Tile = get_tile(pos)
+			var t:Tile = get_tile_v(pos)
 			if t.unit!=null:
 				if t.unit.enemy:
 					is_enemy_life=true
@@ -302,4 +305,4 @@ func spawn_wave(w:WaveResource)->void:
 	for e:Unit in w.enemies:
 		eid+=1
 		var pi:Vector2i=ps[eid]
-		tiles[pi.x][pi.y].add_unit(e.duplicate())
+		tiles[pi.x][pi.y].make_unit(e)

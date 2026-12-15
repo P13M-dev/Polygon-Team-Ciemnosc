@@ -1,7 +1,13 @@
-extends TileEntityResource
 class_name TileEffectResource
+extends TileEntityResource
 
 @export var squere_texture:Texture2D
+
+func create_state()->TileEntityState:
+	return EffectState.new()
+
+func is_unit()->bool:
+	return false
 
 class EffectState extends TileEntityState:
 	func placed_on(tile: Tile)->void:
@@ -20,9 +26,3 @@ class EffectState extends TileEntityState:
 		
 	func on_tick(_t:TileEntity) -> void:
 		pass
-
-func create_state()->TileEntityResource.TileEntityState:
-	return EffectState.new()
-
-func is_unit()->bool:
-	return false

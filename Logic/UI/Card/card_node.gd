@@ -5,6 +5,8 @@ extends ColorRect
 
 @export var card:CardBase
 
+const CARD_SCENE : PackedScene = preload("res://Logic/UI/Card/card_node.tscn")
+
 func _ready() -> void:
 	if card!=null:
 		$Label.text=card.name
@@ -16,3 +18,9 @@ func _ready() -> void:
 			$TextureRect.texture=card.card_image
 		$Label.add_theme_color_override("font_color",card.font_color)
 		$Label2.add_theme_color_override("default_color",card.font_color)
+
+
+static func create(template:CardBase) -> CardNode:
+	var cn := CARD_SCENE.instantiate() as CardNode
+	cn.card = template
+	return cn

@@ -10,10 +10,18 @@ extends Resource
 @export var modulate2:Color
 @export var movesPerTurn:int=1 #ile pól na ture może przejść
 @export var enemy:bool=true # potem możemy zrobić jakiś enum jak chcemy neutral team
-var sprite3D: Sprite3D
-var selected:bool=false
 @export var attack_texture: AnimatedTexture
 @export var path:Array[Vector3]=[]
+@export var walk_texture: AnimatedTexture
+
+var template_path:String
+
+var sprite3D: Sprite3D
+var selected:bool=false
 var path_time:float=0.0
 var dir:int=0
-@export var walk_texture: AnimatedTexture
+
+func save() -> SaveGameEffectResource:
+	var result := SaveGameEffectResource.new()
+	result.template = template_path
+	return result

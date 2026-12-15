@@ -35,7 +35,7 @@ func cast_on2(f:FieldCollider)->void:
 			var bp:=Vector2i(place.board_position_x,place.board_position_y)
 			for vec:Vector2i in [Vector2i(1,0),Vector2i(-1,0),Vector2i(0,1),Vector2i(0,-1),Vector2i(1,1),Vector2i(-1,-1),Vector2i(1,-1),Vector2i(-1,1)]:
 				var np:Vector2i=bp+vec
-				var t:Tile=Game.bm.get_tile(np)
+				var t:Tile=Game.bm.get_tile_v(np)
 				if t!=null:
 					t.make_entity(tile)
 		#for nf:FieldCollider in f.near:

@@ -6,12 +6,13 @@ extends TileEffectResource
 func is_unit()->bool:
 	return false
 
-func create_state()->TileEntityResource.TileEntityState:
-	return TileEntityState.new()
+func create_state()->TileEntityState:
+	return FireEntityState.new()
 
-class TileEntityState:
-	extends TileEffectResource.EffectState
-	var turns_left: int = 3
+
+class FireEntityState extends TileEffectResource.EffectState:
+
+	@export var turns_left: int = 3
 	
 	func on_tick(t:TileEntity)->void:
 		t.get_child(0).pixel_size*=0.8

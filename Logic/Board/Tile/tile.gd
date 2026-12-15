@@ -1,10 +1,11 @@
 class_name Tile
 extends Node3D
 
-var entities: Array[TileEntity]
 var board_position_x:int=-1
 var board_position_y:int=-1
+
 var unit:Unit
+var entities: Array[TileEntity]
 
 var at:=1.0
 var defalut_sqeure:Texture2D
@@ -92,7 +93,14 @@ func get_shield_poosition_for(u:Unit)->Vector3:
 	return shield_sprite_offset
 
 
+func make_unit(template:Unit)->void:
+	var d := template.duplicate()
+	d.template_path = template.resource_path
+	add_unit(d)
+
+
 func add_unit(u:Unit)->void:
+	assert(unit == null, "adding unit to field that already has one")
 	self.unit=u
 
 
@@ -135,11 +143,30 @@ func add_entity(entity: TileEntity) -> void:
 	entity.state.placed_on(entity.tile)
 
 
-func make_entity(resource: TileEntityResource) -> void:
+func make_entity(template: TileEntityResource) -> void:
 	var entity: TileEntity = TileEntity.new()
-	entity.resource = resource
+	entity.resource = template.duplicate()
+	entity.template_path = template.resource_path
 	add_entity(entity)
 
 
 func is_treversible(_ignore_enemy_units:bool)->bool:
 	return not has_entity(TileEntity.Type.ROCK)
+
+
+func save() -> SaveGameFieldResource:
+	var result := SaveGameFieldResource.new()
+	if unit:
+		result.unit = unit.save()
+	result.effects = []
+	for e in entities:
+		result.effects.append(e.save())
+	return result
+
+
+func load(tile_info:SaveGameFieldResource) -> void:
+	if tile_info.unit and tile_info.unit.template and\
+			not tile_info.unit.template.strip_edges().is_empty():
+		make_unit(load(tile_info.unit.template))
+	for e in tile_info.effects:
+		make_entity(load(e.template))

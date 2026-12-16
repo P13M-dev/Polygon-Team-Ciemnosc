@@ -12,6 +12,9 @@ var player: FieldCollider = null
 var player_unit: Unit = null
 var move_distance: int = 1
 
+@onready var bg_node := $ColorRect as ColorRect
+@onready var label := $ColorRect/Label as Label
+
 
 func _ready() -> void:
 	Game.move_widget=self
@@ -19,10 +22,13 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if state == MovementState.inactive:
-		$ColorRect.visible=false
+		bg_node.visible=false
 		return
 	
-	$ColorRect.visible=true
+	bg_node.visible=true
+	match state:
+		MovementState.select_player: label.text = "Select player"
+		MovementState.select_field: label.text = "Select goal field"
 	
 	if not Input.is_action_just_pressed("mouse_click"):
 		return
@@ -74,6 +80,7 @@ func on_click_field_select(clicked_field:FieldCollider) -> void:
 		print("reachable ", reachable, " [distance ", move_distance, "]")
 		state = MovementState.inactive
 		on_bad_input()
+		Game.toast.display_toast("Field not reachable")
 		return
 		
 	print("[PICK FIELD SUCCESS]")
@@ -90,14 +97,17 @@ func widget_ready(card:CardBase)->void:
 	move_distance = _get_move_distance(card)
 	print("Picking player")
 
+
 func _get_move_distance(card:CardBase)->int:
 	for property:Dictionary in card.get_property_list():
 		if property.name == &"move":
 			return maxi(1, int(card.get("move")))
 	return 1
 
+
 func is_walkable(tile:Tile)->bool:
 	return tile != null and tile.unit == null
+
 
 func _is_reachable(from_tile:Tile, to_tile:Tile, max_steps:int)->bool:
 	if from_tile == to_tile or max_steps < 1:
@@ -134,20 +144,6 @@ func _is_reachable(from_tile:Tile, to_tile:Tile, max_steps:int)->bool:
 			queue.append(next)
 
 	return false
-	
-
-class MovementWidgetResult extends CardWidgetBase.WidgetResult:
-	var from:Tile
-	var to:Tile
-	func _init(form_:Tile,to_:Tile) -> void:
-		to=to_
-		from=form_
-	func print_widget_debug_value() -> void:
-		var x1 := from.board_position_x
-		var y1 := from.board_position_y
-		var x2 := to.board_position_x
-		var y2 := to.board_position_y
-		print("Move [X ", x1, ", Y ", y1, "] -> [", x2,", ",y2,"]")
 
 
 func on_play(_card:CardBase, result:WidgetResult) -> void:
@@ -171,3 +167,17 @@ func on_bad_input()->void:
 	player_unit = null
 	state = MovementState.inactive
 	widget_input.emit(null)
+
+
+class MovementWidgetResult extends CardWidgetBase.WidgetResult:
+	var from:Tile
+	var to:Tile
+	func _init(form_:Tile,to_:Tile) -> void:
+		to=to_
+		from=form_
+	func print_widget_debug_value() -> void:
+		var x1 := from.board_position_x
+		var y1 := from.board_position_y
+		var x2 := to.board_position_x
+		var y2 := to.board_position_y
+		print("Move [X ", x1, ", Y ", y1, "] -> [", x2,", ",y2,"]")

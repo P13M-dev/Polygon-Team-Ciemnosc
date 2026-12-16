@@ -41,10 +41,16 @@ func _process_widgets()->void:
 			cast_active_card()
 
 func clicked_card(c:CardNode)->void:
+	if not Game.mana.has_mana(c.card.mana_cost):
+		widget_failed()
+		Game.toast.display_toast("Not enough mana.")
+		return
+
 	active_card = c
 	current_widgets = c.card.get_widget(library)
 	current_widget_id = -1
 	widgets_results=[]
+	
 
 
 func activate_widget(w:CardWidgetBase) -> void:
@@ -84,7 +90,7 @@ func widget_failed() -> void:
 func cast_active_card() -> void:
 	var card_name := active_card.card.name
 	print('TRY CASTING CARD: "', card_name , '"')
-	var mana_cost := 1
+	var mana_cost := active_card.card.mana_cost
 	if not Game.mana.has_mana(mana_cost):
 		print("NOT ENOUG MANA ",  Game.mana.mana)
 		widget_failed()

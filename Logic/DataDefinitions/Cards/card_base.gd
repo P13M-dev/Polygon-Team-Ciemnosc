@@ -2,6 +2,7 @@
 extends Resource
 
 @export var name:String
+@export var mana_cost := 1
 @export var exile:bool=false
 @export var description:String
 @export var card_image:Texture2D

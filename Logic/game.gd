@@ -10,6 +10,7 @@ var move_widget:MoveWidget
 var hand:Hand
 var level:Level
 var mana:Mana
+var toast:Toast
 var loading_save := false
 
 

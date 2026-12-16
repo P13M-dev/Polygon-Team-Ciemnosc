@@ -42,6 +42,7 @@
 [ext_resource type="Script" uid="uid://bw07wc7pvp6v1" path="res://Logic/UI/discard_counter.gd" id="34_r8kem"]
 [ext_resource type="PackedScene" uid="uid://bq2hwuyo2uxlb" path="res://Logic/UI/Card/card_empty_leftover.tscn" id="34_tiiva"]
 [ext_resource type="Texture2D" uid="uid://bj1qwdhrok5yj" path="res://Graphics/UI/discard pile.png" id="35_u4qnu"]
+[ext_resource type="PackedScene" uid="uid://dgkju0b622o4g" path="res://Logic/UI/toast.tscn" id="43_s55j4"]
 
 [sub_resource type="Resource" id="Resource_5p37r"]
 script = ExtResource("7_xh3py")
@@ -517,5 +518,7 @@ offset_bottom = -467.0
 grow_horizontal = 2
 grow_vertical = 0
 script = ExtResource("10_q5ci2")
+
+[node name="Toast" parent="." unique_id=1661820741 instance=ExtResource("43_s55j4")]
 
 [connection signal="pressed" from="GameManager/END_TURN_Button" to="GameManager" method="_on_end_turn_button_pressed"]

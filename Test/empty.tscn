@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://canpddc4480xf"]
 
 [ext_resource type="Script" uid="uid://bf67go8wabsda" path="res://Logic/Board/3d_mouse.gd" id="1_srca2"]
-[ext_resource type="PackedScene" uid="uid://du36yurnho130" path="res://Logic/Board/Tile/field.tscn" id="2_4o0rp"]
+[ext_resource type="PackedScene" uid="uid://du36yurnho130" path="res://Logic/Board/Tile/field_collider.tscn" id="2_4o0rp"]
 [ext_resource type="PackedScene" uid="uid://sos6gxpnhc2t" path="res://Test/platform.tscn" id="3_dejpd"]
 [ext_resource type="Script" uid="uid://csyx7xn6oqwtp" path="res://Logic/game_manager.gd" id="4_ckr7s"]
 [ext_resource type="PackedScene" uid="uid://b52werdtbj7jy" path="res://Logic/UI/Card/card_node.tscn" id="5_i73v4"]

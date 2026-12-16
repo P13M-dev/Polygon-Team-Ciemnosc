@@ -8,39 +8,52 @@ var unit:Unit
 var entities: Array[TileEntity]
 
 var at:=1.0
-var defalut_sqeure:Texture2D
-var defalut_sqeure_ma:BaseMaterial3D
 var sprite_offset:Vector3
 var shield_sprite_offset:Vector3
 
+var default_ground_texture:Texture2D
+var ground_material:BaseMaterial3D
 
+
+@onready var field_collider:FieldCollider = $FieldCollider
 @onready var ground_mesh:MeshInstance3D = $Node3D/MeshInstance3D
 @onready var sprite:Sprite3D = $Sprite
 @onready var shield_sprite:Sprite3D = $ShieldSprite
 
 
 func _ready() -> void:
-	var ma:BaseMaterial3D=ground_mesh.material_override
-	defalut_sqeure=ma.albedo_texture
-	defalut_sqeure_ma=ma
+	default_ground_texture = ground_mesh.material_override.albedo_texture
+	ground_material = ground_mesh.material_override.duplicate()
+	ground_mesh.material_override = ground_material
+	
 	sprite_offset = sprite.position
 	shield_sprite_offset = shield_sprite.position
+	
 	name = "Tile%dx%d" % [board_position_x,board_position_y]
+
 
 func _process(delta: float) -> void:
 	update_squere_texture()
 	update_unit_texture(delta)
 
+
 func update_squere_texture() -> void:
-	ground_mesh.material_override=defalut_sqeure_ma
+	ground_material.albedo_texture = get_ground_texture()
+	ground_material.albedo_color = get_ground_colorize()
+
+
+func get_ground_texture()->Texture:
 	for e in entities:
-		if e.tile!=null:
-			if e.resource is TileEffectResource:
-				if e.resource.squere_texture!=null:
-					if ground_mesh.material_override!=null:
-						var ma2:BaseMaterial3D=ground_mesh.material_override.duplicate()
-						ma2.albedo_texture=e.resource.squere_texture
-						ground_mesh.material_override=ma2
+		if e.tile and e.resource is TileEffectResource \
+				and e.resource.squere_texture:
+			return e.resource.squere_texture
+	return default_ground_texture
+
+
+func get_ground_colorize()->Color:
+	if field_collider.is_hover:
+		return Color.RED
+	return Color.WHITE
 
 func update_unit_texture(delta:float) -> void:
 	if unit == null:

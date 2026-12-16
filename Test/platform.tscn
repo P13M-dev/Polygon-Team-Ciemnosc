@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://sos6gxpnhc2t"]
 
-[ext_resource type="PackedScene" uid="uid://du36yurnho130" path="res://Logic/Board/Tile/field.tscn" id="1_3rhui"]
+[ext_resource type="PackedScene" uid="uid://du36yurnho130" path="res://Logic/Board/Tile/field_collider.tscn" id="1_3rhui"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_xfnnq"]
 

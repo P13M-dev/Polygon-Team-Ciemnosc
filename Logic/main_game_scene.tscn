@@ -22,7 +22,6 @@
 [ext_resource type="PackedScene" uid="uid://c7djsft6h15bt" path="res://Logic/UI/CardWidgets/CastWidget/cast_widget.tscn" id="15_ooyk5"]
 [ext_resource type="Texture2D" uid="uid://du1qwiiqasvqj" path="res://Graphics/UI/end turn.png" id="15_r8kem"]
 [ext_resource type="Texture2D" uid="uid://cbhx1qx002jev" path="res://Graphics/Cards/Frames/card_empty_v1.PNG" id="15_riajs"]
-[ext_resource type="Script" uid="uid://d0lgwgt6jkcay" path="res://Logic/UI/card_direction_line.gd" id="15_sqilg"]
 [ext_resource type="Resource" uid="uid://dttawl042dwba" path="res://Content/Cards/new_player.tres" id="15_xh3py"]
 [ext_resource type="Script" uid="uid://cvjklyr2lr306" path="res://Logic/PhasesAndSteps/enemy_get_damage.gd" id="16_1btp2"]
 [ext_resource type="Texture2D" uid="uid://ben7vbxxpa8ji" path="res://Graphics/Board/Units/dark warrior empty/sprite_darkwarriorempty_default_v1.PNG" id="16_fxdx4"]
@@ -148,15 +147,6 @@ layout_mode = 0
 offset_right = 40.0
 offset_bottom = 23.0
 text = "asdasd"
-
-[node name="CardDirectionLine" type="Line2D" parent="." unique_id=1052478512]
-visible = false
-points = PackedVector2Array(522, 540, 707, 214)
-width = 30.0
-default_color = Color(0.89407384, 0.00029436767, 0.8112464, 1)
-begin_cap_mode = 2
-end_cap_mode = 2
-script = ExtResource("15_sqilg")
 
 [node name="GameUiBG" type="Sprite2D" parent="." unique_id=726220786]
 position = Vector2(575.8889, 327.5)

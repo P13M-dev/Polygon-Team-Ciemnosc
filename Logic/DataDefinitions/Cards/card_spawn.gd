@@ -1,7 +1,16 @@
 class_name SpawnCard
 extends CardBase
 
-@export var spawn:FieldCollider.FieldState
+enum FieldState
+{
+	NONE = 0,
+	FIRE = 1,
+	WATER = 2,
+	PLAYER = 3,
+}
+
+
+@export var spawn:FieldState
 @export var r:int
 @export var image:Texture2D
 @export var tile:TileEntityResource
@@ -21,12 +30,10 @@ func cast_on2(f:FieldCollider)->void:
 	if r==0:
 		pass
 	if r==1:
-		f.state=spawn
 		if tile!=null:
 			f.get_tile().make_entity(tile)
 	if r==2:
 		print("RRRRr")
-		f.state=spawn
 		#f.get_parent().make_entity(preload("res://GameLogic/Board/Resources/TileEntities/rock_entity.tres").duplicate())
 		if tile!=null:
 			f.get_tile().make_entity(tile)

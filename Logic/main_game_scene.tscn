@@ -26,13 +26,10 @@
 [ext_resource type="Resource" uid="uid://dttawl042dwba" path="res://Content/Cards/new_player.tres" id="15_xh3py"]
 [ext_resource type="Script" uid="uid://cvjklyr2lr306" path="res://Logic/PhasesAndSteps/enemy_get_damage.gd" id="16_1btp2"]
 [ext_resource type="Texture2D" uid="uid://ben7vbxxpa8ji" path="res://Graphics/Board/Units/dark warrior empty/sprite_darkwarriorempty_default_v1.PNG" id="16_fxdx4"]
-[ext_resource type="Script" uid="uid://c6hqalv7yegrg" path="res://Logic/Board/Unit/unit_resource.gd" id="16_jr4oh"]
 [ext_resource type="Texture2D" uid="uid://gitccag1tkyc" path="res://Graphics/UI/end turn_pressed.png" id="16_u4qnu"]
 [ext_resource type="Texture2D" uid="uid://ilb84g4jecen" path="res://Graphics/UI/end turn_hover.png" id="17_i6rpw"]
 [ext_resource type="Script" uid="uid://eu62ag8wf7cd" path="res://Logic/DataDefinitions/Cards/card_unit.gd" id="17_q5ci2"]
 [ext_resource type="Script" uid="uid://hy5d67e0jaoi" path="res://Logic/PhasesAndSteps/enemy_move.gd" id="17_sgoko"]
-[ext_resource type="Resource" uid="uid://cdnu3uu64rbnm" path="res://Content/Units/nature_unit.tres" id="17_tiiva"]
-[ext_resource type="Script" uid="uid://csl7rmm56578r" path="res://Logic/DataDefinitions/WaveResource.gd" id="18_cn1eh"]
 [ext_resource type="Script" uid="uid://cstdtqrsei87a" path="res://Logic/PhasesAndSteps/win_wave_check.gd" id="18_jaxhv"]
 [ext_resource type="Resource" uid="uid://c71ye3fnaeh6i" path="res://Content/Units/flame_unit2.tres" id="18_qrdam"]
 [ext_resource type="Texture2D" uid="uid://0w46gq5mvvfe" path="res://Graphics/UI/button.png" id="26_sy20h"]
@@ -51,11 +48,6 @@ script = ExtResource("7_xh3py")
 posibilities = Array[ExtResource("5_4n2ge")]([ExtResource("14_kjjx7"), ExtResource("8_4n2ge")])
 count = 2
 metadata/_custom_type_script = "uid://dpc4k6lmu238h"
-
-[sub_resource type="Resource" id="Resource_sgoko"]
-script = ExtResource("18_cn1eh")
-enemies = Array[ExtResource("16_jr4oh")]([ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva"), ExtResource("17_tiiva")])
-metadata/_custom_type_script = "uid://csl7rmm56578r"
 
 [sub_resource type="Resource" id="Resource_ef3u2"]
 script = ExtResource("17_q5ci2")
@@ -86,7 +78,6 @@ empty_card = ExtResource("4_2f3ga")
 upgrade = SubResource("Resource_5p37r")
 deck = ExtResource("13_ipprl")
 wave = ExtResource("14_2gey6")
-wave2 = SubResource("Resource_sgoko")
 
 [node name="GameLoop" type="Node" parent="GameManager" unique_id=1132199436]
 
@@ -409,9 +400,6 @@ scale = Vector2(0.762167, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 32
 text = "Menu"
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1617212171]
-transform = Transform3D(1, 0, 0, 0, 0.48040482, 0.8770469, 0, -0.8770469, 0.48040482, 0, 0, 0)
 
 [node name="GameEnding" type="CanvasLayer" parent="." unique_id=1462931149]
 script = ExtResource("34_mxl7e")

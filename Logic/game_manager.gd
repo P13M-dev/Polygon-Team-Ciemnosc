@@ -170,6 +170,8 @@ func position_cards(node:Node, delta:float) -> void:
 	var pos_x:float=300.0
 	for c:CardNode in node.get_children():
 		var goal_position:=Vector2(pos_x,0.0)
+		if c == hand_node.active_card:
+			goal_position.y -= 30
 		if card_pos_anim:
 			c.position+=(goal_position-c.position)*min(1.0,delta*3.0)
 		else:

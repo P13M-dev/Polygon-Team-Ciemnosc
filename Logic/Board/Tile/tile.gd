@@ -37,6 +37,9 @@ func _process(delta: float) -> void:
 	update_unit_texture(delta)
 
 
+func get_coords() -> Vector2i:
+	return Vector2i(board_position_x, board_position_y)
+
 func update_squere_texture() -> void:
 	ground_material.albedo_texture = get_ground_texture()
 	ground_material.albedo_color = get_ground_colorize()

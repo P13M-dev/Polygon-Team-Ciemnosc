@@ -20,6 +20,20 @@ var sprite3D: Sprite3D
 var selected:bool=false
 var path_time:float=0.0
 var dir:int=0
+var at:float
+
+func update_after_turn() -> void:
+	at = 0.0
+
+
+func unit_moved(from:Tile, to:Tile) -> void:
+	var f := from.get_coords()
+	var t := to.get_coords()
+	path=[from.global_position,to.global_position]
+	path_time=0.0
+	# TODO: dir condition looks wierd, double check
+	dir = 1 if (t.x-f.x-(t.y-f.y))>0 else -1
+
 
 func save() -> SaveGameEffectResource:
 	var result := SaveGameEffectResource.new()

@@ -7,7 +7,6 @@ var board_position_y:int=-1
 var unit:Unit
 var entities: Array[TileEntity]
 
-var at:=1.0
 var sprite_offset:Vector3
 var shield_sprite_offset:Vector3
 
@@ -65,48 +64,19 @@ func update_unit_texture(delta:float) -> void:
 		return
 	#print("uu")
 	sprite.visible=true
-	at += delta
-	sprite.texture = get_texture_for(unit)
-	sprite.modulate = get_modulate_for(unit)
-	sprite.position = get_position_for(unit, delta)
+	unit.update(delta)
+	sprite.texture = unit.get_texture()
+	sprite.modulate = unit.get_modulate()
+	sprite.position = unit.get_sprite_position(sprite_offset)
 	sprite.flip_h = unit.dir == -1
 	if unit.shield_texture != null:
 		if unit.shield_modulate.size()>0:
 			shield_sprite.visible = true
 			shield_sprite.texture = unit.shield_texture
 			shield_sprite.modulate = unit.shield_modulate[unit.shield_stacks]
-			shield_sprite.position = get_shield_poosition_for(unit)
+			shield_sprite.position = unit.get_sprite_position(shield_sprite_offset)
 		else:
 			shield_sprite.visible = false
-
-
-func get_texture_for(u:Unit)->Texture2D:
-	if u.attack_texture != null and at < 2.0:
-		if Game.bm.is_player_life:
-			return u.walk_texture
-		return u.attack_texture
-	return u.texture
-
-
-func get_modulate_for(u:Unit)->Color:
-	if Game.move_widget and u == Game.move_widget.player_unit:
-		return u.modulate2
-	return u.modulate
-
-
-func get_position_for(u:Unit, delta:float)->Vector3:
-	if u.path.size() > 1:
-		u.path_time=min(1.0,u.path_time+delta)
-		var move_offset := u.path[0] - u.path[1].lerp(u.path[0], u.path_time)
-		return sprite_offset + move_offset
-	return sprite_offset
-
-
-func get_shield_poosition_for(u:Unit)->Vector3:
-	if u.path.size() > 1:
-		var move_offset := u.path[0] - u.path[1].lerp(u.path[0], u.path_time)
-		return shield_sprite_offset + move_offset
-	return shield_sprite_offset
 
 
 func make_unit(template:Unit)->void:

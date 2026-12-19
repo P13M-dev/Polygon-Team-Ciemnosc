@@ -11,9 +11,13 @@ extends CardBase
 
 func get_widget(library:WidgetLibrary) -> Array[CardWidgetBase]:
 	var menu_wigdet:MenuWidget=library.menu.instantiate()
-	Game.bm.get_parent().add_child(menu_wigdet)
+	var move_widget:MoveWidget=library.move.instantiate()
 	menu_wigdet.option=[enitity1str,enitity2str,enitity3str]
-	return [library.move,menu_wigdet]
+
+	Game.bm.get_parent().add_child(menu_wigdet)
+	Game.bm.get_parent().add_child(move_widget)
+
+	return [move_widget,menu_wigdet]
 
 func cast_on(_f:FieldCollider) -> void:
 	pass

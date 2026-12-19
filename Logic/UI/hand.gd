@@ -56,11 +56,6 @@ func clicked_card(c:CardNode)->void:
 func activate_widget(w:CardWidgetBase) -> void:
 	w.widget_ready(active_card.card)
 	
-	# TODO: fix move widget not to share instances and remove this check
-	if w.widget_input.get_connections().any(\
-			func(conn:Variant)->bool: return conn.callable == on_widget_completed):
-		w.widget_input.disconnect(on_widget_completed) 
-	
 	w.widget_input.connect(on_widget_completed)
 
 

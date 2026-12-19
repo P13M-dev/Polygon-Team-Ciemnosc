@@ -86,7 +86,7 @@ func get_texture_for(u:Unit)->Texture2D:
 
 
 func get_modulate_for(u:Unit)->Color:
-	if u == Game.move_widget.player_unit:
+	if Game.move_widget and u == Game.move_widget.player_unit:
 		return u.modulate2
 	return u.modulate
 

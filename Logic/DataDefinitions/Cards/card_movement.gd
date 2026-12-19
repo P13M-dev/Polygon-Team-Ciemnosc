@@ -5,7 +5,11 @@ extends CardBase
 
 
 func get_widget(library:WidgetLibrary) -> Array[CardWidgetBase]:
-	return [library.move]
+	var move_widget : MoveWidget = library.move.instantiate()
+	
+	Game.bm.get_parent().add_child(move_widget)
+	
+	return [move_widget]
 
 func cast_on(_f:FieldCollider) -> void:
 	pass

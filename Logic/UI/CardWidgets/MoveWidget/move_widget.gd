@@ -17,7 +17,7 @@ var move_distance: int = 1
 
 
 func _ready() -> void:
-	Game.move_widget=self
+	Game.move_widget = self
 
 
 func _process(_delta: float) -> void:
@@ -60,12 +60,6 @@ func on_click_player_select(clicked_tile:Tile) -> void:
 	player_tile = clicked_tile
 	player_unit = player_tile.unit
 	
-	print("MOVE WIDGET PICK PLAYER DEBUG")
-	print("Game.move_widget: ", Game.move_widget.get_path())
-	print("self              ", self.get_path())
-	print("Game.move_widget.player_unit: ", Game.move_widget.player_unit)
-	print("self            .player_unit: ",player_unit)
-	print("Is same: ",player_unit == Game.move_widget.player_unit)
 	state = MovementState.SELECT_FIELD
 	print("[PLAYER PICKED]")
 
@@ -113,6 +107,7 @@ func on_play(_card:CardBase, result:WidgetResult) -> void:
 	var player_unit2:Unit = m.from.unit
 	m.to.unit = player_unit2
 	m.from.unit = null
+	queue_free()
 
 
 func on_fail()->void:
@@ -120,6 +115,7 @@ func on_fail()->void:
 	player_tile = null
 	player_unit = null
 	state = MovementState.INACTIVE
+	queue_free()
 
 
 func on_bad_input()->void:

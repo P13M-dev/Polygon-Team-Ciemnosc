@@ -2,13 +2,13 @@ class_name MoveWidget
 extends CardWidgetBase
 
 enum MovementState {
-	inactive,
-	select_player,
-	select_field,
+	INACTIVE,
+	SELECT_PLAYER,
+	SELECT_FIELD,
 }
 
-var state: MovementState = MovementState.inactive
-var player: FieldCollider = null
+var state: MovementState = MovementState.INACTIVE
+var player_tile: Tile = null
 var player_unit: Unit = null
 var move_distance: int = 1
 
@@ -21,14 +21,14 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if state == MovementState.inactive:
+	if state == MovementState.INACTIVE:
 		bg_node.visible=false
 		return
 	
 	bg_node.visible=true
 	match state:
-		MovementState.select_player: label.text = "Select player"
-		MovementState.select_field: label.text = "Select goal field"
+		MovementState.SELECT_PLAYER: label.text = "Select player"
+		MovementState.SELECT_FIELD: label.text = "Select goal field"
 	
 	if not Input.is_action_just_pressed("mouse_click"):
 		return
@@ -38,27 +38,27 @@ func _process(_delta: float) -> void:
 		widget_input.emit(null)
 		return
 	
-	on_click(clicked_field)
+	on_click(clicked_field.get_tile())
 
 
-func on_click(clicked_field:FieldCollider) -> void:
-	if state == MovementState.select_player:
-		on_click_player_select(clicked_field)
-	elif state == MovementState.select_field:
-		on_click_field_select(clicked_field)
+func on_click(clicked_tile:Tile) -> void:
+	if state == MovementState.SELECT_PLAYER:
+		on_click_player_select(clicked_tile)
+	elif state == MovementState.SELECT_FIELD:
+		on_click_field_select(clicked_tile)
 
 
-func on_click_player_select(clicked_field:FieldCollider) -> void:
-	var ok := clicked_field.get_tile().unit != null\
-			and not clicked_field.get_tile().unit.enemy
+func on_click_player_select(clicked_tile:Tile) -> void:
+	var ok := clicked_tile.unit != null\
+			and not clicked_tile.unit.enemy
 	if not ok:
 		print("PICK PLAYER failed - no player on field")
-		state = MovementState.inactive
+		state = MovementState.INACTIVE
 		on_bad_input()
 		return
 
-	player = clicked_field
-	player_unit = player.get_tile().unit
+	player_tile = clicked_tile
+	player_unit = player_tile.unit
 	
 	print("MOVE WIDGET PICK PLAYER DEBUG")
 	print("Game.move_widget: ", Game.move_widget.get_path())
@@ -66,34 +66,34 @@ func on_click_player_select(clicked_field:FieldCollider) -> void:
 	print("Game.move_widget.player_unit: ", Game.move_widget.player_unit)
 	print("self            .player_unit: ",player_unit)
 	print("Is same: ",player_unit == Game.move_widget.player_unit)
-	state = MovementState.select_field
+	state = MovementState.SELECT_FIELD
 	print("[PLAYER PICKED]")
 
-func on_click_field_select(clicked_field:FieldCollider) -> void:
-	var from_tile:Tile = player.get_tile()
-	var to_tile:Tile = clicked_field.get_tile()
+func on_click_field_select(clicked_tile:Tile) -> void:
+	var from_tile:Tile = player_tile
+	var to_tile:Tile = clicked_tile
 	var walkable := is_walkable(to_tile)
 	var reachable := _is_reachable(from_tile,to_tile,move_distance)
 	if not walkable or not reachable:
 		print("[PICK FIELD FAILED]")
 		print("walkable ", walkable)
 		print("reachable ", reachable, " [distance ", move_distance, "]")
-		state = MovementState.inactive
+		state = MovementState.INACTIVE
 		on_bad_input()
 		Game.toast.display_toast("Field not reachable")
 		return
 		
 	print("[PICK FIELD SUCCESS]")
 	widget_input.emit(MovementWidgetResult.new(from_tile,to_tile))
-	player = null
+	player_tile = null
 	player_unit = null
-	state = MovementState.inactive
+	state = MovementState.INACTIVE
 
 
 func widget_ready(card:CardBase)->void:
-	state = MovementState.select_player
-	player = null
-	player_unit =null
+	state = MovementState.SELECT_PLAYER
+	player_tile = null
+	player_unit = null
 	move_distance = _get_move_distance(card)
 	print("Picking player")
 
@@ -157,15 +157,15 @@ func on_play(_card:CardBase, result:WidgetResult) -> void:
 
 func on_fail()->void:
 	print("move widget - on fail")
-	player = null
+	player_tile = null
 	player_unit = null
-	state = MovementState.inactive
+	state = MovementState.INACTIVE
 
 
 func on_bad_input()->void:
-	player = null
+	player_tile = null
 	player_unit = null
-	state = MovementState.inactive
+	state = MovementState.INACTIVE
 	widget_input.emit(null)
 
 
